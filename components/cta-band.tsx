@@ -1,0 +1,39 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
+export function CtaBand() {
+  return (
+    <section className="px-5 py-20 lg:px-8">
+      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-2xl bg-primary text-primary-foreground">
+        <Image src="/images/fabric-warehouse.png" alt="" fill sizes="(min-width: 1280px) 1280px, 100vw" className="-z-10 object-cover opacity-25" />
+        <div className="flex flex-col gap-8 px-8 py-16 md:flex-row md:items-end md:justify-between md:px-14">
+          <div className="flex max-w-2xl flex-col gap-4">
+            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Start a program</p>
+            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
+              Send us your tech pack. We will return a costed sample plan within five working days.
+            </h2>
+            <p className="leading-relaxed text-primary-foreground/80">
+              Whether you are launching a new private label or moving an existing program to Cambodia, our merchandising team will
+              review your styles, size groups and target price and recommend the right path to production.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+            >
+              Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/capabilities"
+              className="inline-flex items-center justify-center rounded-md border border-primary-foreground/30 px-6 py-3.5 font-semibold hover:bg-primary-foreground/10"
+            >
+              View Capabilities
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

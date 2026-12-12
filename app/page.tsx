@@ -1,0 +1,209 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight, Check } from 'lucide-react'
+import { categories, processSteps } from '@/lib/site-data'
+import { SectionHeading } from '@/components/page-hero'
+import { CategoryCard } from '@/components/category-card'
+import { SizeGroups } from '@/components/size-groups'
+import { CtaBand } from '@/components/cta-band'
+
+const highlights = [
+  { value: '1,200+', label: 'Skilled team members' },
+  { value: '28', label: 'Dedicated sewing lines' },
+  { value: '1.8M', label: 'Garments per year' },
+  { value: '98%', label: 'On-time delivery rate' },
+]
+
+const reasons = [
+  {
+    title: 'Duty-advantaged origin',
+    text: 'Cambodian-made apparel benefits from preferential trade access to the European Union, the United Kingdom, Canada, Japan and other markets, helping our partners protect margin.',
+  },
+  {
+    title: 'Full size-range expertise',
+    text: 'Few factories truly specialize in Missy, Petite and Plus at once. We maintain separate fit blocks and live fit models for each group, so every size fits as intended.',
+  },
+  {
+    title: 'One accountable partner',
+    text: 'From pattern making and sampling to cutting, sewing, inspection and shipping, every stage happens under our management, with one merchandiser as your single point of contact.',
+  },
+  {
+    title: 'Responsible production',
+    text: 'Our facility is built around safe working conditions, fair wages and transparent audits, because the brands we work with need a supply chain they can stand behind.',
+  },
+]
+
+export default function HomePage() {
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+        <Image
+          src="/images/hero-factory.png"
+          alt="Rows of sewing lines on the VulomeCocomo Apparel factory floor in Cambodia"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/80 to-primary/20" aria-hidden="true" />
+        <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col justify-center gap-8 px-5 py-24 lg:px-8">
+          <p className="rise font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+            Women’s wear manufacturer · Phnom Penh, Cambodia
+          </p>
+          <h1 className="rise max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-balance md:text-7xl [animation-delay:100ms]">
+            Every size, sewn with the same precision.
+          </h1>
+          <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
+            VulomeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
+            and graded across Missy, Petite and Plus size groups from first sample to final shipment.
+          </p>
+          <div className="rise flex flex-col gap-3 sm:flex-row [animation-delay:300ms]">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-4 font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+            >
+              Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex items-center justify-center rounded-md border border-primary-foreground/40 px-7 py-4 font-semibold hover:bg-primary-foreground/10"
+            >
+              Explore Products
+            </Link>
+          </div>
+        </div>
+        <div className="stitch-border" aria-hidden="true" />
+      </section>
+
+      <section aria-label="Factory at a glance" className="border-b bg-card">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 lg:grid-cols-4 lg:px-8">
+          {highlights.map((item) => (
+            <div key={item.label} className="flex flex-col gap-1 border-l py-8 pl-6 first:border-l-0 [&:nth-child(3)]:border-l-0 lg:[&:nth-child(3)]:border-l">
+              <dt className="order-2 text-sm text-muted-foreground">{item.label}</dt>
+              <dd className="order-1 font-display text-3xl font-bold tracking-tight text-primary md:text-4xl">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
+        <div className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Who we are"
+            title="A Cambodian factory built for international women’s wear programs."
+          />
+          <p className="leading-relaxed text-muted-foreground">
+            Founded in Phnom Penh, VulomeCocomo Apparel has grown from a single sewing line into a full-package women’s wear
+            manufacturer trusted by brands across North America, Europe, Australia and Japan. We focus on four categories and do
+            them exceptionally well, rather than trying to make everything.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            Our facility combines an in-house design and sampling studio, CAD pattern making, computerized cutting, category-dedicated
+            sewing lines and a rigorous quality system. That structure lets us move quickly from concept to bulk production while
+            keeping fit and finish consistent across thousands of units.
+          </p>
+          <Link href="/factory-profile" className="inline-flex items-center gap-2 font-semibold text-primary hover:gap-3 transition-all">
+            Read our story <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-5 grid-rows-5 gap-4">
+          <div className="relative col-span-3 row-span-5 overflow-hidden rounded-lg">
+            <Image src="/images/sewing-closeup.png" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
+          </div>
+          <div className="relative col-span-2 row-span-3 overflow-hidden rounded-lg">
+            <Image src="/images/factory-exterior.png" alt="Exterior of the VulomeCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+          </div>
+          <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-lg bg-accent p-5 text-accent-foreground">
+            <p className="font-display text-3xl font-bold">Since 2009</p>
+            <p className="text-sm">Sewing in Phnom Penh</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-secondary py-24">
+        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow="What we make"
+              title="Four categories. Developed in depth."
+              description="Each category runs on dedicated lines with specialist operators, so your styles benefit from experience built over hundreds of programs."
+            />
+            <Link href="/products" className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary">
+              All products <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((category) => (
+              <CategoryCard key={category.slug} category={category} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-5">
+          <div className="flex flex-col gap-6 lg:col-span-2">
+            <SectionHeading
+              eyebrow="Size groups"
+              title="Three fit blocks, one consistent standard."
+              description="Every category we produce is available in Missy, Petite and Plus. Each group is developed on its own block, not simply scaled up or down."
+            />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+              <Image src="/images/size-range.png" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+          </div>
+          <div className="flex flex-col justify-end lg:col-span-3">
+            <SizeGroups />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-primary py-24 text-primary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
+          <div className="flex max-w-3xl flex-col gap-4">
+            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">How we work</p>
+            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
+              From tech pack to loaded container, under one roof.
+            </h2>
+          </div>
+          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step, index) => (
+              <li key={step.title} className="flex flex-col gap-4">
+                <div className="relative aspect-square overflow-hidden rounded-lg">
+                  <Image src={step.image} alt="" fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
+                </div>
+                <p className="font-display text-xs font-semibold uppercase tracking-widest text-accent">Step {index + 1}</p>
+                <h3 className="font-display text-lg font-bold">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-primary-foreground/75">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
+        <div className="relative min-h-96 overflow-hidden rounded-lg">
+          <Image src="/images/team.png" alt="The VulomeCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="flex flex-col gap-8">
+          <SectionHeading eyebrow="Why partner with us" title="The advantages of producing with VulomeCocomo in Cambodia." />
+          <ul className="flex flex-col gap-6">
+            {reasons.map((reason) => (
+              <li key={reason.title} className="flex gap-4">
+                <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <Check className="size-4" aria-hidden="true" />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-display text-lg font-bold">{reason.title}</h3>
+                  <p className="leading-relaxed text-muted-foreground">{reason.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  )
+}
