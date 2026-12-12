@@ -10,6 +10,25 @@ export const metadata: Metadata = {
     'Visit the VulomeCocomo showroom in Phnom Penh and learn how we partner with brands and retailers across North America, Europe, Australia and Japan.',
 }
 
+const showroomImages = [
+  {
+    src: '/images/showroom.png',
+    alt: 'Sunlit VulomeCocomo showroom with clothing rails and a warm wood floor',
+  },
+  {
+    src: '/images/design-studio.png',
+    alt: 'Designer working with garments, fabric swatches and sketches in the studio',
+  },
+  {
+    src: '/images/sampling-room.png',
+    alt: 'Garment samples arranged in the sampling room',
+  },
+  {
+    src: '/images/fabric-warehouse.png',
+    alt: 'Fabric rolls and materials selected for the collection',
+  },
+]
+
 const markets = [
   { region: 'North America', text: 'Specialty retailers, department store private labels and direct-to-consumer brands in the United States and Canada.' },
   { region: 'Europe & UK', text: 'Fashion brands and high-street retailers benefiting from Cambodia’s preferential duty access to the EU and UK.' },
@@ -45,6 +64,8 @@ const visitOptions = [
 ]
 
 export default function ShowroomPage() {
+  const [feature, ...details] = showroomImages
+
   return (
     <>
       <PageHero
@@ -56,8 +77,32 @@ export default function ShowroomPage() {
       />
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-          <Image src="/images/showroom.png" alt="Showroom rails arranged by color story" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <div className="relative aspect-auto overflow-hidden rounded-lg bg-muted sm:aspect-[4/3]">
+          <div className="grid grid-cols-1 gap-2.5 sm:h-full sm:grid-cols-12">
+            <div className="relative aspect-[4/3] min-h-0 overflow-hidden sm:col-span-8 sm:h-full sm:aspect-auto">
+              <Image
+                src={feature.src}
+                alt={feature.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-2.5 sm:col-span-4 sm:flex sm:h-full sm:flex-col">
+              {details.map((image) => (
+                <div key={image.src} className="relative aspect-square min-h-0 flex-1 overflow-hidden sm:aspect-auto">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 17vw, (min-width: 640px) 16vw, 33vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="flex flex-col gap-6">
           <SectionHeading eyebrow="The showroom" title="Over 600 current samples, merchandised by category." />
