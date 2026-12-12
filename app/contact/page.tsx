@@ -7,7 +7,7 @@ import { InquiryForm } from '@/components/inquiry-form'
 
 export const metadata: Metadata = {
   title: 'Contact & Request a Quote',
-  description: 'Contact VulomeCocomo Apparel Inc. to request a quote for women’s tops, dresses, shirts and skirts made in Cambodia.',
+  description: 'Contact VolumenCocomo Apparel Inc. to request a quote for women’s tops, dresses, shirts and skirts made in Cambodia.',
 }
 
 const details = [
@@ -54,7 +54,7 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-            <Image src="/images/factory-exterior.png" alt="VulomeCocomo factory exterior" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/factory-exterior.png" alt="VolumenCocomo factory exterior" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <div className="flex flex-col gap-3 rounded-lg border bg-card p-6">
             <h2 className="font-display text-lg font-bold">Visit the factory</h2>

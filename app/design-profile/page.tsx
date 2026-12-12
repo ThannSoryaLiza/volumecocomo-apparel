@@ -1,37 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Palette, PenTool, Ruler, Shirt } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 
 export const metadata: Metadata = {
   title: 'Design Profile',
   description:
-    'The VulomeCocomo design and development studio: trend research, CAD pattern making, fabric sourcing and fit development for Missy, Petite and Plus.',
+    'The VolumeCocomo design and development studio: trend research, CAD pattern making, fabric sourcing and fit development for Missy, Petite and Plus.',
 }
-
-const services = [
-  {
-    icon: PenTool,
-    title: 'Trend & concept development',
-    text: 'Our designers track runway, street and retail trends across the US, EU and Japanese markets and translate them into seasonal concept boards, silhouettes and print directions tailored to your customer and price point.',
-  },
-  {
-    icon: Palette,
-    title: 'Fabric, color & print',
-    text: 'We maintain a library of more than 2,000 fabric swatches from regional mills. Our team manages lab dips, strike-offs and print engineering, so color and print approvals move quickly and stay consistent in bulk.',
-  },
-  {
-    icon: Ruler,
-    title: 'CAD pattern & grading',
-    text: 'Patterns are built digitally on Missy, Petite and Plus base blocks, then graded with size-group-specific rules. Digital markers are shared with the cutting room to protect fabric yield from the very first sample.',
-  },
-  {
-    icon: Shirt,
-    title: 'Fit & sample development',
-    text: 'Proto, fit, size-set and pre-production samples are made in our own sample room and fit on live models for each size group. Fit comments, photos and measurements are documented and shared within 48 hours.',
-  },
-]
 
 const workflow = [
   { title: 'Brief', text: 'We start from your tech pack, a reference garment, a sketch or simply a target customer and price.' },
@@ -39,6 +15,15 @@ const workflow = [
   { title: 'Proto', text: 'First samples are produced within 7 to 10 working days with costing included.' },
   { title: 'Fit', text: 'Live fit sessions for Missy, Petite and Plus with detailed comments and pattern corrections.' },
   { title: 'Approve', text: 'Size-set and pre-production samples are sealed as the standard for bulk production.' },
+]
+
+const garmentGallery = [
+  { image: '/images/tops6.jpg', alt: 'Model wearing a red-and-black chevron blouse' },
+  { image: '/images/tops7.jpg', alt: 'Model wearing an embroidered white blouse' },
+  { image: '/images/tops10.jpg', alt: 'Model wearing a dark patterned blouse' },
+  { image: '/images/tops11.jpg', alt: 'Model wearing a red-to-white ombre blouse' },
+  { image: '/images/tops12.jpg', alt: 'Model wearing an orange embroidered blouse' },
+  { image: '/images/tops13.jpg', alt: 'Model wearing a green multicolor print blouse' },
 ]
 
 export default function DesignProfilePage() {
@@ -49,69 +34,74 @@ export default function DesignProfilePage() {
         title="A design studio inside the factory, built to speed up your season."
         description="Our in-house design and development team turns ideas into production-ready garments. Because designers, pattern makers and sample sewers sit next to the production floor, every design is engineered to be beautiful, wearable and efficient to manufacture."
         image="/images/design-studio.png"
-        imageAlt="Designer sketching dress concepts with fabric swatches in the VulomeCocomo studio"
+        imageAlt="Designer sketching dress concepts with fabric swatches in the VolumeCocomo studio"
       />
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Our studio" title="From mood board to pre-production sample." />
-          <p className="leading-relaxed text-muted-foreground">
-            Many of our partners come to us with a complete tech pack. Others arrive with a photo, a vintage garment or a
-            simple brief. Our studio is set up to support both. A team of designers, technical designers, CAD pattern makers
-            and sample sewers works together as a single unit, so design intent is never lost between departments.
-          </p>
-          <p className="leading-relaxed text-muted-foreground">
-            We design specifically for the four categories we manufacture: tops, dresses, shirts and skirts. That focus
-            means our designers understand how each construction is sewn, what it costs and how it will perform after
-            washing. The result is a collection that looks right in the showroom and runs smoothly on the production line.
-          </p>
-          <dl className="grid grid-cols-3 gap-6 border-t pt-6">
-            {[
-              { value: '18', label: 'Designers & pattern makers' },
-              { value: '2,000+', label: 'Fabric swatches on file' },
-              { value: '7–10', label: 'Days to first proto' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-3xl font-bold text-primary">{stat.value}</dd>
-                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg bg-muted">
-            <Image src="/images/sampling-room.png" alt="Sample room with pattern makers at work" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+      <section className="mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-px border-b border-border bg-border sm:grid-cols-2 lg:grid-cols-12">
+          <div className="grid grid-cols-2 gap-px bg-border sm:col-span-2 lg:col-span-2 lg:grid-cols-1 lg:grid-rows-2 lg:min-h-[30rem]">
+            <figure className="relative aspect-[4/5] overflow-hidden bg-muted lg:aspect-auto lg:min-h-0">
+              <Image
+                src="/images/tops8.jpg"
+                alt="Model wearing a black and white geometric sleeveless top"
+                fill
+                sizes="(min-width: 1024px) 15vw, (min-width: 640px) 25vw, 50vw"
+                className="object-cover object-top"
+              />
+            </figure>
+            <figure className="relative aspect-[4/5] overflow-hidden bg-muted lg:aspect-auto lg:min-h-0">
+              <Image
+                src="/images/tops9.jpg"
+                alt="Model wearing a multicolor chevron blouse"
+                fill
+                sizes="(min-width: 1024px) 15vw, (min-width: 640px) 25vw, 50vw"
+                className="object-cover object-top"
+              />
+            </figure>
           </div>
-          <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-            <Image src="/images/detail-tops.png" alt="Pintuck and lace detail on a sample blouse" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
-          </div>
-          <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-            <Image src="/images/detail-skirts.png" alt="Accordion pleat development on a satin skirt" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-secondary py-24">
-        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
-          <SectionHeading
-            eyebrow="Design services"
-            title="Everything needed to develop a collection."
-            description="Use our studio for a single style or a complete seasonal line. Every service is included in our development process at no separate design fee for production programs."
-          />
-          <ul className="grid gap-6 md:grid-cols-2">
-            {services.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-5 rounded-lg bg-card p-8">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-2">
-                  <h3 className="font-display text-xl font-bold">{title}</h3>
-                  <p className="leading-relaxed text-muted-foreground">{text}</p>
+          <article className="flex flex-col items-start justify-center gap-5 bg-background p-6 sm:col-span-2 sm:p-8 lg:col-span-10 lg:p-12">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary">Designed around your brief</p>
+            <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p>
+                Many partners come to us with a complete tech pack. Others bring a photo, a vintage garment or a simple
+                brief. Our designers, technical designers, CAD pattern makers and sample sewers work as one team, keeping
+                design intent clear from concept through sampling.
+              </p>
+              <p>
+                We develop tops, dresses, shirts and skirts with an understanding of how each construction is sewn, what it
+                costs and how it performs after washing. Fabric, color, print and trims are reviewed alongside fit and
+                finishing, helping each style move smoothly from showroom to production line.
+              </p>
+            </div>
+            <dl className="grid w-full max-w-3xl grid-cols-3 gap-4 border-t border-border pt-5">
+              {[
+                { value: '18', label: 'Designers & pattern makers' },
+                { value: '2,000+', label: 'Fabric swatches on file' },
+                { value: '7–10', label: 'Days to first proto' },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd className="font-display text-2xl font-bold text-primary sm:text-3xl">{stat.value}</dd>
+                  <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{stat.label}</dd>
                 </div>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </dl>
+          </article>
+        </div>
+
+        <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+          {garmentGallery.map((garment) => (
+            <figure key={garment.image} className="relative aspect-[4/5] overflow-hidden bg-muted">
+              <Image
+                src={garment.image}
+                alt={garment.alt}
+                fill
+                sizes="(min-width: 1024px) 15vw, (min-width: 640px) 33vw, 50vw"
+                className="object-cover object-top"
+              />
+            </figure>
+          ))}
         </div>
       </section>
 

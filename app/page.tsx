@@ -39,7 +39,7 @@ export default function HomePage() {
       <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
         <Image
           src="/images/hero-factory.png"
-          alt="Rows of sewing lines on the VulomeCocomo Apparel factory floor in Cambodia"
+          alt="Rows of sewing lines on the VolumenCocomo Apparel factory floor in Cambodia"
           fill
           priority
           sizes="100vw"
@@ -54,7 +54,7 @@ export default function HomePage() {
             Every size, sewn with the same precision.
           </h1>
           <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
-            VulomeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
+            VolumenCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
             and graded across Missy, Petite and Plus size groups from first sample to final shipment.
           </p>
           <div className="rise flex flex-col gap-3 sm:flex-row [animation-delay:300ms]">
@@ -93,7 +93,7 @@ export default function HomePage() {
             title="A Cambodian factory built for international women’s wear programs."
           />
           <p className="leading-relaxed text-muted-foreground">
-            Founded in Phnom Penh, VulomeCocomo Apparel has grown from a single sewing line into a full-package women’s wear
+            Founded in Phnom Penh, VolumenCocomo Apparel has grown from a single sewing line into a full-package women’s wear
             manufacturer trusted by brands across North America, Europe, Australia and Japan. We focus on four categories and do
             them exceptionally well, rather than trying to make everything.
           </p>
@@ -111,7 +111,7 @@ export default function HomePage() {
             <Image src="/images/sewing-closeup.png" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
           </div>
           <div className="relative col-span-2 row-span-3 overflow-hidden rounded-lg">
-            <Image src="/images/factory-exterior.png" alt="Exterior of the VulomeCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+            <Image src="/images/factory-exterior.png" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
           </div>
           <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-lg bg-accent p-5 text-accent-foreground">
             <p className="font-display text-3xl font-bold">Since 2009</p>
@@ -183,10 +183,10 @@ export default function HomePage() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="relative min-h-96 overflow-hidden rounded-lg">
-          <Image src="/images/team.png" alt="The VulomeCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/team.png" alt="The VolumenCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-8">
-          <SectionHeading eyebrow="Why partner with us" title="The advantages of producing with VulomeCocomo in Cambodia." />
+          <SectionHeading eyebrow="Why partner with us" title="The advantages of producing with VolumeCocomo in Cambodia." />
           <ul className="flex flex-col gap-6">
             {reasons.map((reason) => (
               <li key={reason.title} className="flex gap-4">

@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Compliance',
   description:
-    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VulomeCocomo Apparel.',
+    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VolumenCocomo Apparel.',
 }
 
 const checkpoints = [
@@ -89,7 +89,7 @@ export default function CompliancePage() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-          <Image src="/images/team.png" alt="VulomeCocomo team members" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/team.png" alt="VolumenCocomo team members" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-6">
           <SectionHeading eyebrow="Certifications" title="Independently audited, openly shared." />

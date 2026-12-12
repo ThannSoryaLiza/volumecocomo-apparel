@@ -7,7 +7,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Showroom & Partners',
   description:
-    'Visit the VulomeCocomo showroom in Phnom Penh and learn how we partner with brands and retailers across North America, Europe, Australia and Japan.',
+    'Visit the VolumeCocomo showroom in Phnom Penh and learn how we partner with brands and retailers across North America, Europe, Australia and Japan.',
 }
 
 const markets = [
@@ -52,7 +52,7 @@ export default function ShowroomPage() {
         title="See the collection. Meet the people behind it."
         description="Our Phnom Penh showroom presents the full range of tops, dresses, shirts and skirts we develop and manufacture. It is where partnerships begin, and where long-term brand relationships continue to grow season after season."
         image="/images/showroom.png"
-        imageAlt="VulomeCocomo showroom with rails of women’s tops, dresses, shirts and skirts"
+        imageAlt="VolumeCocomo showroom with rails of women’s tops, dresses, shirts and skirts"
       />
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">

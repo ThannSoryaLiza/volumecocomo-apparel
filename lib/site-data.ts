@@ -1,8 +1,8 @@
 export const company = {
-  name: 'VulomeCocomo Apparel Inc.',
-  shortName: 'VulomeCocomo',
+  name: 'VolumenCocomo Apparel Inc.',
+  shortName: 'VolumeCocomo',
   location: 'Phnom Penh Special Economic Zone, Cambodia',
-  email: 'sales@vulomecocomo.com',
+  email: 'sales@volumecocomo.com',
   phone: '+855 23 000 000',
   hours: 'Mon – Sat, 7:30 – 17:30 (ICT, GMT+7)',
 }

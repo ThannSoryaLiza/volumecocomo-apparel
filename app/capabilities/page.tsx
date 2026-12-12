@@ -54,7 +54,7 @@ export default function CapabilitiesPage() {
         title="Full-package women’s wear, engineered for scale and consistency."
         description="Our facility brings every stage of garment production under one roof, from first pattern to final carton, giving you speed, control and a single team accountable for results."
         image="/images/cutting-room.png"
-        imageAlt="Automated fabric cutting in the VulomeCocomo cutting room"
+        imageAlt="Automated fabric cutting in the VolumeCocomo cutting room"
       />
 
       <section className="border-b bg-card">

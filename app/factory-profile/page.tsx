@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Factory Profile',
   description:
-    'Learn about VulomeCocomo Apparel Inc., a women’s wear garment factory in Phnom Penh, Cambodia, and the people, values and history behind our production.',
+    'Learn about VolumenCocomo Apparel Inc., a women’s wear garment factory in Phnom Penh, Cambodia, and the people, values and history behind our production.',
 }
 
 const milestones = [
@@ -45,14 +45,14 @@ export default function FactoryProfilePage() {
         title="Craftsmanship from Cambodia, built for global brands."
         description="For more than fifteen years we have helped women’s wear brands turn their designs into well-made garments, delivered on time and produced responsibly."
         image="/images/factory-exterior.png"
-        imageAlt="The VulomeCocomo Apparel factory building in Phnom Penh"
+        imageAlt="The VolumenCocomo Apparel factory building in Phnom Penh"
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="flex flex-col gap-6">
           <SectionHeading eyebrow="Our story" title="Started with one line. Grown through trust." />
           <p className="leading-relaxed text-muted-foreground">
-            VulomeCocomo Apparel began with a simple belief: a garment factory in Cambodia could compete with anyone in the world on
+            VolumenCocomo Apparel began with a simple belief: a garment factory in Cambodia could compete with anyone in the world on
             quality, not just on price. Our founders started with forty operators and a small order of knit tops, and they treated
             that first customer as if their future depended on it, because it did.
           </p>
@@ -69,7 +69,7 @@ export default function FactoryProfilePage() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg">
-            <Image src="/images/team.png" alt="VulomeCocomo supervisors and operators on the factory floor" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/team.png" alt="VolumenCocomo supervisors and operators on the factory floor" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-lg">
             <Image src="/images/sampling-room.png" alt="Pattern maker working in the sampling studio" fill sizes="25vw" className="object-cover" />

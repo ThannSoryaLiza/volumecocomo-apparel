@@ -17,7 +17,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-18 max-w-[88rem] items-center justify-between gap-6 px-5 lg:px-8">
-        <Link href="/" className="shrink-0" aria-label="VulomeCocomo Apparel home">
+        <Link href="/" className="shrink-0" aria-label="VolumeCocomo Apparel home">
           <Logo />
         </Link>
 
