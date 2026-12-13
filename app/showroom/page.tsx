@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { CalendarCheck, Globe2, Handshake, Video } from 'lucide-react'
+import { CalendarCheck, Handshake, Video } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 
@@ -12,28 +12,38 @@ export const metadata: Metadata = {
 
 const showroomImages = [
   {
-    src: '/images/showroom.png',
+    src: '/images/showroom1.jpg',
     alt: 'Sunlit VulomeCocomo showroom with clothing rails and a warm wood floor',
   },
   {
-    src: '/images/design-studio.png',
+    src: 'images/showroom2.jpg',
     alt: 'Designer working with garments, fabric swatches and sketches in the studio',
   },
   {
-    src: '/images/sampling-room.png',
+    src: '/images/showroom3.jpg',
     alt: 'Garment samples arranged in the sampling room',
   },
   {
-    src: '/images/fabric-warehouse.png',
+    src: '/images/showroom4.jpg',
     alt: 'Fabric rolls and materials selected for the collection',
   },
 ]
 
-const markets = [
-  { region: 'North America', text: 'Specialty retailers, department store private labels and direct-to-consumer brands in the United States and Canada.' },
-  { region: 'Europe & UK', text: 'Fashion brands and high-street retailers benefiting from Cambodia’s preferential duty access to the EU and UK.' },
-  { region: 'Australia', text: 'Women’s wear labels seeking reliable seasonal programs with strong Plus and Petite size coverage.' },
-  { region: 'Japan & Asia', text: 'Quality-focused brands that demand exacting finishing, measurement tolerance and packaging standards.' },
+const partnerLogos = [
+  { name: 'ILO Qualified Facility', logoSrc: '/images/partners1.jpg' },
+  { name: 'Global WinFashion', logoSrc: '/images/partners2.jpg' },
+  { name: 'CFT Certified Member', logoSrc: '/images/partners3.jpg' },
+  { name: 'Belk', logoSrc: '/images/partners4.jpg' },
+  { name: 'Bealls', logoSrc: '/images/partners5.jpg' },
+  { name: "Bosco's", logoSrc: '/images/partners6.jpg' },
+  { name: 'Cato', logoSrc: '/images/partners7.jpg' },
+  { name: 'Fred Meyer', logoSrc: '/images/partners8.jpg' },
+  { name: 'Gordmans', logoSrc: '/images/partners9.jpg' },
+  { name: "Laura's", logoSrc: '/images/partners10.jpg' },
+  { name: 'Maurices', logoSrc: '/images/partners11.jpg' },
+  { name: 'Meijer', logoSrc: '/images/partners12.jpg' },
+  { name: "Ricki's", logoSrc: '/images/partners13.jpg' },
+  { name: 'AAFES', logoSrc: '/images/partners14.jpg' },
 ]
 
 const partnerTypes = [
@@ -72,7 +82,7 @@ export default function ShowroomPage() {
         eyebrow="Showroom & partners"
         title="See the collection. Meet the people behind it."
         description="Our Phnom Penh showroom presents the full range of tops, dresses, shirts and skirts we develop and manufacture. It is where partnerships begin, and where long-term brand relationships continue to grow season after season."
-        image="/images/showroom.png"
+        image="/images/showroom2.jpg"
         imageAlt="VulomeCocomo showroom with rails of women’s tops, dresses, shirts and skirts"
       />
 
@@ -118,53 +128,57 @@ export default function ShowroomPage() {
           </p>
         </div>
       </section>
-
-      <section className="bg-secondary py-24">
+      <section className="overflow-hidden bg-white py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
-          <SectionHeading
-            eyebrow="Ways to visit"
-            title="Visit in person, online or at a trade fair."
-            align="center"
-          />
-          <ul className="grid gap-6 md:grid-cols-3">
-            {visitOptions.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex flex-col gap-4 rounded-lg bg-card p-8">
-                <span className="flex size-12 items-center justify-center rounded-md bg-accent text-accent-foreground">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="font-display text-xl font-bold">{title}</h3>
-                <p className="leading-relaxed text-muted-foreground">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        <div className="flex flex-col gap-8">
           <SectionHeading
             eyebrow="Our partners"
             title="Trusted by brands in four major markets."
             description="We work with more than 40 active brand and retail partners. Most have worked with us for over five seasons."
+            align="center"
           />
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {markets.map((market) => (
-              <li key={market.region} className="flex flex-col gap-2 border-t-2 border-accent pt-4">
-                <h3 className="flex items-center gap-2 font-display text-lg font-bold">
-                  <Globe2 className="size-4 text-primary" aria-hidden="true" />
-                  {market.region}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{market.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted lg:aspect-auto">
-          <Image src="/images/partners-meeting.png" alt="Merchandiser presenting fabric swatches and a sample dress to visiting buyers" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <div className="w-full overflow-hidden" aria-label="Partner logos">
+            <svg aria-hidden="true" className="absolute h-0 w-0" focusable="false">
+              <defs>
+                <filter id="partner-logo-matte" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.329 1.108 0.112 0 -0.55"
+                  />
+                </filter>
+              </defs>
+            </svg>
+            <div className="partner-marquee-track flex w-max hover:[animation-play-state:paused]">
+              {[0, 1].map((copy) => (
+                <ul
+                  key={copy}
+                  className="flex shrink-0 gap-6 pr-6"
+                  aria-hidden={copy === 1}
+                >
+                  {partnerLogos.map((partner) => (
+                    <li
+                      key={partner.name}
+                      className="flex h-[100px] w-[190px] shrink-0 items-center justify-center rounded-lg border border-border/60 bg-white px-8 shadow-sm sm:w-[210px]"
+                    >
+                      <div className="relative h-[72px] w-full max-w-[170px]">
+                        <Image
+                          src={partner.logoSrc}
+                          alt={copy === 0 ? partner.name : ''}
+                          fill
+                          sizes="170px"
+                          className="object-contain"
+                          style={{ filter: 'url(#partner-logo-matte)' }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="bg-primary py-24 text-primary-foreground">
+      {/* <section className="bg-primary py-24 text-primary-foreground">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8">
           <div className="flex flex-col gap-6">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Who we work with</p>
@@ -192,7 +206,7 @@ export default function ShowroomPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </section> */}
 
       <CtaBand />
     </>
