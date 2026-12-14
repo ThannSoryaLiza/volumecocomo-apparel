@@ -33,72 +33,69 @@ export default function DesignProfilePage() {
         eyebrow="Design profile"
         title="A design studio inside the factory, built to speed up your season."
         description="Our in-house design and development team turns ideas into production-ready garments. Because designers, pattern makers and sample sewers sit next to the production floor, every design is engineered to be beautiful, wearable and efficient to manufacture."
-        image="/images/design-studio.png"
-        imageAlt="Designer sketching dress concepts with fabric swatches in the VolumeCocomo studio"
+        image="/images/design-profile.jpg"
+        imageAlt="Garment workers sewing apparel on the production floor"
       />
 
-      <section className="mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-px border-b border-border bg-border sm:grid-cols-2 lg:grid-cols-12">
-          <div className="grid grid-cols-2 gap-px bg-border sm:col-span-2 lg:col-span-2 lg:grid-cols-1 lg:grid-rows-2 lg:min-h-[30rem]">
-            <figure className="relative aspect-[4/5] overflow-hidden bg-muted lg:aspect-auto lg:min-h-0">
-              <Image
-                src="/images/tops8.jpg"
-                alt="Model wearing a black and white geometric sleeveless top"
-                fill
-                sizes="(min-width: 1024px) 15vw, (min-width: 640px) 25vw, 50vw"
-                className="object-cover object-top"
-              />
-            </figure>
-            <figure className="relative aspect-[4/5] overflow-hidden bg-muted lg:aspect-auto lg:min-h-0">
-              <Image
-                src="/images/tops9.jpg"
-                alt="Model wearing a multicolor chevron blouse"
-                fill
-                sizes="(min-width: 1024px) 15vw, (min-width: 640px) 25vw, 50vw"
-                className="object-cover object-top"
-              />
-            </figure>
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.6fr)] lg:items-center lg:px-8">
+        <div className="flex flex-col gap-6">
+          <SectionHeading eyebrow="Our company" title="Fashion insight, thoughtful sourcing, and dependable quality." />
+          <div className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p>
+              Designers and merchandisers travel to Europe and Asia throughout the year to find the latest fashions and
+              spot the newest trends.
+            </p>
+            <p>
+              We offer an extensive sourcing network which delivers to you a cost effective, quality conscious and
+              on-time product.
+            </p>
+            <p>
+              VolumeCocomo will work with your tech pack, your design team and/or create new products to generate the
+              items you need your buyers. We create exclusive and focused product essentially acting as an extension of
+              your business.
+            </p>
+            <p>
+              With an extremely large and diverse clientele we are able to offer research and analysis to spot trends
+              nationally and within each market.
+            </p>
+            <p>
+              All fabrics and trims are tested to meet governmental standards. All factories are routinely evaluated to
+              ensure quality, efficiency, and compliance.
+            </p>
           </div>
-
-          <article className="flex flex-col items-start justify-center gap-5 bg-background p-6 sm:col-span-2 sm:p-8 lg:col-span-10 lg:p-12">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary">Designed around your brief</p>
-            <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              <p>
-                Many partners come to us with a complete tech pack. Others bring a photo, a vintage garment or a simple
-                brief. Our designers, technical designers, CAD pattern makers and sample sewers work as one team, keeping
-                design intent clear from concept through sampling.
-              </p>
-              <p>
-                We develop tops, dresses, shirts and skirts with an understanding of how each construction is sewn, what it
-                costs and how it performs after washing. Fabric, color, print and trims are reviewed alongside fit and
-                finishing, helping each style move smoothly from showroom to production line.
-              </p>
-            </div>
-            <dl className="grid w-full max-w-3xl grid-cols-3 gap-4 border-t border-border pt-5">
-              {[
-                { value: '18', label: 'Designers & pattern makers' },
-                { value: '2,000+', label: 'Fabric swatches on file' },
-                { value: '7–10', label: 'Days to first proto' },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="font-display text-2xl font-bold text-primary sm:text-3xl">{stat.value}</dd>
-                  <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
         </div>
+        <div className="mx-auto grid w-[94%] grid-cols-2 gap-4 lg:mx-0 lg:w-full">
+          <figure className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
+            <Image
+              src="/images/tops8.jpg"
+              alt="Model wearing a black and white geometric sleeveless top"
+              fill
+              sizes="(min-width: 1024px) 20vw, 45vw"
+              className="object-contain"
+            />
+          </figure>
+          <figure className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
+            <Image
+              src="/images/tops9.jpg"
+              alt="Model wearing a multicolor chevron blouse"
+              fill
+              sizes="(min-width: 1024px) 20vw, 45vw"
+              className="object-contain"
+            />
+          </figure>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+      <section className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-[94%] max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3">
           {garmentGallery.map((garment) => (
-            <figure key={garment.image} className="relative aspect-[4/5] overflow-hidden bg-muted">
+            <figure key={garment.image} className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
               <Image
                 src={garment.image}
                 alt={garment.alt}
                 fill
-                sizes="(min-width: 1024px) 15vw, (min-width: 640px) 33vw, 50vw"
-                className="object-cover object-top"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 33vw, 50vw"
+                className="object-contain"
               />
             </figure>
           ))}
@@ -122,8 +119,8 @@ export default function DesignProfilePage() {
 
       <section className="bg-primary py-24 text-primary-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/size-range.png" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <div className="relative mx-auto aspect-[5/6] w-[94%] overflow-hidden rounded-lg bg-white lg:max-w-[32rem]">
+            <Image src="/images/size-range.png" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
           </div>
           <div className="flex flex-col gap-6">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Inclusive by design</p>
@@ -143,7 +140,7 @@ export default function DesignProfilePage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand fullWidth compactHeading samplePlanDays="three" />
     </>
   )
 }
