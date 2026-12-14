@@ -11,12 +11,13 @@ export const metadata: Metadata = {
 }
 
 const facilities = [
-  { label: 'Factory floor area', value: '24,000 m²' },
+  { label: 'Factory floor area', value: '10,000 m²' },
   { label: 'Sewing lines', value: '28' },
   { label: 'Monthly capacity', value: '150,000 pcs' },
   { label: 'Sewing machines', value: '1,100+' },
-  { label: 'Sample room capacity', value: '400 samples / month' },
-  { label: 'Export ports', value: 'Sihanoukville · Phnom Penh' },
+  { label: 'Sample room capacity', value: '400 samples/month' },
+  { label: 'Export port', value: 'Phnom Penh' },
+  { label: 'Export port', value: 'Sihanoukville' },
 ]
 
 const equipment = [
@@ -58,11 +59,11 @@ export default function CapabilitiesPage() {
       />
 
       <section className="border-b bg-card">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border px-0 md:grid-cols-3 lg:grid-cols-6">
+        <dl className="mx-auto grid h-28 max-w-7xl grid-cols-7 gap-px overflow-hidden bg-border px-0">
           {facilities.map((f) => (
-            <div key={f.label} className="flex flex-col gap-1 bg-card px-6 py-8">
-              <dt className="order-2 text-sm text-muted-foreground">{f.label}</dt>
-              <dd className="order-1 font-display text-2xl font-bold tracking-tight text-primary">{f.value}</dd>
+            <div key={`${f.label}-${f.value}`} className="flex min-w-0 flex-col items-center justify-center gap-0 overflow-hidden bg-card px-2 py-3 text-center sm:px-3 lg:px-6">
+              <dt className="order-2 w-full truncate text-center text-[clamp(0.4rem,0.8vw,0.75rem)] text-muted-foreground">{f.label}</dt>
+              <dd className="order-1 w-full break-all whitespace-normal text-center font-display text-[clamp(0.45rem,1.4vw,1.25rem)] font-bold leading-tight tracking-tight text-primary">{f.value}</dd>
             </div>
           ))}
         </dl>

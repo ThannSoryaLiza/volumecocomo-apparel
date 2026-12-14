@@ -17,12 +17,11 @@ const modes = [
 ]
 
 const transit = [
-  { destination: 'Los Angeles, USA', sea: '18 – 22 days', air: '2 – 3 days' },
-  { destination: 'New York, USA', sea: '30 – 35 days', air: '3 – 4 days' },
-  { destination: 'Rotterdam, Netherlands', sea: '26 – 30 days', air: '2 – 3 days' },
-  { destination: 'Felixstowe, UK', sea: '28 – 32 days', air: '2 – 3 days' },
-  { destination: 'Sydney, Australia', sea: '16 – 20 days', air: '2 days' },
-  { destination: 'Tokyo, Japan', sea: '10 – 14 days', air: '1 – 2 days' },
+  { destination: 'Phnom Penh, Cambodia', sea: 'Origin' },
+  { destination: 'Preah Sihanouk, Cambodia', sea: 'Regional transfer' },
+  { destination: 'Vietnam', sea: 'Regional hub' },
+  { destination: 'China', sea: 'Regional hub' },
+  { destination: 'Los Angeles, USA', sea: '18 – 22 days' },
 ]
 
 const services = [
@@ -101,13 +100,12 @@ export default function LogisticsPage() {
           />
         </div>
         <div className="overflow-x-auto rounded-lg border lg:col-span-3">
-          <table className="w-full min-w-[480px] text-left text-sm">
+          <table className="w-full text-left text-sm">
             <caption className="sr-only">Indicative transit times from Cambodia</caption>
             <thead className="bg-primary text-primary-foreground">
               <tr>
                 <th scope="col" className="px-5 py-4 font-display font-semibold">Destination</th>
                 <th scope="col" className="px-5 py-4 font-display font-semibold">Sea freight</th>
-                <th scope="col" className="px-5 py-4 font-display font-semibold">Air freight</th>
               </tr>
             </thead>
             <tbody>
@@ -115,7 +113,6 @@ export default function LogisticsPage() {
                 <tr key={row.destination} className="border-t bg-card">
                   <th scope="row" className="px-5 py-4 font-medium">{row.destination}</th>
                   <td className="px-5 py-4 text-muted-foreground">{row.sea}</td>
-                  <td className="px-5 py-4 text-muted-foreground">{row.air}</td>
                 </tr>
               ))}
             </tbody>
