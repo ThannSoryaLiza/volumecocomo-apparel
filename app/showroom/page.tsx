@@ -55,6 +55,68 @@ const partnerTypes = [
   'Sourcing agents and buying offices',
 ]
 
+const oneStopSolutions = [
+  {
+    number: '01',
+    title: 'OUR SALES TEAM',
+    text: 'Friendly and competent, our seasoned sales division is eager to discuss, analyze and provide service in any of our offices or virtually via our global network.',
+  },
+  {
+    number: '02',
+    title: 'DESIGN',
+    text: 'Our fully staffed design team—from merchandisers to designers—maintains contemporary libraries of art and silhouettes, all available at no up-front cost for your product development.',
+  },
+  {
+    number: '03',
+    title: 'GLOBAL SOURCING',
+    text: 'Our global sourcing network of textiles and trim is also available at no up-front cost to our partners.',
+  },
+  {
+    number: '04',
+    title: 'MANUFACTURING',
+    text: 'Our manufacturing division is fully certified with WRAP, ILO, C-TPAT, SGS, and Bureau Veritas. Currently our manufacturing capabilities stand at 2.5 million units per month.',
+  },
+  {
+    number: '05',
+    title: 'DELIVERY',
+    text: 'We pride ourselves on timely delivery and our world-wide reach. All delivery deadlines and specifications are rigorously adhered to.',
+  },
+  {
+    number: '06',
+    title: 'SPECIALTY',
+    text: "Women's fashion is our specialty. We excel in providing rack-ready misses, petite, plus, juniors, and girl's clothing in both knit and woven fabrications.",
+  },
+  {
+    number: '07',
+    title: 'OUR PRICE',
+    text: 'Our vertically integrated system cuts out middlemen and enables VolumeCocomo to meet strict costing guidelines. Our clients realize the value in providing a direct one-stop source for price-point fashion.',
+  },
+  {
+    number: '08',
+    title: 'OUR CLIENTS',
+    text: 'Our clients include proven major retailers like AAFES, Ashley Stewart, Avenue, Belk, Bealls Florida, Boscove\'s, Cato, Dressbarn, Fred Meyer, Gordman\'s, Maurices, Meijer, Ricki\'s, Sears, Stage Stores, Stein Mart, Vanity Fair, Walmart, and Wrangler.',
+  },
+]
+
+const textileArchive = [
+  {
+    src: '/images/manufacture1.jpg',
+    alt: 'Textile rolls organized in the fabric warehouse',
+  },
+  {
+    src: '/images/manufacture2.jpg',
+    alt: 'Textile and lace detail on a fashion top',
+  },
+  {
+    src: '/images/manufacture3.jpg',
+    alt: 'Print and construction detail on a dress',
+  },
+  {
+    src: '/images/manufacture4.jpg',
+    alt: 'Textile detail on a shirt',
+  },
+]
+
 const visitOptions = [
   {
     icon: CalendarCheck,
@@ -86,7 +148,7 @@ export default function ShowroomPage() {
         imageAlt="VulomeCocomo showroom with rails of women’s tops, dresses, shirts and skirts"
       />
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-8 pt-12 sm:pb-10 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pb-10 lg:pt-20">
         <div className="relative aspect-auto overflow-hidden rounded-lg bg-muted sm:aspect-[4/3]">
           <div className="grid grid-cols-1 gap-2.5 sm:h-full sm:grid-cols-12">
             <div className="relative aspect-[4/3] min-h-0 overflow-hidden sm:col-span-8 sm:h-full sm:aspect-auto">
@@ -128,8 +190,8 @@ export default function ShowroomPage() {
           </p>
         </div>
       </section>
-      <section className="overflow-hidden bg-white py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
+      <section className="overflow-hidden bg-white pb-8 pt-10 sm:pb-10 sm:pt-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:gap-10 lg:px-8">
           <SectionHeading
             eyebrow="Our partners"
             title="Trusted by brands in four major markets."
@@ -178,35 +240,65 @@ export default function ShowroomPage() {
         </div>
       </section>
 
-      {/* <section className="bg-primary py-24 text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="flex flex-col gap-6">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Who we work with</p>
-            <h2 className="font-display text-3xl font-bold leading-tight text-balance md:text-4xl">
-              A partnership model that grows with your brand.
+      <section className="bg-background pb-24 pt-12 sm:pt-16 lg:pt-20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 lg:px-8 ">
+          <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
+              ONE STOP SOLUTION
             </h2>
-            <p className="leading-relaxed text-primary-foreground/80">
-              Each partner is assigned a dedicated merchandiser who manages development, costing, production updates and
-              shipping in one thread. Weekly work-in-progress reports, photos from the line and transparent timelines mean
-              you always know where your order stands.
+            <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              DESIGN TO MANUFACTURE
             </p>
-            <blockquote className="mt-4 border-l-2 border-accent pl-6">
-              <p className="text-lg leading-relaxed text-pretty">
-                {'“Their Plus-size fit development is the best we have seen in the region. Returns on our dress program dropped noticeably in the first season.”'}
-              </p>
-              <footer className="mt-3 text-sm text-primary-foreground/70">Head of Sourcing, European women’s wear brand</footer>
-            </blockquote>
-          </div>
-          <ul className="flex flex-col gap-3 self-center">
-            {partnerTypes.map((type) => (
-              <li key={type} className="flex items-center gap-4 rounded-md border border-primary-foreground/15 px-5 py-4">
-                <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                {type}
-              </li>
+            <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">
+              VolumeCocomo is your one stop solution for fashion. Our worldwide team can meet and exceed your needs from our offices in New York, Los Angeles, Korea, China, and Cambodia.
+            </p>
+            <div className="mt-8 h-0.5 w-16 bg-accent" aria-hidden="true" />
+          </header>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {oneStopSolutions.map((solution) => (
+              <article
+                key={solution.number}
+                className="group relative min-h-[180px] overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-[transform,border-color,box-shadow] duration-300 md:hover:-translate-y-1 md:hover:scale-[1.015] md:hover:border-primary/40 md:hover:shadow-xl"
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-300 md:group-hover:scale-x-100"
+                />
+                <div className="p-6 transition-transform duration-300 md:group-hover:-translate-y-1 md:p-8">
+                  <h3 className="font-display text-base font-bold uppercase tracking-wide">
+                    <span className="mr-2 text-primary">{solution.number} /</span>
+                    {solution.title}
+                  </h3>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">{solution.text}</p>
+                </div>
+              </article>
             ))}
-          </ul>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <h2 className="text-center font-display text-2xl font-bold uppercase tracking-[0.16em] md:text-3xl">
+              TEXTILE &amp; PRINT ARCHIVE
+            </h2>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+              {textileArchive.map((image) => (
+                <div
+                  key={image.src}
+                  className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-muted"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </section> */}
+      </section>
 
       <CtaBand />
     </>
