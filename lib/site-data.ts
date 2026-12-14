@@ -1,10 +1,10 @@
 export const company = {
   name: 'VulomeCocomo Apparel Inc.',
   shortName: 'VulomeCocomo',
-  location: 'Phnom Penh Special Economic Zone, Cambodia',
-  email: 'sales@vulomecocomo.com',
-  phone: '+855 23 000 000',
-  hours: 'Mon – Sat, 7:30 – 17:30 (ICT, GMT+7)',
+  location: 'Phum Trapeng Thleng sangkat Chomchao, khan Dongkor, Phnom Penh, Cambodia',
+  emails: ['info@volumecocomom.com'],
+  phones: ['+855 23-995-636','+855 78 55 727'],
+  hours: 'Mon – Sat, 7:30 AM – 4:30 PM; Mon – Sat, 8:00 AM – 5:00 PM',
 }
 
 export const navLinks = [

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 }
 
 const details = [
-  { icon: MapPin, label: 'Factory address', value: company.location },
-  { icon: Mail, label: 'Sales inquiries', value: company.email, href: `mailto:${company.email}` },
-  { icon: Phone, label: 'Phone', value: company.phone },
-  { icon: Clock, label: 'Office hours', value: company.hours },
+  { icon: MapPin, label: 'Factory address', values: [company.location] },
+  { icon: Mail, label: 'Sales inquiries', values: company.emails, hrefPrefix: 'mailto:' },
+  { icon: Phone, label: 'Phone', values: company.phones },
+  { icon: Clock, label: 'Office hours', values: [company.hours] },
 ]
 
 export default function ContactPage() {
@@ -36,25 +36,29 @@ export default function ContactPage() {
           <div className="flex flex-col gap-6 rounded-lg bg-primary p-8 text-primary-foreground">
             <h2 className="font-display text-2xl font-bold">Get in touch</h2>
             <ul className="flex flex-col gap-5">
-              {details.map(({ icon: Icon, label, value, href }) => (
+              {details.map(({ icon: Icon, label, values, hrefPrefix }) => (
                 <li key={label} className="flex gap-4">
                   <Icon className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
                   <div>
                     <p className="text-xs uppercase tracking-wider text-primary-foreground/70">{label}</p>
-                    {href ? (
-                      <a href={href} className="font-medium hover:underline">
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="font-medium">{value}</p>
-                    )}
+                    <div className="font-medium">
+                      {values.map((value) =>
+                        hrefPrefix ? (
+                          <a key={value} href={`${hrefPrefix}${value}`} className="block hover:underline">
+                            {value}
+                          </a>
+                        ) : (
+                          <p key={value}>{value}</p>
+                        ),
+                      )}
+                    </div>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-            <Image src="/images/factory-exterior.png" alt="VulomeCocomo factory exterior" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/factory.jpg" alt="VulomeCocomo factory exterior" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <div className="flex flex-col gap-3 rounded-lg border bg-card p-6">
             <h2 className="font-display text-lg font-bold">Visit the factory</h2>
