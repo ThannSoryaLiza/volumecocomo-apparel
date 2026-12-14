@@ -140,7 +140,7 @@ export default function DesignProfilePage() {
         </div>
       </section>
 
-      <CtaBand fullWidth compactHeading samplePlanDays="three" />
+      <CtaBand />
     </>
   )
 }
