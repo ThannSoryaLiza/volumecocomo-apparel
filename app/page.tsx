@@ -21,7 +21,7 @@ const reasons = [
   },
   {
     title: 'Full size-range expertise',
-    text: 'Few factories truly specialize in Missy, Petite and Plus at once. We maintain separate fit blocks and live fit models for each group, so every size fits as intended.',
+    text: 'Few factories truly specialize in Missy, Petit and Plus at once. We maintain separate fit blocks and live fit models for each group, so every size fits as intended.',
   },
   {
     title: 'One accountable partner',
@@ -55,7 +55,7 @@ export default function HomePage() {
           </h1>
           <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
             VulomeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
-            and graded across Missy, Petite and Plus size groups from first sample to final shipment.
+            and graded across Missy, Petit and Plus size groups from first sample to final shipment.
           </p>
           <div className="rise flex flex-col gap-3 sm:flex-row [animation-delay:300ms]">
             <Link
@@ -146,10 +146,10 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Size groups"
               title="Three fit blocks, one consistent standard."
-              description="Every category we produce is available in Missy, Petite and Plus. Each group is developed on its own block, not simply scaled up or down."
+              description="Every category we produce is available in Missy, Petit and Plus. Each group is developed on its own block, not simply scaled up or down."
             />
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-              <Image src="/images/size-range.png" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <Image src="/images/size-range.png" alt="Three models wearing garments in Petit, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
           </div>
           <div className="flex flex-col justify-end lg:col-span-3">

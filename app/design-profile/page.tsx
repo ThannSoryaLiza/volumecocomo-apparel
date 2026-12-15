@@ -7,7 +7,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Design Profile',
   description:
-    'The VulomeCocomo design and development studio: trend research, CAD pattern making, fabric sourcing and fit development for Missy, Petite and Plus.',
+    'The VulomeCocomo design and development studio: trend research, CAD pattern making, fabric sourcing and fit development for Missy, Petit and Plus.',
 }
 
 const services = [
@@ -24,7 +24,7 @@ const services = [
   {
     icon: Ruler,
     title: 'CAD pattern & grading',
-    text: 'Patterns are built digitally on Missy, Petite and Plus base blocks, then graded with size-group-specific rules. Digital markers are shared with the cutting room to protect fabric yield from the very first sample.',
+    text: 'Patterns are built digitally on Missy, Petit and Plus base blocks, then graded with size-group-specific rules. Digital markers are shared with the cutting room to protect fabric yield from the very first sample.',
   },
   {
     icon: Shirt,
@@ -37,7 +37,7 @@ const workflow = [
   { title: 'Brief', text: 'We start from your tech pack, a reference garment, a sketch or simply a target customer and price.' },
   { title: 'Concept', text: 'Mood boards, silhouettes, fabric and trim proposals are presented for review and selection.' },
   { title: 'Proto', text: 'First samples are produced within 7 to 10 working days with costing included.' },
-  { title: 'Fit', text: 'Live fit sessions for Missy, Petite and Plus with detailed comments and pattern corrections.' },
+  { title: 'Fit', text: 'Live fit sessions for Missy, Petit and Plus with detailed comments and pattern corrections.' },
   { title: 'Approve', text: 'Size-set and pre-production samples are sealed as the standard for bulk production.' },
 ]
 
@@ -133,17 +133,17 @@ export default function DesignProfilePage() {
       <section className="bg-primary py-24 text-primary-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/size-range.png" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/size-range.png" alt="Garments shown across Missy, Petit and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div className="flex flex-col gap-6">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Inclusive by design</p>
             <h2 className="font-display text-3xl font-bold leading-tight text-balance md:text-4xl">
-              Designed for Missy, Petite and Plus from the first sketch.
+              Designed for Missy, Petit and Plus from the first sketch.
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
               Size inclusivity is not an afterthought in our studio. When a new style is sketched, our designers already
               consider how the neckline, waist position, hem length and volume will translate to a shorter frame or a
-              fuller figure. Petite and Plus are developed on their own base blocks and fit on their own live models.
+              fuller figure. Petit and Plus are developed on their own base blocks and fit on their own live models.
             </p>
             <p className="leading-relaxed text-primary-foreground/80">
               That approach produces collections where every customer sees the same design intent, and brands see fewer

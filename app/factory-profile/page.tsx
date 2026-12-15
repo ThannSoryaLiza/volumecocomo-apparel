@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const milestones = [
   { year: '2009', text: 'Founded in Phnom Penh with a single sewing line of 40 operators producing knit tops for a regional buyer.' },
   { year: '2013', text: 'Opened our in-house sampling studio and introduced CAD pattern making to support full-package development.' },
-  { year: '2016', text: 'Added dedicated Petite and Plus fit blocks, becoming one of the few local factories specializing in all three size groups.' },
+  { year: '2016', text: 'Added dedicated Petit and Plus fit blocks, becoming one of the few local factories specializing in all three size groups.' },
   { year: '2020', text: 'Moved to our purpose-built facility in the Special Economic Zone with automated cutting and 28 production lines.' },
   { year: '2024', text: 'Installed rooftop solar and achieved independent social and environmental compliance certifications.' },
   { year: 'Today', text: 'Producing 1.8 million garments per year for brands and retailers across four continents.' },
@@ -64,7 +64,7 @@ export default function FactoryProfilePage() {
           <p className="leading-relaxed text-muted-foreground">
             We chose to specialize deliberately. Instead of producing every possible product, we focus on four women’s wear
             categories, tops, dresses, shirts and skirts, and we invest heavily in the expertise needed to make them fit perfectly
-            across Missy, Petite and Plus size groups.
+            across Missy, Petit and Plus size groups.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">

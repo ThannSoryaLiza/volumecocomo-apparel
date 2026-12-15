@@ -11,7 +11,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-5">
           <Logo inverted />
           <p className="text-sm leading-relaxed text-primary-foreground/75">
-            A women’s wear garment manufacturer in Cambodia, producing tops, dresses, shirts and skirts in Missy, Petite and Plus
+            A women’s wear garment manufacturer in Cambodia, producing tops, dresses, shirts and skirts in Missy, Petit and Plus
             sizes for brands and retailers worldwide.
           </p>
         </div>
@@ -39,7 +39,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li className="pt-2 text-primary-foreground/60">Missy · Petite · Plus Size</li>
+            <li className="pt-2 text-primary-foreground/60">Missy · Petit · Plus Size</li>
           </ul>
         </div>
 

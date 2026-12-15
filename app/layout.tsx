@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s | VulomeCocomo Apparel Inc.',
   },
   description:
-    'VulomeCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petite and Plus sizes for international brands and retailers.',
+    'VulomeCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petit and Plus sizes for international brands and retailers.',
   generator: 'v0.app',
   icons: {
     icon: [

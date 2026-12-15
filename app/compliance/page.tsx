@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Compliance',
   description:
-    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VulomeCocomo Apparel.',
+    'Inline and final AQL inspection, measurement control for Missy, Petit and Plus sizes, and responsible, audited production at VulomeCocomo Apparel.',
 }
 
 const checkpoints = [
@@ -45,7 +45,7 @@ export default function CompliancePage() {
           </p>
           <p className="leading-relaxed text-muted-foreground">
             Measurement control is especially important for a factory working across three size groups. We maintain separate
-            approved spec sheets and tolerance tables for Missy, Petite and Plus, and inspectors check against the correct sheet
+            approved spec sheets and tolerance tables for Missy, Petit and Plus, and inspectors check against the correct sheet
             for every bundle.
           </p>
           <div className="relative mt-2 aspect-[4/3] overflow-hidden rounded-lg">

@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 const markets = [
   { region: 'North America', text: 'Specialty retailers, department store private labels and direct-to-consumer brands in the United States and Canada.' },
   { region: 'Europe & UK', text: 'Fashion brands and high-street retailers benefiting from Cambodia’s preferential duty access to the EU and UK.' },
-  { region: 'Australia', text: 'Women’s wear labels seeking reliable seasonal programs with strong Plus and Petite size coverage.' },
+  { region: 'Australia', text: 'Women’s wear labels seeking reliable seasonal programs with strong Plus and Petit size coverage.' },
   { region: 'Japan & Asia', text: 'Quality-focused brands that demand exacting finishing, measurement tolerance and packaging standards.' },
 ]
 
 const partnerTypes = [
   'Private label programs for department stores and retail chains',
   'Seasonal collections for independent fashion brands',
-  'Size-inclusive lines for Plus and Petite specialists',
+  'Size-inclusive lines for Plus and Petit specialists',
   'Repeat basics and core programs with stable re-orders',
   'Start-up and growing brands with development support',
   'Sourcing agents and buying offices',
@@ -63,7 +63,7 @@ export default function ShowroomPage() {
           <SectionHeading eyebrow="The showroom" title="Over 600 current samples, merchandised by category." />
           <p className="leading-relaxed text-muted-foreground">
             The showroom is organized by category and size group so buyers can compare construction, fabric and fit side by
-            side. Each rail tells a color and fabric story for the upcoming season, with Missy, Petite and Plus versions
+            side. Each rail tells a color and fabric story for the upcoming season, with Missy, Petit and Plus versions
             displayed together to show how our grading keeps the design consistent.
           </p>
           <p className="leading-relaxed text-muted-foreground">
