@@ -9,11 +9,11 @@ export function SizeGroups({ compact = false }: { compact?: boolean }) {
           <div className="flex h-full flex-col gap-4 rounded-md bg-card p-6">
             <div className="flex items-baseline justify-between gap-3 border-b pb-4">
               <h3 className="font-display text-2xl font-bold tracking-tight">{group.label}</h3>
-              <span className="rounded-sm bg-primary px-2 py-1 font-display text-[11px] font-semibold uppercase tracking-widest text-primary-foreground">
+            </div>
+            <span className="rounded-sm bg-primary px-2 py-1 font-display text-[11px] font-semibold uppercase tracking-widest text-primary-foreground text-center">
                 Size group
               </span>
-            </div>
-            <dl className="grid grid-cols-2 gap-4 text-sm">
+            <dl className="grid grid-cols-1 gap-4 text-sm">
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">Range</dt>
                 <dd className="mt-1 font-medium">{group.range}</dd>

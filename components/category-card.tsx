@@ -12,7 +12,7 @@ export function CategoryCard({ category }: { category: Category }) {
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">
         <Image
           src={category.image}
-          alt={`${category.name} sample from VulomeCocomo Apparel`}
+          alt={`${category.name} sample from VolumenCocomo Apparel`}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"

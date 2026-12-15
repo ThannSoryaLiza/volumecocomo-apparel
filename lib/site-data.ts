@@ -1,10 +1,12 @@
 export const company = {
   name: 'VulomeCocomo Apparel Inc.',
   shortName: 'VulomeCocomo',
-  location: 'Phnom Penh Special Economic Zone, Cambodia',
-  email: 'sales@vulomecocomo.com',
-  phone: '+855 23 000 000',
-  hours: 'Mon – Sat, 7:30 – 17:30 (ICT, GMT+7)',
+  location: 'Phum Trapeng Thleng sangkat Chomchao, khan Dongkor, Phnom Penh, Cambodia',
+  email: 'info@volumecocomom.com',
+  phone: '+855 23-995-636',
+  emails: ['info@volumecocomom.com'],
+  phones: ['+855 23-995-636','+855 78 55 727'],
+  hours: 'Mon – Sat, 7:30 AM – 4:30 PM; Mon – Sat, 8:00 AM – 5:00 PM',
 }
 
 export const navLinks = [
@@ -74,8 +76,8 @@ export const categories: Category[] = [
     slug: 'tops',
     name: '',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
-    image: '/images/product2.webp',
-    detailImage: '/images/detail-tops.png',
+    image: '/images/3CNP4D6395643_HOUS_0001.JPG',
+    detailImage: '/images/3CNP4D6395643_HOUS_0001.JPG',
     summary:
       'From everyday polyester-spandex knit tops to detailed rayon and woven blouses, women’s tops are the core, highest-volume production program at our Phnom Penh facility.',
 
@@ -99,10 +101,10 @@ export const categories: Category[] = [
   },
   {
     slug: 'dresses',
-    name: '',
-    tagline: 'DAY, OCCASION, MAXI, MIDI & KNIT DRESSES',
-    image: 'images/product3.webp',
-    detailImage: 'images/product1.jpg',
+    name: 'Dresses',
+    tagline: 'Day, occasion, maxi, midi and knit dresses',
+    image: '/images/3CNP4D9494817G_HOUS_0001.JPG',
+    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
     'Dresses require precision across fit, drape and finishing, making them one of the core strengths of our Phnom Penh manufacturing operation.',
     description: [
@@ -124,10 +126,10 @@ export const categories: Category[] = [
   },
   {
     slug: 'shirts',
-    name: '',
-    tagline: ' BUTTON-DOWNS, CAMP COLLARS, EMBELLISHED & TUNIC SHIRTS',
-    image: 'images/product1.webp',
-    detailImage: '/images/detail-shirts.png',
+    name: 'Shirts',
+    tagline: 'Button-downs, camp collars, oversized and tunic shirts',
+    image: '/images/251959_0002.JPG',
+    detailImage: '/images/254628_0001.JPG',
     summary:
     'Precisely tailored women’s woven shirts, where clean collars, straight plackets and intricate neckline trims define the quality.',
     description: [
@@ -151,8 +153,8 @@ export const categories: Category[] = [
     slug: 'skirts',
     name: '',
     tagline: 'Pleated, A-line, wrap, maxi and pencil skirts',
-    image: '/images/product4.webp',
-    detailImage: '/images/detail-skirts.png',
+    image: '/images/1_0006.JPG',
+    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
      'Skirts engineered for fluid movement and clean drape, from crisp sunray pleats and tailored pencil silhouettes to tiered, pull on maxis.',
     description: [
@@ -181,27 +183,27 @@ export function getCategory(slug: string) {
 export const processSteps = [
   {
     title: 'Design & Development',
-    image: '/images/sampling-room.png',
+    image: '/images/cap-design.webp',
     text: 'We review your tech pack, reference samples or sketches, recommend fabrics and trims, and create first patterns using CAD pattern systems for every size group.',
   },
   {
     title: 'Sampling & Fit',
-    image: '/images/sewing-closeup.png',
-    text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petit and Plus models.',
+    image: '/images/cap-sampling.webp',
+    text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cutting-room.png',
+    image: '/images/cap-floor-l1.webp',
     text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
   },
   {
     title: 'Sewing & Finishing',
-    image: '/images/hero-factory.png',
+    image: '/images/cap-sewing.webp',
     text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
   },
   {
     title: 'Inspection & Shipping',
-    image: '/images/packing.png',
+    image: '/images/cap-finishing-l5.webp',
     text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
   },
 ]
