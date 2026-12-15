@@ -167,9 +167,9 @@ export default function DesignProfilePage() {
         </ol>
       </section>
 
-      <section className="bg-primary py-24 text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="relative mx-auto aspect-[5/6] w-[94%] overflow-hidden rounded-lg bg-white lg:max-w-[32rem]">
+      <section className="bg-primary py-8 text-primary-foreground md:py-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8 -mt-9">
+          <div className="relative mx-auto aspect-[5/6] w-[94%] overflow-hidden rounded-lg lg:max-w-[32rem]">
             <Image src="/images/size.jpeg" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
           </div>
           <div className="flex flex-col gap-6">

@@ -22,8 +22,11 @@ export function CtaBand() {
               {' '}costed sample plan within three working days.
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
-              Whether you are launching a new private label or moving an existing program to Cambodia, our merchandising team will
-              review your styles, size groups and target price and recommend the right path to production.
+              Ready to bring your next women's wear collection to life? Share your tech packs, 
+              reference samples or target price points with our team. We will review your styles 
+              and return a transparent costing breakdown, fabric and trim options and a tailored 
+              proto-to-production timeline with no middlemen and direct support from our New York, 
+              Los Angeles and Phnom Penh teams.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">

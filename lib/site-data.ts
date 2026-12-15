@@ -76,8 +76,8 @@ export const categories: Category[] = [
     slug: 'tops',
     name: 'Tops',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
-    image: '/images/cat-tops.png',
-    detailImage: '/images/detail-tops.png',
+    image: '/images/3CNP4D6395643_HOUS_0001.JPG',
+    detailImage: '/images/3CNP4D6395643_HOUS_0001.JPG',
     summary:
       'From easy everyday knit tees to tailored woven blouses with fine detailing, our tops program is the highest-volume category in the factory.',
     description: [
@@ -101,8 +101,8 @@ export const categories: Category[] = [
     slug: 'dresses',
     name: 'Dresses',
     tagline: 'Day, occasion, maxi, midi and knit dresses',
-    image: '/images/cat-dresses.png',
-    detailImage: '/images/detail-dresses.png',
+    image: '/images/3CNP4D9494817G_HOUS_0001.JPG',
+    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
       'Dresses combine every skill a factory has, fit, drape, finishing and detail. It is the category we are proudest of.',
     description: [
@@ -126,8 +126,8 @@ export const categories: Category[] = [
     slug: 'shirts',
     name: 'Shirts',
     tagline: 'Button-downs, camp collars, oversized and tunic shirts',
-    image: '/images/cat-shirts.png',
-    detailImage: '/images/detail-shirts.png',
+    image: '/images/251959_0002.JPG',
+    detailImage: '/images/254628_0001.JPG',
     summary:
       'Precisely tailored women’s woven shirts, where clean collars, straight plackets and perfectly matched stripes define the quality.',
     description: [
@@ -151,8 +151,8 @@ export const categories: Category[] = [
     slug: 'skirts',
     name: 'Skirts',
     tagline: 'Pleated, A-line, wrap, maxi and pencil skirts',
-    image: '/images/cat-skirts.png',
-    detailImage: '/images/detail-skirts.png',
+    image: '/images/1_0006.JPG',
+    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
       'Skirts that move beautifully and hold their shape, from crisp pleats and pencil cuts to soft tiered maxis.',
     description: [
@@ -181,27 +181,27 @@ export function getCategory(slug: string) {
 export const processSteps = [
   {
     title: 'Design & Development',
-    image: '/images/sampling-room.png',
-    text: 'We review your tech pack, reference samples or sketches, recommend fabrics and trims, and create first patterns using CAD pattern systems for every size group.',
+    image: '/images/ddm.webp',
+    text: 'We review your tech pack, reference samples or sketches in our New York and Los Angeles offices, recommend fabrics and trims, and create initial patterns using CAD pattern systems for Missy, Petit and Plus groups.',
   },
   {
     title: 'Sampling & Fit',
-    image: '/images/sewing-closeup.png',
-    text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
+    image: '/images/sampling&fitting.webp',
+    text: 'Proto, fit, size-set and pre-production (PP) samples are developed through our in-house sample room and fitted on live Missy, Petite and Plus models to confirm grading, drape and construction before bulk production.',
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cutting-room.png',
-    text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
+    image: '/images/cutting1.png',
+    text: 'All incoming fabrics are inspected using the four point system, relaxed to prevent shrinkage especially for polyester/spandex knits and cut using computerized markers and automated cutting machines for maximum precision and yield.',
   },
   {
     title: 'Sewing & Finishing',
-    image: '/images/hero-factory.png',
-    text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
+    image: '/images/story2.jpg',
+    text: 'Garments move through dedicated sewing lines organized by product category with inline quality control (QC) at critical checkpoints, followed by thread trimming, steam pressing and final finishing.',
   },
   {
     title: 'Inspection & Shipping',
-    image: '/images/packing.png',
-    text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
+    image: '/images/sewing1.jpeg',
+    text: 'Finished garments undergo AQL 2.5 final inspection, metal detection and retail standard packing before on time FOB or CIF container shipment via Sihanoukville, Phnom Penh or Vietnam ports to our Los Angeles distribution hub.',
   },
 ]
