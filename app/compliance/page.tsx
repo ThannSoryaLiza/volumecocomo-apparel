@@ -88,6 +88,11 @@ const checkpoints: Checkpoint[] = [
         image: '/images/sublimation.webp',
         alt: 'Sublimation equipment and fabric in a garment production facility',
       },
+      {
+        title: 'Sublimation',
+        image: '/images/sublimation1.webp',
+        alt: 'Large-format sublimation transfer printers in the garment printing room',
+      },
       // {
       //   title: 'Sublimation',
       //   image: '/images/cutting3.png',
@@ -117,8 +122,8 @@ export default function CompliancePage() {
         eyebrow="Quality & compliance"
         title="Quality is measured at every step, not just at the end."
         description="Our quality system is designed to prevent defects rather than find them. Combined with audited, responsible production, it gives our partners confidence in every shipment."
-        image="/images/cutting.webp"
-        imageAlt="Quality inspector measuring a finished blouse"
+        image="/images/compliance-hero.webp"
+        imageAlt="Quality team inspecting and measuring garments on mannequins"
       />
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">

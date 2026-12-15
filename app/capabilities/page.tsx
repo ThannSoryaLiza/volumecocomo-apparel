@@ -47,6 +47,14 @@ const services = [
   },
 ]
 
+const stepImages = [
+  '/images/cap-design.webp',
+  '/images/cap-sampling.webp',
+  '/images/cap-floor-l1.webp',
+  '/images/cap-sewing.webp',
+  '/images/cap-finishing-l5.webp',
+]
+
 export default function CapabilitiesPage() {
   return (
     <>
@@ -54,8 +62,8 @@ export default function CapabilitiesPage() {
         eyebrow="Production capabilities"
         title="Full-package women’s wear, engineered for scale and consistency."
         description="Our facility brings every stage of garment production under one roof, from first pattern to final carton, giving you speed, control and a single team accountable for results."
-        image="/images/cutting-room.webp"
-        imageAlt="Automated fabric cutting in the VolumeCocomo cutting room"
+        image="/images/cap-floor-l1.webp"
+        imageAlt="Production floor and sewing lines inside the VolumeCocomo factory"
       />
 
       <section className="border-b bg-card">
@@ -86,7 +94,7 @@ export default function CapabilitiesPage() {
           {processSteps.map((step, index) => (
             <li key={step.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
               <div className={`relative aspect-[16/10] overflow-hidden rounded-lg ${index % 2 === 1 ? 'md:order-2' : ''}`}>
-                <Image src={step.image} alt={step.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                <Image src={stepImages[index] ?? step.image} alt={step.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-col gap-4">
                 <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
@@ -112,7 +120,7 @@ export default function CapabilitiesPage() {
               on a preventive schedule, minimizing downtime and protecting delivery dates.
             </p>
             <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-lg">
-              <Image src="/images/sewing-closeup.webp" alt="Industrial sewing machine in use" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src="/images/cap-sewing.webp" alt="Industrial sewing lines inside the VolumeCocomo factory" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </div>
           <ul className="flex flex-col self-center">
@@ -137,7 +145,7 @@ export default function CapabilitiesPage() {
           ))}
         </ul>
         <div className="relative aspect-[21/9] overflow-hidden rounded-lg">
-          <Image src="/images/packing.webp" alt="Garments packed into export cartons" fill sizes="100vw" className="object-cover" />
+          <Image src="/images/cap-finishing-l5.webp" alt="Garment finishing, inspection tables, and production carts on the factory floor" fill sizes="100vw" className="object-cover" />
         </div>
       </section>
 
