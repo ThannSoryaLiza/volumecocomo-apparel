@@ -52,13 +52,21 @@ export function SiteFooter() {
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-              <a href={`mailto:${company.email}`} className="hover:text-primary-foreground">
-                {company.email}
-              </a>
+              <div>
+                {company.emails.map((email) => (
+                  <a key={email} href={`mailto:${email}`} className="block hover:text-primary-foreground">
+                    {email}
+                  </a>
+                ))}
+              </div>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-              {company.phone}
+              <div>
+                {company.phones.map((phone) => (
+                  <p key={phone}>{phone}</p>
+                ))}
+              </div>
             </li>
           </ul>
         </div>
