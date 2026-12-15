@@ -18,17 +18,17 @@ const checkpoints: Checkpoint[] = [
     photos: [
       {
         title: 'Pattern making',
-        image: '/images/cutting.png',
+        image: '/images/cutting.webp',
         alt: 'Pattern maker planning garment designs in a studio',
       },
       {
         title: 'Sampling',
-        image: '/images/sampling.png',
+        image: '/images/sampling.webp',
         alt: 'Designer developing garment patterns and samples',
       },
       {
         title: 'Fitting',
-        image: '/images/fitting.png',
+        image: '/images/fitting.webp',
         alt: 'Quality team measuring a garment during fitting',
       },
     ],
@@ -39,17 +39,17 @@ const checkpoints: Checkpoint[] = [
     photos: [
       {
         title: 'Sewing',
-        image: '/images/sewing.jpg',
+        image: '/images/sewing.webp',
         alt: 'Garment workers sewing apparel on industrial sewing machines',
       },
       {
         title: 'Sewing',
-        image: '/images/sewing1.jpeg',
+        image: '/images/sewing1.webp',
         alt: 'Garment workers sewing apparel on industrial sewing machines',
       },
       {
         title: 'Sewing',
-        image: '/images/sewing2.png',
+        image: '/images/sewing2.webp',
         alt: 'Garment workers sewing apparel on industrial sewing machines',
       },
     ],
@@ -60,16 +60,16 @@ const checkpoints: Checkpoint[] = [
     photos: [
       {
         title: 'Cutting',
-        image: '/images/cutting1.png',
+        image: '/images/cutting1.webp',
         alt: 'Garment team cutting fabric in the cutting room',
       },
       {
         title: 'Cutting',
-        image: '/images/cutting2.png',
+        image: '/images/cutting2.webp',
         alt: 'Garment team cutting fabric in the cutting room',
       },{
         title: 'Cutting',
-        image: '/images/cutting3.png',
+        image: '/images/cutting3.webp',
         alt: 'Garment team cutting fabric in the cutting room',
       },
     ],
@@ -80,12 +80,12 @@ const checkpoints: Checkpoint[] = [
     photos: [
       {
         title: 'Silkscreen',
-        image: '/images/silkscreen.jpg',
+        image: '/images/silkscreen.webp',
         alt: 'Silkscreen printing machines in a garment production facility',
       },
       {
         title: 'Sublimation',
-        image: '/images/sublimation.jpg',
+        image: '/images/sublimation.webp',
         alt: 'Sublimation equipment and fabric in a garment production facility',
       },
       // {
@@ -105,9 +105,9 @@ const compliance = [
 ]
 
 const certifications = [
-  { image: '/images/ILO.jpg', alt: 'ILO qualified certified facility logo' },
-  { image: '/images/global.jpg', alt: 'Global Winfashion network certified facility logo' },
-  { image: '/images/c-tpat.jpg', alt: 'Certified member logo' },
+  { image: '/images/ILO.webp', alt: 'ILO qualified certified facility logo' },
+  { image: '/images/global-cert.webp', alt: 'Global Winfashion network certified facility logo' },
+  { image: '/images/c-tpat.webp', alt: 'Certified member logo' },
 ]
 
 export default function CompliancePage() {
@@ -117,7 +117,7 @@ export default function CompliancePage() {
         eyebrow="Quality & compliance"
         title="Quality is measured at every step, not just at the end."
         description="Our quality system is designed to prevent defects rather than find them. Combined with audited, responsible production, it gives our partners confidence in every shipment."
-        image="/images/cutting.png"
+        image="/images/cutting.webp"
         imageAlt="Quality inspector measuring a finished blouse"
       />
 
@@ -137,7 +137,7 @@ export default function CompliancePage() {
             </p>
           </div>
           <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-lg">
-            <Image src="/images/cutting.png" alt="Inspector checking garment measurements against a spec sheet" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
+            <Image src="/images/cutting.webp" alt="Inspector checking garment measurements against a spec sheet" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
           </div>
         </div>
         <ol className="mt-12 grid grid-cols-1 gap-4">

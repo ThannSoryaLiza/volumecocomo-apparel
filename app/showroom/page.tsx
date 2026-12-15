@@ -209,7 +209,7 @@ export default function ShowroomPage() {
                 </filter>
               </defs>
             </svg>
-            <div className="partner-marquee-track flex w-max hover:[animation-play-state:paused]">
+            <div className="partner-marquee-track flex w-max">
               {[0, 1].map((copy) => (
                 <ul
                   key={copy}
@@ -218,7 +218,7 @@ export default function ShowroomPage() {
                 >
                   {partnerLogos.map((partner) => (
                     <li
-                      key={partner.name}
+                      key={`${copy}-${partner.name}`}
                       className="flex h-[100px] w-[190px] shrink-0 items-center justify-center rounded-lg border border-border/60 bg-white px-8 shadow-sm sm:w-[210px]"
                     >
                       <div className="relative h-[72px] w-full max-w-[170px]">
