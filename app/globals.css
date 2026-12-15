@@ -90,12 +90,23 @@
   }
 }
 
+.partner-marquee-track {
+  animation: partner-marquee-scroll 30s linear infinite;
+}
+
+@keyframes partner-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .rise {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .rise,
+  .partner-marquee-track {
     animation: none;
   }
 }
