@@ -22,8 +22,8 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-6">
-            {navLinks.slice(1, -1).map((link) => (
+          <ul className="flex items-center gap-5">
+            {navLinks.slice(0, -1).map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}

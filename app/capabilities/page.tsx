@@ -47,14 +47,6 @@ const services = [
   },
 ]
 
-const stepImages = [
-  '/images/cap-design.webp',
-  '/images/cap-sampling.webp',
-  '/images/cap-floor-l1.webp',
-  '/images/cap-sewing.webp',
-  '/images/cap-finishing-l5.webp',
-]
-
 export default function CapabilitiesPage() {
   return (
     <>
@@ -94,7 +86,7 @@ export default function CapabilitiesPage() {
           {processSteps.map((step, index) => (
             <li key={step.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
               <div className={`relative aspect-[16/10] overflow-hidden rounded-lg ${index % 2 === 1 ? 'md:order-2' : ''}`}>
-                <Image src={stepImages[index] ?? step.image} alt={step.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                <Image src={step.image} alt={step.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-col gap-4">
                 <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
