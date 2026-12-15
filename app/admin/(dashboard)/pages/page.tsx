@@ -26,7 +26,7 @@ const emptyForm = {
   hero_eyebrow: '',
   hero_title: '',
   hero_description: '',
-  hero_image: '/images/hero-factory.png',
+  hero_image: '/images/hero-factory.webp',
   content: '',
   status: 'Draft' as 'Published' | 'Draft' | 'Unpublished',
 }

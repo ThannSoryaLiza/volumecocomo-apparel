@@ -142,7 +142,7 @@ export default function LogisticsPage() {
             </ul>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/packing.png" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/packing.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

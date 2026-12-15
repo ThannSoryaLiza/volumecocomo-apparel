@@ -54,21 +54,21 @@ export default function CapabilitiesPage() {
         eyebrow="Production capabilities"
         title="Full-package women’s wear, engineered for scale and consistency."
         description="Our facility brings every stage of garment production under one roof, from first pattern to final carton, giving you speed, control and a single team accountable for results."
-        image="/images/cutting-room.png"
+        image="/images/cutting-room.webp"
         imageAlt="Automated fabric cutting in the VolumeCocomo cutting room"
       />
 
       <section className="border-b bg-card">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border md:grid-cols-7">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border md:grid-cols-[1fr_0.8fr_1.05fr_0.85fr_1.4fr_0.95fr_0.95fr]">
           {facilities.map((f, index) => (
             <div
               key={`${f.label}-${f.value}`}
-              className={`flex min-w-0 flex-col items-center justify-center gap-1 bg-card px-3 py-5 text-center md:px-2.5 lg:px-4 lg:py-6 ${
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 bg-card px-2.5 py-5 text-center md:px-2 lg:px-3 lg:py-6 ${
                 index === facilities.length - 1 ? 'col-span-2 md:col-span-1' : ''
               }`}
             >
-              <dt className="order-2 text-xs leading-snug text-muted-foreground">{f.label}</dt>
-              <dd className="order-1 font-display text-lg font-bold leading-tight tracking-tight text-primary md:text-base lg:text-lg xl:text-xl">
+              <dt className="order-2 text-[11px] leading-snug text-muted-foreground lg:text-xs">{f.label}</dt>
+              <dd className="order-1 whitespace-nowrap font-display text-base font-bold leading-tight tracking-tight text-primary md:text-xs lg:text-base xl:text-lg">
                 {f.value}
               </dd>
             </div>
@@ -112,7 +112,7 @@ export default function CapabilitiesPage() {
               on a preventive schedule, minimizing downtime and protecting delivery dates.
             </p>
             <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-lg">
-              <Image src="/images/sewing-closeup.png" alt="Industrial sewing machine in use" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src="/images/sewing-closeup.webp" alt="Industrial sewing machine in use" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </div>
           <ul className="flex flex-col self-center">
@@ -137,7 +137,7 @@ export default function CapabilitiesPage() {
           ))}
         </ul>
         <div className="relative aspect-[21/9] overflow-hidden rounded-lg">
-          <Image src="/images/packing.png" alt="Garments packed into export cartons" fill sizes="100vw" className="object-cover" />
+          <Image src="/images/packing.webp" alt="Garments packed into export cartons" fill sizes="100vw" className="object-cover" />
         </div>
       </section>
 
