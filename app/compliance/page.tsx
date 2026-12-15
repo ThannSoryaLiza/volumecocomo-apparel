@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { CertificationCard } from '@/components/certification-card'
+import { CheckpointCard, type Checkpoint } from '@/components/checkpoint-card'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 
@@ -9,14 +11,90 @@ export const metadata: Metadata = {
     'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VolumenCocomo Apparel.',
 }
 
-const checkpoints = [
+const checkpoints: Checkpoint[] = [
   {
     stage: 'PATTERN /SAMPLING /FITTING',
     text: 'Pattern Making 28 Pattern Makers. Sample Making Capable of producing 1000 styles per month. Fitting - Full range of fit models are available from Plus, Missy, Petite, Juniors and Girls 7-16.',
+    photos: [
+      {
+        title: 'Pattern making',
+        image: '/images/cutting.png',
+        alt: 'Pattern maker planning garment designs in a studio',
+      },
+      {
+        title: 'Sampling',
+        image: '/images/sampling.png',
+        alt: 'Designer developing garment patterns and samples',
+      },
+      {
+        title: 'Fitting',
+        image: '/images/fitting.png',
+        alt: 'Quality team measuring a garment during fitting',
+      },
+    ],
   },
-  { stage: 'SEWING', text: 'Sewing - Direct Sewing Facilities over 800,000 pieces per month.' },
-  { stage: 'CUTTING', text: 'Cutting - Capable of producing 800,000 to 1,000,000 pieces per month.' },
-  { stage: 'SUBLIMATION / SILKSCREEN', text: 'Sublimation / Silkscreen - 20 sublimation machines with a capacity of 160,000 pieces per month and full range of silkscreen capabilities.' },
+  {
+    stage: 'SEWING',
+    text: 'Sewing - Direct Sewing Facilities over 800,000 pieces per month.',
+    photos: [
+      {
+        title: 'Sewing',
+        image: '/images/sewing.jpg',
+        alt: 'Garment workers sewing apparel on industrial sewing machines',
+      },
+      {
+        title: 'Sewing',
+        image: '/images/sewing1.jpeg',
+        alt: 'Garment workers sewing apparel on industrial sewing machines',
+      },
+      {
+        title: 'Sewing',
+        image: '/images/sewing2.png',
+        alt: 'Garment workers sewing apparel on industrial sewing machines',
+      },
+    ],
+  },
+  {
+    stage: 'CUTTING',
+    text: 'Cutting - Capable of producing 800,000 to 1,000,000 pieces per month.',
+    photos: [
+      {
+        title: 'Cutting',
+        image: '/images/cutting1.png',
+        alt: 'Garment team cutting fabric in the cutting room',
+      },
+      {
+        title: 'Cutting',
+        image: '/images/cutting2.png',
+        alt: 'Garment team cutting fabric in the cutting room',
+      },{
+        title: 'Cutting',
+        image: '/images/cutting3.png',
+        alt: 'Garment team cutting fabric in the cutting room',
+      },
+    ],
+  },
+  {
+    stage: 'SUBLIMATION / SILKSCREEN',
+    text: 'Sublimation / Silkscreen - 20 sublimation machines with a capacity of 160,000 pieces per month and full range of silkscreen capabilities.',
+    photos: [
+      {
+        title: 'Silkscreen',
+        image: '/images/silkscreen.jpg',
+        alt: 'Silkscreen printing machines in a garment production facility',
+      },
+      {
+        title: 'Sublimation',
+        image: '/images/sublimation.jpg',
+        alt: 'Sublimation equipment and fabric in a garment production facility',
+      },
+      // {
+      //   title: 'Sublimation',
+      //   image: '/images/cutting3.png',
+      //   alt: 'Sublimation equipment and fabric in a garment production facility',
+      // },
+    ],
+  },
 ]
 
 const compliance = [
@@ -26,6 +104,12 @@ const compliance = [
   { title: 'Product safety', text: 'Needle and metal detection, restricted-substance testing and labeling that meets destination-market regulations.' },
 ]
 
+const certifications = [
+  { image: '/images/ILO.jpg', alt: 'ILO qualified certified facility logo' },
+  { image: '/images/global.jpg', alt: 'Global Winfashion network certified facility logo' },
+  { image: '/images/c-tpat.jpg', alt: 'Certified member logo' },
+]
+
 export default function CompliancePage() {
   return (
     <>
@@ -33,7 +117,7 @@ export default function CompliancePage() {
         eyebrow="Quality & compliance"
         title="Quality is measured at every step, not just at the end."
         description="Our quality system is designed to prevent defects rather than find them. Combined with audited, responsible production, it gives our partners confidence in every shipment."
-        image="/images/cutting.jpg"
+        image="/images/cutting.png"
         imageAlt="Quality inspector measuring a finished blouse"
       />
 
@@ -53,20 +137,12 @@ export default function CompliancePage() {
             </p>
           </div>
           <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-lg">
-            <Image src="/images/cutting.jpg" alt="Inspector checking garment measurements against a spec sheet" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
+            <Image src="/images/cutting.png" alt="Inspector checking garment measurements against a spec sheet" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
           </div>
         </div>
-        <ol className="mt-12 grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2">
+        <ol className="mt-12 grid grid-cols-1 gap-4">
           {checkpoints.map((c, index) => (
-            <li key={c.stage} className="flex h-full gap-5 rounded-lg border bg-card p-6">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-display font-bold text-primary-foreground">
-                {index + 1}
-              </span>
-              <div className="flex flex-col gap-1">
-                <h3 className="font-display text-lg font-bold">{c.stage}</h3>
-                <p className="whitespace-pre-line leading-relaxed text-muted-foreground">{c.text}</p>
-              </div>
-            </li>
+            <CheckpointCard key={c.stage} checkpoint={c} index={index} />
           ))}
         </ol>
       </section>
@@ -101,39 +177,9 @@ export default function CompliancePage() {
           <p className="text-sm text-muted-foreground">Certification names shown are sample placeholders for this demonstration site.</p>
         </div>
         <ul aria-label="Certifications" className="mx-auto mt-12 grid w-full max-w-5xl gap-6 sm:grid-cols-3">
-          <li className="flex items-center justify-center rounded-lg border bg-card p-4">
-            <div className="relative h-36 w-full">
-              <Image
-                src="/images/ILO.jpg"
-                alt="Global Winfashion network certified facility logo"
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 30vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-          </li>
-          <li className="flex items-center justify-center rounded-lg border bg-card p-4">
-            <div className="relative h-36 w-full">
-              <Image
-                src="/images/global.jpg"
-                alt="ILO qualified certified facility logo"
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 30vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-          </li>
-          <li className="flex items-center justify-center rounded-lg border bg-card p-4">
-            <div className="relative h-36 w-full">
-              <Image
-                src="/images/c-tpat.jpg"
-                alt="Certified member logo"
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 30vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-          </li>
+          {certifications.map((certification) => (
+            <CertificationCard key={certification.image} {...certification} />
+          ))}
         </ul>
       </section>
 

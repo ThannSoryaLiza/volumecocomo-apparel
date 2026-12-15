@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
+import { DesignGallery } from '@/components/design-gallery'
 
 export const metadata: Metadata = {
   title: 'Design Profile',
@@ -17,13 +18,76 @@ const workflow = [
   { title: 'Approve', text: 'Size-set and pre-production samples are sealed as the standard for bulk production.' },
 ]
 
-const garmentGallery = [
-  { image: '/images/tops6.jpg', alt: 'Model wearing a red-and-black chevron blouse' },
-  { image: '/images/tops7.jpg', alt: 'Model wearing an embroidered white blouse' },
-  { image: '/images/tops10.jpg', alt: 'Model wearing a dark patterned blouse' },
-  { image: '/images/tops11.jpg', alt: 'Model wearing a red-to-white ombre blouse' },
-  { image: '/images/tops12.jpg', alt: 'Model wearing an orange embroidered blouse' },
-  { image: '/images/tops13.jpg', alt: 'Model wearing a green multicolor print blouse' },
+const garmentCategories = [
+  {
+    title: 'Tops',
+    singular: 'Top',
+    images: [
+      '/images/251857_0001.JPG',
+      '/images/251959_0002.JPG',
+      '/images/251975_0003.JPG',
+      '/images/252689_0002.JPG',
+      '/images/254628_0001.JPG',
+      '/images/254633_0001.JPG',
+      '/images/3ASF2B5995426A_HOUS_0002.JPG',
+      '/images/3CCL5D0995303A_HOUS_0001.JPG',
+      '/images/3DY87W695607I_HOUS_0001.JPG',
+      '/images/3DY99V095149_HOUS_0001.JPG',
+      '/images/3HAM8D3295254E_HOUS_0001.JPG',
+      '/images/3MFL95452A_HOUS_0002.JPG',
+    ],
+  },
+  {
+    title: 'Shirts',
+    singular: 'Shirt',
+    images: [
+      '/images/3AWB0D5895590A_HOUS_0001.JPG',
+      '/images/3CNP4D6395643_HOUS_0001.JPG',
+      '/images/3CTP4D9995256_HOUS_0001.JPG',
+      '/images/3EOB3D2195613_HOUS_0001.JPG',
+      '/images/3NTC3D4695001B_HOUS_0001.JPG',
+      '/images/3WSG3D1394993L_HOUS_0001.JPG',
+      '/images/3WSG3D1395643_HOUS_0001.JPG',
+      '/images/3YY2D4695555C_HOUS_0001.JPG',
+      '/images/3YYE7B1595352B_HOUS_0001.JPG',
+    ],
+  },
+  {
+    title: 'Dresses',
+    singular: 'Dress',
+    images: [
+      '/images/1_0005.JPG',
+      '/images/250623_0001.JPG',
+      '/images/250624_0001.JPG',
+      '/images/251358_0003.JPG',
+      '/images/251672_0003.JPG',
+      '/images/251783_0017.JPG',
+      '/images/252521_0001.JPG',
+      '/images/252629_0002.JPG',
+      '/images/253679_0001.JPG',
+      '/images/254645_0002.JPG',
+      '/images/2_0007.JPG',
+      '/images/3AHT4D8195637B_HOUS_0001.JPG',
+      '/images/3AYY3D5495649_HOUS_0001.JPG',
+      '/images/3CNP4D9391289A_HOUS_0001.JPG',
+      '/images/3CNP4D9494817G_HOUS_0001.JPG',
+      '/images/3CRC3D8895637_HOUS_0001.JPG',
+      '/images/3CRC3D8895655A_HOUS_0001.JPG',
+      '/images/3DY4D1591856A_HOUS_0001.JPG',
+      '/images/3GST5D3994229H_HOUS_0001.JPG',
+      '/images/3GST8C3294746_HOUS_0002.JPG',
+      '/images/3HC3D9995637A_HOUS_0001.JPG',
+      '/images/3MES4D5094927D_HOUS_0001.JPG',
+      '/images/3MES5D4795173C_HOUS_0001.JPG',
+      '/images/3MES9C3595101D_HOUS_0003.JPG',
+      '/images/3MEZ5D4894177E_HOUS_0001.JPG',
+      '/images/3NTC95641A_HOUS_0001.JPG',
+      '/images/3SFN4D2094834D_HOUS_0001.JPG',
+      '/images/3SFN4D6095161I_HOUS_0001.JPG',
+      '/images/3TSY3D8994704A_HOUS_0001.JPG',
+      '/images/3WSG4D2594706_HOUS_0001.JPG',
+    ],
+  },
 ]
 
 export default function DesignProfilePage() {
@@ -33,7 +97,7 @@ export default function DesignProfilePage() {
         eyebrow="Design profile"
         title="A design studio inside the factory, built to speed up your season."
         description="Our in-house design and development team turns ideas into production-ready garments. Because designers, pattern makers and sample sewers sit next to the production floor, every design is engineered to be beautiful, wearable and efficient to manufacture."
-        image="/images/design-profile.jpg"
+        image="/images/DP.jpeg"
         imageAlt="Garment workers sewing apparel on the production floor"
       />
 
@@ -67,8 +131,8 @@ export default function DesignProfilePage() {
         <div className="mx-auto grid w-[94%] grid-cols-2 gap-4 lg:mx-0 lg:w-full">
           <figure className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
             <Image
-              src="/images/tops8.jpg"
-              alt="Model wearing a black and white geometric sleeveless top"
+              src="/images/1_0005.JPG"
+              alt="Printed dress sample on a mannequin"
               fill
               sizes="(min-width: 1024px) 20vw, 45vw"
               className="object-contain"
@@ -76,8 +140,8 @@ export default function DesignProfilePage() {
           </figure>
           <figure className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
             <Image
-              src="/images/tops9.jpg"
-              alt="Model wearing a multicolor chevron blouse"
+              src="/images/254193_0001.JPG"
+              alt="Blue sleeveless top sample on a mannequin"
               fill
               sizes="(min-width: 1024px) 20vw, 45vw"
               className="object-contain"
@@ -86,21 +150,7 @@ export default function DesignProfilePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-[94%] max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3">
-          {garmentGallery.map((garment) => (
-            <figure key={garment.image} className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
-              <Image
-                src={garment.image}
-                alt={garment.alt}
-                fill
-                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 33vw, 50vw"
-                className="object-contain"
-              />
-            </figure>
-          ))}
-        </div>
-      </section>
+      <DesignGallery categories={garmentCategories} />
 
       <section className="mx-auto flex max-w-7xl flex-col gap-12 px-5 py-24 lg:px-8">
         <SectionHeading eyebrow="Development workflow" title="How a new style comes to life." />
@@ -120,7 +170,7 @@ export default function DesignProfilePage() {
       <section className="bg-primary py-24 text-primary-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
           <div className="relative mx-auto aspect-[5/6] w-[94%] overflow-hidden rounded-lg bg-white lg:max-w-[32rem]">
-            <Image src="/images/size-range.png" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
+            <Image src="/images/size.jpeg" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
           </div>
           <div className="flex flex-col gap-6">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Inclusive by design</p>
