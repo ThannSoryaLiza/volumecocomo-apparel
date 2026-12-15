@@ -100,19 +100,19 @@ const oneStopSolutions = [
 
 const textileArchive = [
   {
-    src: '/images/manufacture1.jpg',
+    src: '/images/facture1.jpg',
     alt: 'Textile rolls organized in the fabric warehouse',
   },
   {
-    src: '/images/manufacture2.jpg',
+    src: '/images/facture2.jpg',
     alt: 'Textile and lace detail on a fashion top',
   },
   {
-    src: '/images/manufacture3.jpg',
+    src: '/images/facture3.jpg',
     alt: 'Print and construction detail on a dress',
   },
   {
-    src: '/images/manufacture4.jpg',
+    src: '/images/facture4.jpg',
     alt: 'Textile detail on a shirt',
   },
 ]
