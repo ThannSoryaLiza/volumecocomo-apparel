@@ -8,7 +8,7 @@ import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
 
 const highlights = [
-  { value: '1,200+', label: 'Skilled team members' },
+  { value: '1,500+', label: 'Skilled team members' },
   { value: '28', label: 'Dedicated sewing lines' },
   { value: '1.8M', label: 'Garments per year' },
   { value: '98%', label: 'On-time delivery rate' },
@@ -16,21 +16,25 @@ const highlights = [
 
 const reasons = [
   {
-    title: 'Duty-advantaged origin',
-    text: 'Cambodian-made apparel benefits from preferential trade access to the European Union, the United Kingdom, Canada, Japan and other markets, helping our partners protect margin.',
+    title: 'U.S. Design & Distribution, Direct Factory Execution',
+    text: 'Work directly with our New York showroom and Los Angeles headquarters while leveraging our owned Phnom Penh manufacturing facility giving you seamless communication, faster approvals and single-source accountability without middleman markups.',
   },
   {
-    title: 'Full size-range expertise',
-    text: 'Few factories truly specialize in Missy, Petite and Plus at once. We maintain separate fit blocks and live fit models for each group, so every size fits as intended.',
+    title: '30 Years of Proven Retail Reliability',
+    text: 'Backed by three decades of apparel heritage since 1996 and over 1,400 containers shipped to major U.S. retail buyers, we understand strict compliance, retail ready packaging and on-time delivery windows.',
   },
   {
-    title: 'One accountable partner',
-    text: 'From pattern making and sampling to cutting, sewing, inspection and shipping, every stage happens under our management, with one merchandiser as your single point of contact.',
+    title: 'Specialized Women\'s Wear Expertise',
+    text: 'From polyester/spandex knit tops and dresses to structured woven styles across Missy, Petite and Plus size groups, our lines and in-house pattern makers are built specifically for women\'s fashion programs.',
   },
   {
-    title: 'Responsible production',
-    text: 'Our facility is built around safe working conditions, fair wages and transparent audits, because the brands we work with need a supply chain they can stand behind.',
+    title: 'End-to-End In-House Control',
+    text: 'With over 200 skilled team members in Phnom Penh managing pattern making, sample development, material purchasing, automated cutting, sewing and AQL 2.5 quality control under one system, we protect consistency from first sample to final shipment.',
   },
+  {
+    title: 'Strategic Cambodia Sourcing & Flexible Logistics',
+    text: 'Benefit from Cambodia\'s competitive manufacturing landscape, experienced garment workforce, and multi-port export routing via Sihanoukville, Phnom Penh or Vietnam directly to California.',
+  }
 ]
 
 export default function HomePage() {
@@ -93,14 +97,14 @@ export default function HomePage() {
             title="A Cambodian factory built for international women’s wear programs."
           />
           <p className="leading-relaxed text-muted-foreground">
-            Founded in Phnom Penh, VolumenCocomo Apparel has grown from a single sewing line into a full-package women’s wear
-            manufacturer trusted by brands across North America, Europe, Australia and Japan. We focus on four categories and do
-            them exceptionally well, rather than trying to make everything.
+            Backed by 30 years of apparel heritage since 1996, Cocovol Apparel (Cambodia) Inc. connects skilled local craftsmanship in 
+            Phnom Penh with global retail demand. Working side by side with our Los Angeles headquarters at VolumeCocomo Apparel Inc.
+            We bridge U.S. fashion development with scalable, high precision garment manufacturing.
           </p>
           <p className="leading-relaxed text-muted-foreground">
-            Our facility combines an in-house design and sampling studio, CAD pattern making, computerized cutting, category-dedicated
-            sewing lines and a rigorous quality system. That structure lets us move quickly from concept to bulk production while
-            keeping fit and finish consistent across thousands of units.
+            Powered by over 200 dedicated team members and unified in house operations including pattern making, sample development, 
+            material sourcing and export logistics we turn seasonal concepts into dependable, full-scale knit and woven programs built on speed, 
+            consistency and trust.
           </p>
           <Link href="/factory-profile" className="inline-flex items-center gap-2 font-semibold text-primary hover:gap-3 transition-all">
             Read our story <ArrowRight className="size-4" aria-hidden="true" />
@@ -114,8 +118,8 @@ export default function HomePage() {
             <Image src="/images/factory-exterior.webp" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
           </div>
           <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-lg bg-accent p-5 text-accent-foreground">
-            <p className="font-display text-3xl font-bold">Since 2009</p>
-            <p className="text-sm">Sewing in Phnom Penh</p>
+            <p className="font-display text-3xl font-bold">Since 1996 </p>
+            <p className="text-sm">First Factory in Los Angeles</p>
           </div>
         </div>
       </section>
@@ -148,8 +152,8 @@ export default function HomePage() {
               title="Three fit blocks, one consistent standard."
               description="Every category we produce is available in Missy, Petite and Plus. Each group is developed on its own block, not simply scaled up or down."
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-              <Image src="/images/size-range.png" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
+              <Image src="/images/size.jpeg" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
             </div>
           </div>
           <div className="flex flex-col justify-end lg:col-span-3">
@@ -168,12 +172,22 @@ export default function HomePage() {
           </div>
           <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((step, index) => (
-              <li key={step.title} className="flex flex-col gap-4">
+              <li
+                key={step.title}
+                style={{ animationDelay: `${index * 100}ms` }}
+                className="rise group flex flex-col gap-4 rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-accent/70 hover:bg-primary-foreground/10 hover:shadow-lg motion-reduce:transition-none"
+              >
                 <div className="relative aspect-square overflow-hidden rounded-lg">
-                  <Image src={step.image} alt="" fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
+                  <Image
+                    src={step.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 20vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                  />
                 </div>
                 <p className="font-display text-xs font-semibold uppercase tracking-widest text-accent">Step {index + 1}</p>
-                <h3 className="font-display text-lg font-bold">{step.title}</h3>
+                <h4 className="font-display text-lg font-bold">{step.title}</h4>
                 <p className="text-sm leading-relaxed text-primary-foreground/75">{step.text}</p>
               </li>
             ))}

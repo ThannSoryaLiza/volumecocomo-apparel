@@ -76,8 +76,8 @@ export const categories: Category[] = [
     slug: 'tops',
     name: 'Tops',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
-    image: '/images/cat-tops.png',
-    detailImage: '/images/detail-tops.png',
+    image: '/images/3CNP4D6395643_HOUS_0001.JPG',
+    detailImage: '/images/3CNP4D6395643_HOUS_0001.JPG',
     summary:
       'From easy everyday knit tees to tailored woven blouses with fine detailing, our tops program is the highest-volume category in the factory.',
     description: [
@@ -101,8 +101,8 @@ export const categories: Category[] = [
     slug: 'dresses',
     name: 'Dresses',
     tagline: 'Day, occasion, maxi, midi and knit dresses',
-    image: '/images/cat-dresses.png',
-    detailImage: '/images/detail-dresses.png',
+    image: '/images/3CNP4D9494817G_HOUS_0001.JPG',
+    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
       'Dresses combine every skill a factory has, fit, drape, finishing and detail. It is the category we are proudest of.',
     description: [
@@ -126,8 +126,8 @@ export const categories: Category[] = [
     slug: 'shirts',
     name: 'Shirts',
     tagline: 'Button-downs, camp collars, oversized and tunic shirts',
-    image: '/images/cat-shirts.png',
-    detailImage: '/images/detail-shirts.png',
+    image: '/images/251959_0002.JPG',
+    detailImage: '/images/254628_0001.JPG',
     summary:
       'Precisely tailored women’s woven shirts, where clean collars, straight plackets and perfectly matched stripes define the quality.',
     description: [
@@ -151,8 +151,8 @@ export const categories: Category[] = [
     slug: 'skirts',
     name: 'Skirts',
     tagline: 'Pleated, A-line, wrap, maxi and pencil skirts',
-    image: '/images/cat-skirts.png',
-    detailImage: '/images/detail-skirts.png',
+    image: '/images/1_0006.JPG',
+    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
       'Skirts that move beautifully and hold their shape, from crisp pleats and pencil cuts to soft tiered maxis.',
     description: [
