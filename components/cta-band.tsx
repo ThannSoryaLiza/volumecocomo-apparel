@@ -7,7 +7,7 @@ export function CtaBand() {
     <section className="py-20">
       <div className="relative isolate w-full overflow-hidden bg-primary text-primary-foreground">
         <Image
-          src="/images/fabric-warehouse.png"
+          src="/images/fabric-warehouse.webp"
           alt=""
           fill
           sizes="100vw"

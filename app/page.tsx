@@ -38,7 +38,7 @@ export default function HomePage() {
     <>
       <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
         <Image
-          src="/images/hero-factory.png"
+          src="/images/hero-factory.webp"
           alt="Rows of sewing lines on the VolumenCocomo Apparel factory floor in Cambodia"
           fill
           priority
@@ -108,10 +108,10 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-5 grid-rows-5 gap-4">
           <div className="relative col-span-3 row-span-5 overflow-hidden rounded-lg">
-            <Image src="/images/sewing-closeup.png" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
+            <Image src="/images/sewing-closeup.webp" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
           </div>
           <div className="relative col-span-2 row-span-3 overflow-hidden rounded-lg">
-            <Image src="/images/factory-exterior.png" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+            <Image src="/images/factory-exterior.webp" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
           </div>
           <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-lg bg-accent p-5 text-accent-foreground">
             <p className="font-display text-3xl font-bold">Since 2009</p>
@@ -183,7 +183,7 @@ export default function HomePage() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="relative min-h-96 overflow-hidden rounded-lg">
-          <Image src="/images/team.png" alt="The VolumenCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/team.webp" alt="The VolumenCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-8">
           <SectionHeading eyebrow="Why partner with us" title="The advantages of producing with VolumeCocomo in Cambodia." />
