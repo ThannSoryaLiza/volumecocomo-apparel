@@ -167,6 +167,41 @@ export default function CompliancePage() {
         </div>
       </section>
 
+      <section
+        id="global-winfashion-profile"
+        className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8"
+      >
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg ">
+          <Image
+            src="/images/Global.webp"
+            alt="Illustration of a globe connected to computer screens showing apparel design and order information"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-contain"
+          />
+        </div>
+        <div className="flex flex-col gap-6">
+          <SectionHeading eyebrow="Global operations" title="Global Winfashion Profile" />
+          <ul className="flex flex-col gap-5">
+            <li className="flex items-start gap-3">
+              <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <p className="leading-relaxed text-muted-foreground">
+                Our advanced internal system that allows us to track progress of orders from initial design to final
+                shipping. Our Technology provides us with real-time direct links between NY, LA and our production
+                facilities. This allows us to be more efficient and streamlined than our competition.
+              </p>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <p className="leading-relaxed text-muted-foreground">
+                Video conferencing and linked operating systems at all locations allows for superior communication and
+                speed which enables us to provide the lowest cost to customers.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
           <SectionHeading eyebrow="Certifications" title="Independently audited, openly shared." align="center" />
