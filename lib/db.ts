@@ -294,7 +294,7 @@ function seedInitialData(db: DatabaseSync) {
         hero_eyebrow: 'Phnom Penh Special Economic Zone · Cambodia',
         hero_title: 'Women’s garment manufacturing, engineered for fit.',
         hero_description: 'Producing tops, dresses, shirts, and skirts in Missy, Petite, and Plus sizes for international brands and retailers.',
-        hero_image: '/images/hero-factory.png',
+        hero_image: '/images/hero-factory.webp',
         content: 'Primary public landing page featuring category showcase, size-group engineering, factory capabilities, and inquiry CTA.',
       },
       {
@@ -304,7 +304,7 @@ function seedInitialData(db: DatabaseSync) {
         hero_eyebrow: 'Factory Profile',
         hero_title: 'Built for consistent women’s apparel production.',
         hero_description: 'Inside our bonded-zone facility in Phnom Penh Special Economic Zone, Cambodia.',
-        hero_image: '/images/factory-exterior.png',
+        hero_image: '/images/factory-exterior.webp',
         content: 'Factory overview, capacity metrics, machinery, and production workflow.',
       },
       {
@@ -344,7 +344,7 @@ function seedInitialData(db: DatabaseSync) {
         hero_eyebrow: 'Capabilities',
         hero_title: 'Precision cutting, specialized sewing, and AQL inspection.',
         hero_description: 'Standardized production lines tailored for woven blouses, dresses, shirts, and skirts.',
-        hero_image: '/images/sewing-closeup.png',
+        hero_image: '/images/sewing-closeup.webp',
         content: 'Production lines, cutting room, quality assurance, and packing standards.',
       },
       {
@@ -502,7 +502,7 @@ function seedInitialData(db: DatabaseSync) {
         visitingHours: company.hours,
         bookingEmail: company.email,
         description: 'Our showroom displays current seasonal silhouettes across Tops, Dresses, Shirts, and Skirts, alongside our curated woven and knit fabric library and Missy, Petite, and Plus fit blocks.',
-        featuredImages: ['/images/showroom.png', '/images/design-studio.png', '/images/sampling-room.png'],
+        featuredImages: ['/images/showroom.png', '/images/design-studio.png', '/images/sampling-room.webp'],
       }),
       now,
       'System',

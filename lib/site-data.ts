@@ -181,27 +181,27 @@ export function getCategory(slug: string) {
 export const processSteps = [
   {
     title: 'Design & Development',
-    image: '/images/ddm.webp',
-    text: 'We review your tech pack, reference samples or sketches in our New York and Los Angeles offices, recommend fabrics and trims, and create initial patterns using CAD pattern systems for Missy, Petit and Plus groups.',
+    image: '/images/sampling-room.webp',
+    text: 'We review your tech pack, reference samples or sketches, recommend fabrics and trims, and create first patterns using CAD pattern systems for every size group.',
   },
   {
     title: 'Sampling & Fit',
-    image: '/images/sampling&fitting.webp',
-    text: 'Proto, fit, size-set and pre-production (PP) samples are developed through our in-house sample room and fitted on live Missy, Petite and Plus models to confirm grading, drape and construction before bulk production.',
+    image: '/images/sewing-closeup.webp',
+    text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cutting1.png',
-    text: 'All incoming fabrics are inspected using the four point system, relaxed to prevent shrinkage especially for polyester/spandex knits and cut using computerized markers and automated cutting machines for maximum precision and yield.',
+    image: '/images/cutting-room.webp',
+    text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
   },
   {
     title: 'Sewing & Finishing',
-    image: '/images/story2.jpg',
-    text: 'Garments move through dedicated sewing lines organized by product category with inline quality control (QC) at critical checkpoints, followed by thread trimming, steam pressing and final finishing.',
+    image: '/images/hero-factory.webp',
+    text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
   },
   {
     title: 'Inspection & Shipping',
-    image: '/images/sewing1.jpeg',
-    text: 'Finished garments undergo AQL 2.5 final inspection, metal detection and retail standard packing before on time FOB or CIF container shipment via Sihanoukville, Phnom Penh or Vietnam ports to our Los Angeles distribution hub.',
+    image: '/images/packing.webp',
+    text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
   },
 ]

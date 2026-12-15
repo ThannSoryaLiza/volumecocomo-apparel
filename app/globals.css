@@ -92,11 +92,15 @@
 
 .partner-marquee-track {
   animation: partner-marquee-scroll 30s linear infinite;
+  will-change: transform;
 }
 
 @keyframes partner-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -105,8 +109,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise,
-  .partner-marquee-track {
+  .rise {
     animation: none;
   }
 }

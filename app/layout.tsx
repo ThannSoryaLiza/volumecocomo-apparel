@@ -16,12 +16,9 @@ export const metadata: Metadata = {
     'VolumenCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petite and Plus sizes for international brands and retailers.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
+    icon: [{ url: '/images/logo.jpg', type: 'image/jpeg' }],
+    shortcut: '/images/logo.jpg',
+    apple: '/images/logo.jpg',
   },
 }
 
