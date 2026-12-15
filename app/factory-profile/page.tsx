@@ -62,7 +62,7 @@ export default function FactoryProfilePage() {
         eyebrow="Factory profile"
         title="Craftsmanship from Cambodia, built for global brands."
         description="For more than fifteen years we have helped women’s wear brands turn their designs into well-made garments, delivered on time and produced responsibly."
-        image="/images/factory-exterior.png"
+        image="/images/story1.jpg"
         imageAlt="The VulomeCocomo Apparel factory building in Phnom Penh"
       />
 
@@ -81,7 +81,7 @@ Today, our Phnom Penh operations—anchored by Cocovol Apparel (Cambodia) Inc.�
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="group relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg">
-            <Image src="/images/story.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="/images/story1.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
             <Image src="/images/story2.jpg" alt="Pattern maker working in the sampling studio" fill sizes="25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
