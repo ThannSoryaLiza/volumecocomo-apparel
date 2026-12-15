@@ -24,7 +24,7 @@ export default function ContactPage() {
         eyebrow="Contact us"
         title="Let’s talk about your next program."
         description="Tell us about your styles, size groups and quantities. Our merchandising team replies to every inquiry within one business day."
-        image="/images/packing.png"
+        image="/images/factory1.jpg"
         imageAlt="Packed export cartons ready for shipment"
       />
 
