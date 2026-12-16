@@ -1,20 +1,20 @@
-import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className="flex items-center gap-3">
-      <Image
-        src="/images/logo.jpg"
-        alt=""
+      <span
         aria-hidden="true"
-        width={40}
-        height={40}
-        className="size-10 rounded-md object-contain"
-      />
+        className={cn(
+          'flex size-9 items-center justify-center rounded-md font-display text-sm font-extrabold tracking-tight',
+          inverted ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground',
+        )}
+      >
+        VC
+      </span>
       <span className="flex flex-col leading-none">
         <span className={cn('font-display text-lg font-bold tracking-tight', inverted ? 'text-primary-foreground' : 'text-foreground')}>
-          VolumeCocomo
+          VulomeCocomo
         </span>
         <span
           className={cn(
