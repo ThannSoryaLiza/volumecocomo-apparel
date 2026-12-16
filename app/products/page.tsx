@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { categories, sizeGroups } from '@/lib/site-data'
 import { SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
@@ -10,7 +10,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'Women’s tops, dresses, shirts and skirts manufactured in Cambodia, each available in Missy, Petite and Plus size groups.',
+    'Women’s tops, dresses, shirts and skirts manufactured in Cambodia, each available in Missy, Petit and Plus size groups.',
 }
 
 export default function ProductsPage() {
@@ -25,7 +25,7 @@ export default function ProductsPage() {
             </h1>
             <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
               We focus on tops, dresses, shirts and skirts so our pattern makers, operators and quality team can master
-              every construction. Each style is developed and graded for Missy, Petite and Plus, with separate fit
+              every construction. Each style is developed and graded for Missy, Petit and Plus, with separate fit
               approvals for every group.
             </p>
             <ul className="rise flex flex-wrap gap-2 [animation-delay:300ms]">
@@ -52,9 +52,6 @@ export default function ProductsPage() {
                   sizes="(min-width: 1024px) 25vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-primary/85 px-4 py-3 font-display text-sm font-semibold">
-                  {category.name}
-                </span>
               </Link>
             ))}
           </div>
@@ -98,22 +95,11 @@ export default function ProductsPage() {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
                   <Image
                     src={category.image}
-                    alt={`Model wearing ${category.name.toLowerCase()} produced by VulomeCocomo`}
+                    alt={`Model wearing ${category.name.toLowerCase()} produced by VolumeCocomo`}
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
                     className="object-cover"
                   />
-                </div>
-                <div className="absolute -bottom-8 right-4 w-2/5 overflow-hidden rounded-lg border-4 border-background shadow-xl md:right-8">
-                  <div className="relative aspect-square">
-                    <Image
-                      src={category.detailImage}
-                      alt={`Construction detail of ${category.name.toLowerCase()}`}
-                      fill
-                      sizes="(min-width: 1024px) 18vw, 40vw"
-                      className="object-cover"
-                    />
-                  </div>
                 </div>
               </div>
 
@@ -123,7 +109,14 @@ export default function ProductsPage() {
                     <span className="mr-3 inline-block h-0.5 w-8 bg-accent align-middle" aria-hidden="true" />
                     {category.tagline}
                   </p>
-                  <h2 id={`${category.slug}-title`} className="font-display text-4xl font-bold tracking-tight md:text-5xl">
+                  <h2
+                    id={`${category.slug}-title`}
+                    className={
+                      category.slug === 'dresses' || category.slug === 'shirts'
+                        ? 'sr-only'
+                        : 'font-display text-4xl font-bold tracking-tight md:text-5xl'
+                    }
+                  >
                     {category.name}
                   </h2>
                   <p className="text-lg leading-relaxed text-foreground/80 text-pretty">{category.summary}</p>
@@ -173,12 +166,6 @@ export default function ProductsPage() {
                       <dd className="mt-1 font-semibold">{category.leadTime}</dd>
                     </div>
                   </dl>
-                  <Link
-                    href={`/products/${category.slug}`}
-                    className="inline-flex w-fit shrink-0 items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-                  >
-                    View {category.name} <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
                 </div>
               </div>
             </div>
@@ -214,7 +201,7 @@ export default function ProductsPage() {
                       </Link>
                     </th>
                     <td className="px-5 py-4 text-muted-foreground">{category.fabrics.slice(0, 3).join(', ')}</td>
-                    <td className="px-5 py-4">Missy · Petite · Plus</td>
+                    <td className="px-5 py-4">Missy · Petit · Plus</td>
                     <td className="px-5 py-4">{category.moq}</td>
                     <td className="px-5 py-4">{category.leadTime}</td>
                   </tr>

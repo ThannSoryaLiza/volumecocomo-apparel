@@ -11,12 +11,13 @@ export const metadata: Metadata = {
 }
 
 const facilities = [
-  { label: 'Factory floor area', value: '24,000 m²' },
+  { label: 'Factory floor area', value: '10,000 m²' },
   { label: 'Sewing lines', value: '28' },
   { label: 'Monthly capacity', value: '150,000 pcs' },
   { label: 'Sewing machines', value: '1,100+' },
-  { label: 'Sample room capacity', value: '400 samples / month' },
-  { label: 'Export ports', value: 'Sihanoukville · Phnom Penh' },
+  { label: 'Sample room capacity', value: '400 samples/month' },
+  { label: 'Export port', value: 'Phnom Penh' },
+  { label: 'Export port', value: 'Sihanoukville' },
 ]
 
 const equipment = [
@@ -53,16 +54,23 @@ export default function CapabilitiesPage() {
         eyebrow="Production capabilities"
         title="Full-package women’s wear, engineered for scale and consistency."
         description="Our facility brings every stage of garment production under one roof, from first pattern to final carton, giving you speed, control and a single team accountable for results."
-        image="/images/cutting-room.png"
-        imageAlt="Automated fabric cutting in the VulomeCocomo cutting room"
+        image="/images/cap-floor-l1.webp"
+        imageAlt="Production floor and sewing lines inside the VolumeCocomo factory"
       />
 
       <section className="border-b bg-card">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border px-0 md:grid-cols-3 lg:grid-cols-6">
-          {facilities.map((f) => (
-            <div key={f.label} className="flex flex-col gap-1 bg-card px-6 py-8">
-              <dt className="order-2 text-sm text-muted-foreground">{f.label}</dt>
-              <dd className="order-1 font-display text-2xl font-bold tracking-tight text-primary">{f.value}</dd>
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border md:grid-cols-[1fr_0.8fr_1.05fr_0.85fr_1.4fr_0.95fr_0.95fr]">
+          {facilities.map((f, index) => (
+            <div
+              key={`${f.label}-${f.value}`}
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 bg-card px-2.5 py-5 text-center md:px-2 lg:px-3 lg:py-6 ${
+                index === facilities.length - 1 ? 'col-span-2 md:col-span-1' : ''
+              }`}
+            >
+              <dt className="order-2 text-[11px] leading-snug text-muted-foreground lg:text-xs">{f.label}</dt>
+              <dd className="order-1 whitespace-nowrap font-display text-base font-bold leading-tight tracking-tight text-primary md:text-xs lg:text-base xl:text-lg">
+                {f.value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -104,7 +112,7 @@ export default function CapabilitiesPage() {
               on a preventive schedule, minimizing downtime and protecting delivery dates.
             </p>
             <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-lg">
-              <Image src="/images/sewing-closeup.png" alt="Industrial sewing machine in use" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src="/images/cap-sewing.webp" alt="Industrial sewing lines inside the VolumeCocomo factory" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </div>
           <ul className="flex flex-col self-center">
@@ -129,7 +137,7 @@ export default function CapabilitiesPage() {
           ))}
         </ul>
         <div className="relative aspect-[21/9] overflow-hidden rounded-lg">
-          <Image src="/images/packing.png" alt="Garments packed into export cartons" fill sizes="100vw" className="object-cover" />
+          <Image src="/images/cap-finishing-l5.webp" alt="Garment finishing, inspection tables, and production carts on the factory floor" fill sizes="100vw" className="object-cover" />
         </div>
       </section>
 

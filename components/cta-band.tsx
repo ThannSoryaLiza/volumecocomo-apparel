@@ -4,18 +4,27 @@ import { ArrowRight } from 'lucide-react'
 
 export function CtaBand() {
   return (
-    <section className="px-5 py-20 lg:px-8">
-      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-2xl bg-primary text-primary-foreground">
-        <Image src="/images/fabric-warehouse.png" alt="" fill sizes="(min-width: 1280px) 1280px, 100vw" className="-z-10 object-cover opacity-25" />
-        <div className="flex flex-col gap-8 px-8 py-16 md:flex-row md:items-end md:justify-between md:px-14">
+    <section className="pt-20">
+      <div className="relative isolate w-full overflow-hidden bg-primary text-primary-foreground">
+        <Image
+          src="/images/fabric-warehouse.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-25"
+        />
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-16 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
           <div className="flex max-w-2xl flex-col gap-4">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Start a program</p>
-            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
-              Send us your tech pack. We will return a costed sample plan within five working days.
+            <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-balance sm:text-2xl lg:text-3xl">
+              Send us your tech pack. We will return a
+              <br className="hidden lg:block" />
+              {' '}costed sample plan within three working days.
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
-              Whether you are launching a new private label or moving an existing program to Cambodia, our merchandising team will
-              review your styles, size groups and target price and recommend the right path to production.
+              Share your tech pack, reference sample or target price. We’ll respond with transparent
+              costing, fabric and trim options, and a tailored timeline—with direct support from our
+              New York, Los Angeles and Phnom Penh teams.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
