@@ -96,7 +96,7 @@ export default function LogisticsPage() {
           <SectionHeading
             eyebrow="Transit times"
             title="Indicative door-to-port timelines."
-            description="Typical port-to-port transit from Cambodia. Actual times depend on carrier, routing and season; we confirm exact schedules when booking."
+            description="Typical port-to-port transit from Cambodia. Actual times depend on carrier, routing and season we confirm exact schedules when booking."
           />
         </div>
         <div className="overflow-x-auto rounded-lg border lg:col-span-3">
