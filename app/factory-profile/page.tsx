@@ -76,11 +76,11 @@ export default function FactoryProfilePage() {
           <p className="leading-relaxed text-muted-foreground">
                 Started with one line. Grown through trust.
 
-VolumeCocomo Apparel began in Cambodia with a focused mission: to prove that local manufacturing can deliver world-class quality, consistency, and craftsmanship. Starting with a single production line, our team focused on mastering the fundamentals—treating every stitch, fabric selection, and delivery schedule with complete accountability.
+VolumeCocomo Apparel began in Cambodia with a focused mission: to prove that local manufacturing can deliver world-class quality, consistency and craftsmanship. Starting with a single production line, our team focused on mastering the fundamentals treating every stitch, fabric selection and delivery schedule with complete accountability.
 
-Over the years, that commitment turned early buyers into long-term partners. Rather than chasing rapid expansion, we grew alongside the brands we serve—building our reputation through transparent communication, on-time shipments, and garments that meet exact specifications every season.
+Over the years, that commitment turned early buyers into long-term partners. Rather than chasing rapid expansion, we grew alongside the brands we serve building our reputation through transparent communication, on-time shipments and garments that meet exact specifications every season.
 
-Today, our Phnom Penh operations—anchored by Cocovol Apparel (Cambodia) Inc.—bring together skilled technicians, pattern makers, and production specialists under one roof. From initial sample development to full-scale garment manufacturing, we remain driven by the same principle that launched our very first line: trust earned through every piece we make.
+Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bring together skilled technicians, pattern makers and production specialists under one roof. From initial sample development to full-scale garment manufacturing, we remain driven by the same principle that launched our very first line: trust earned through every piece we make.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
