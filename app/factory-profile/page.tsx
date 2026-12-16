@@ -10,30 +10,12 @@ export const metadata: Metadata = {
 }
 
 const milestones = [
-  {
-    year: '2006',
-    text: 'Founded in Phnom Penh (Phum Trapeang Thleung, Sangkat Chaom Chao) by U.S Shareholders to manutacture womens knit and woven apparel for our Los Angeles parent company.',
-  },
-  {
-    year: '2014',
-    text: 'Transition local manufacturing operations to Cocovol Apparel (Cambodia) Inc., unifying in-house pattem making, sample making, material purchasing IT, and production.',
-  },
-  {
-    year: '2015',
-    text: 'Completed final direct shipments under the original VCAC entity (reaching nearly 500 containers exported) while opening a New York showroom at 525 Seventh Avenue.',
-  },
-  {
-    year: '2016',
-    text: 'Scaled full-capacity exports under Cocovol Apparel (Cambodia) Inc., routing multi-containers shipments of polyester/spandex tops and dresses via Vietnam to Califormia.',
-  },
-  {
-    year: '2022',
-    text: 'Surpassed $20.2 milloin in annual U.S import value from our phnom penh facility, strengthening long-term supply partnerships with major U.S retail buyers.',
-  },
-  {
-    year: 'Today',
-    text: 'Operating with over 200 Phnom Penh staff and 1,400+ containers shipped to our 4166 Bandini Blvd headquarters in Los Angeles.',
-  },
+  { year: '2009', text: 'Founded in Phnom Penh with a single sewing line of 40 operators producing knit tops for a regional buyer.' },
+  { year: '2013', text: 'Opened our in-house sampling studio and introduced CAD pattern making to support full-package development.' },
+  { year: '2016', text: 'Added dedicated Petit and Plus fit blocks, becoming one of the few local factories specializing in all three size groups.' },
+  { year: '2020', text: 'Moved to our purpose-built facility in the Special Economic Zone with automated cutting and 28 production lines.' },
+  { year: '2024', text: 'Installed rooftop solar and achieved independent social and environmental compliance certifications.' },
+  { year: 'Today', text: 'Producing 1.8 million garments per year for brands and retailers across four continents.' },
 ]
 
 const values = [
@@ -110,12 +92,9 @@ Today, our Phnom Penh operationsâ€”anchored by Cocovol Apparel (Cambodia) Inc.â€
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <SectionHeading eyebrow="Our journey" title="Milestones along the way." />
-        <ol className="mt-12 grid gap-10 border-t pt-10 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2 lg:grid-cols-3">
           {milestones.map((m) => (
-            <li
-              key={m.year}
-              className="group flex flex-col gap-3 rounded-lg border border-transparent p-6 transition duration-200 ease-out hover:-translate-y-1 hover:border-border hover:bg-card hover:shadow-lg"
-            >
+            <li key={m.year} className="flex flex-col gap-3 bg-card p-8">
               <p className="font-display text-3xl font-bold text-primary">{m.year}</p>
               <p className="leading-relaxed text-muted-foreground">{m.text}</p>
             </li>
