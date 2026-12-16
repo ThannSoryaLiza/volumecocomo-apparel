@@ -7,14 +7,14 @@ import { InquiryForm } from '@/components/inquiry-form'
 
 export const metadata: Metadata = {
   title: 'Contact & Request a Quote',
-  description: 'Contact VolumenCocomo Apparel Inc. to request a quote for women’s tops, dresses, shirts and skirts made in Cambodia.',
+  description: 'Contact VulomeCocomo Apparel Inc. to request a quote for women’s tops, dresses, shirts and skirts made in Cambodia.',
 }
 
 const details = [
-  { icon: MapPin, label: 'Factory address', values: [company.location] },
-  { icon: Mail, label: 'Sales inquiries', values: company.emails, hrefPrefix: 'mailto:' },
-  { icon: Phone, label: 'Phone', values: company.phones },
-  { icon: Clock, label: 'Office hours', values: [company.hours] },
+  { icon: MapPin, label: 'Factory address', value: company.location },
+  { icon: Mail, label: 'Sales inquiries', value: company.email, href: `mailto:${company.email}` },
+  { icon: Phone, label: 'Phone', value: company.phone },
+  { icon: Clock, label: 'Office hours', value: company.hours },
 ]
 
 export default function ContactPage() {
@@ -24,7 +24,7 @@ export default function ContactPage() {
         eyebrow="Contact us"
         title="Let’s talk about your next program."
         description="Tell us about your styles, size groups and quantities. Our merchandising team replies to every inquiry within one business day."
-        image="/images/factory1.jpg"
+        image="/images/packing.png"
         imageAlt="Packed export cartons ready for shipment"
       />
 
@@ -36,29 +36,25 @@ export default function ContactPage() {
           <div className="flex flex-col gap-6 rounded-lg bg-primary p-8 text-primary-foreground">
             <h2 className="font-display text-2xl font-bold">Get in touch</h2>
             <ul className="flex flex-col gap-5">
-              {details.map(({ icon: Icon, label, values, hrefPrefix }) => (
+              {details.map(({ icon: Icon, label, value, href }) => (
                 <li key={label} className="flex gap-4">
                   <Icon className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
                   <div>
                     <p className="text-xs uppercase tracking-wider text-primary-foreground/70">{label}</p>
-                    <div className="font-medium">
-                      {values.map((value) =>
-                        hrefPrefix ? (
-                          <a key={value} href={`${hrefPrefix}${value}`} className="block hover:underline">
-                            {value}
-                          </a>
-                        ) : (
-                          <p key={value}>{value}</p>
-                        ),
-                      )}
-                    </div>
+                    {href ? (
+                      <a href={href} className="font-medium hover:underline">
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="font-medium">{value}</p>
+                    )}
                   </div>
                 </li>
               ))}
             </ul>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-            <Image src="/images/factory.jpg" alt="VulomeCocomo factory exterior" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/factory-exterior.png" alt="VulomeCocomo factory exterior" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <div className="flex flex-col gap-3 rounded-lg border bg-card p-6">
             <h2 className="font-display text-lg font-bold">Visit the factory</h2>
