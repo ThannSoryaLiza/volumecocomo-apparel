@@ -66,6 +66,7 @@ export default function LogisticsPage() {
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
           <Image src="/images/logistics.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/logistics.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -95,7 +96,7 @@ export default function LogisticsPage() {
           <SectionHeading
             eyebrow="Transit times"
             title="Indicative door-to-port timelines."
-            description="Typical port-to-port transit from Cambodia. Actual times depend on carrier, routing and season; we confirm exact schedules when booking."
+            description="Typical port-to-port transit from Cambodia. Actual times depend on carrier, routing and season we confirm exact schedules when booking."
           />
         </div>
         <div className="overflow-x-auto rounded-lg border lg:col-span-3">
