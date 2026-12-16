@@ -37,7 +37,7 @@ export function SiteFooter() {
         <div>
           <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-accent">Products</h2>
           <ul className="mt-5 flex flex-col gap-3 text-sm">
-            {categories.map((category) => (
+            {categories.filter((category) => category.slug !== 'dresses' && category.slug !== 'shirts').map((category) => (
               <li key={category.slug}>
                 <Link href={`/products/${category.slug}`} className="text-primary-foreground/80 hover:text-primary-foreground">
                   {category.name}
