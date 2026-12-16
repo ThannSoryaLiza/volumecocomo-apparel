@@ -10,12 +10,34 @@ export const metadata: Metadata = {
 }
 
 const milestones = [
-  { year: '2009', text: 'Founded in Phnom Penh with a single sewing line of 40 operators producing knit tops for a regional buyer.' },
-  { year: '2013', text: 'Opened our in-house sampling studio and introduced CAD pattern making to support full-package development.' },
-  { year: '2016', text: 'Added dedicated Petit and Plus fit blocks, becoming one of the few local factories specializing in all three size groups.' },
-  { year: '2020', text: 'Moved to our purpose-built facility in the Special Economic Zone with automated cutting and 28 production lines.' },
-  { year: '2024', text: 'Installed rooftop solar and achieved independent social and environmental compliance certifications.' },
-  { year: 'Today', text: 'Producing 1.8 million garments per year for brands and retailers across four continents.' },
+  {
+    year: '1996',
+    text: "Started our apparel journey with a focus on women's fashion, building the early design, sourcing and supply chain foundations that would grow into VolumeCocomo Apparel Inc. in Los Angeles.",
+  },
+  {
+    year: '2006',
+    text: "Founded our Cambodia manufacturing facility in Phnom Penh (Phum Trapeang Thleung, Sangkat Chaom Chao) by U.S. shareholders to produce women's knit and woven apparel for our Los Angeles parent company.",
+  },
+  {
+    year: '2014',
+    text: 'Transitioned local manufacturing operations to Cocovol Apparel (Cambodia) Inc. unifying in-house pattern making, sample making, material purchasing, IT and production under one roof.',
+  },
+  {
+    year: '2015',
+    text: 'Completed final direct shipments under the original VCAC entity (reaching nearly 500 containers exported) while opening a New York showroom at 525 Seventh Avenue.',
+  },
+  {
+    year: '2016',
+    text: 'Scaled full-capacity exports under Cocovol Apparel (Cambodia) Inc. routing multi-container shipments of polyester/spandex tops and dresses via Vietnam to California.',
+  },
+  {
+    year: '2022',
+    text: 'Surpassed $20.2 million in annual U.S. import value from our Phnom Penh facility, strengthening long-term supply partnerships with major U.S. retail buyers.',
+  },
+  {
+    year: 'Today',
+    text: 'Operating with over 200 Phnom Penh staff and 1,400+ containers shipped to our 4166 Bandini Blvd headquarters in Los Angeles, marking three decades of craftsmanship and global trust.',
+  },
 ]
 
 const values = [
@@ -92,11 +114,16 @@ Today, our Phnom Penh operationsâ€”anchored by Cocovol Apparel (Cambodia) Inc.â€
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <SectionHeading eyebrow="Our journey" title="Milestones along the way." />
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {milestones.map((m) => (
-            <li key={m.year} className="flex flex-col gap-3 bg-card p-8">
-              <p className="font-display text-3xl font-bold text-primary">{m.year}</p>
-              <p className="leading-relaxed text-muted-foreground">{m.text}</p>
+            <li
+              key={m.year}
+              className="flex flex-col items-start gap-5 rounded-xl border border-border bg-card p-7 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md sm:p-8"
+            >
+              <p className="rounded-full bg-secondary px-3.5 py-1.5 font-display text-sm font-bold tracking-wider text-primary">
+                {m.year}
+              </p>
+              <p className="text-base leading-7 text-muted-foreground">{m.text}</p>
             </li>
           ))}
         </ol>
