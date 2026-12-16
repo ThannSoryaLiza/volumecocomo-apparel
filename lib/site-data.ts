@@ -22,7 +22,7 @@ export const navLinks = [
 ]
 
 export type SizeGroup = {
-  name: 'Missy' | 'Petite' | 'Plus'
+  name: 'Missy' | 'Petit' | 'Plus'
   label: string
   range: string
   height: string
@@ -36,12 +36,12 @@ export const sizeGroups: SizeGroup[] = [
     range: 'XS – XXXL',
     height: '5\'4" – 5\'8"',
     description:
-      'Our core fit block, graded for the average-height customer with balanced proportions through bust, waist and hip. Missy patterns are the base from which our Petite and Plus blocks are engineered.',
+      'Our core fit block, graded for the average-height customer with balanced proportions through bust, waist and hip. Missy patterns are the base from which our Petit and Plus blocks are engineered.',
   },
   {
-    name: 'Petite',
-    label: 'Petite',
-    range: 'PP - PXL',
+    name: 'Petit',
+    label: 'Petit',
+    range: 'PP – PXL',
     height: 'Under 5\'4"',
     description:
       'Re-proportioned, not just shortened. Shoulder width, armhole depth, rise, sleeve length and hem are all re-balanced so the garment fits a shorter frame exactly as the designer intended.',
@@ -49,7 +49,7 @@ export const sizeGroups: SizeGroup[] = [
   {
     name: 'Plus',
     label: 'Plus Size',
-    range: '0X – 7X · 12W – 38W',
+    range: '0X – 7X',
     height: 'All heights',
     description:
       'Developed on dedicated plus-size fit forms and live fit models. We adjust bust and hip ease, upper-arm volume, and closure placement to deliver comfort and a confident silhouette.',
@@ -74,28 +74,30 @@ export type Category = {
 export const categories: Category[] = [
   {
     slug: 'tops',
-    name: 'Tops',
+    name: '',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
     image: '/images/3CNP4D6395643_HOUS_0001.webp',
     detailImage: '/images/3CNP4D6395643_HOUS_0001.webp',
     summary:
-      'From easy everyday knit tees to tailored woven blouses with fine detailing, our tops program is the highest-volume category in the factory.',
+      'From everyday polyester-spandex knit tops to detailed rayon and woven blouses, women’s tops are the core, highest-volume production program at our Phnom Penh facility.',
+
     description: [
       'Tops are the foundation of most women’s wear programs, and they demand consistency above everything else. A customer who buys the same blouse in three colors expects the shoulder, the neckline and the sleeve length to be identical every time. Our dedicated tops lines are set up to deliver exactly that, with standardized operations, calibrated folders and attachments, and inline measurement checks at every critical point.',
-      'We work across both woven and knit constructions, which allows brands to consolidate their tops sourcing with a single, accountable partner. Our sampling team can develop from a finished tech pack, a reference garment, or a simple sketch, and we routinely advise on construction changes that preserve the look while improving cost and production efficiency.',
+      'Supported by our global offices in Los Angeles and New York and our full-service factory in Cambodia, we handle everything from pattern making and sample development to fabric sourcing and bulk export. We work across both knitted and woven constructions to help U.S. retail brands consolidate sourcing with one reliable, export proven manufacturing partner.'
     ],
     styles: [
-      'Woven blouses and button-down shirts',
-      'Knit tees, tanks and camisoles',
-      'Peplum, wrap and tie-front tops',
-      'Tunics and longline layering tops',
-      'Puff, flutter, bishop and raglan sleeves',
-      'Smocked, shirred and pintucked bodices',
+      'Woven louses & button-down shirts',
+      'Knit tops, jersey tees & camisoles',
+      'Tunics, pullovers & longline layering tops',
+      'Peplum, wrap & tie-front styles',
+      'Metallic, lures & embellished evening tops',
+      'Smocked, shirred & pintucked bodices',
     ],
-    fabrics: ['Cotton poplin', 'Viscose challis', 'Rayon crepe', 'Cotton jersey', 'Modal spandex', 'Linen blends'],
-    details: ['Lace and embroidery trims', 'Covered buttons and loops', 'French and flat-felled seams', 'Garment wash and enzyme finishing'],
-    moq: '600 pcs per style / 300 per color',
-    leadTime: '45 – 60 days after PP approval',
+    fabrics:['Polyester / Spandex Knit', ' Polyester / Metallic & Lurex Knit', 'Cotton & Cotton-Blend Knit', '100% Polyester Woven', 'Rayon & Viscose Georgette', 'Chiffon with Lining'],
+    details: ['Ployerster / Spandex knit, 100% Polyester Woven, Rayon / polyester Blends, Polyester / Lurex & Metallic, Cotton Jersey & Poplin, Viscose Challis.'],
+    moq: 'Minimum Order (MOQ):60 pcs per style / 300 per color ( standarad industry/factory benchmark; adjust if your merchandisers specify a different internal MOQ)',
+    leadTime: '50 – 70 days after PP approval (matches Volumecocomos reported Cambodia production lead time)',
+
   },
   {
     slug: 'dresses',
@@ -104,23 +106,23 @@ export const categories: Category[] = [
     image: '/images/3CNP4D9494817G_HOUS_0001.webp',
     detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
-      'Dresses combine every skill a factory has, fit, drape, finishing and detail. It is the category we are proudest of.',
+    'Dresses require precision across fit, drape and finishing, making them one of the core strengths of our Phnom Penh manufacturing operation.',
     description: [
-      'A dress has to fit across the whole body at once, so a small pattern error in one area shows up everywhere. Our pattern makers specialize in dress blocks across Missy, Petite and Plus, and every new style is fit on a live model before we release it to the floor. We pay particular attention to bust placement, waist definition and the way the skirt falls, because those are the details that drive customer reviews and reduce returns.',
-      'Our dress lines handle lined and unlined constructions, invisible zippers, smocked and elasticated waists, tiered skirts, and bias-cut drape. Because dresses often carry higher fabric costs, our cutting room uses CAD marker making to maximize fabric utilization, savings we pass back to our partners in competitive pricing.',
+      'Dresses are the most complex category in women’s wear, with multiple pattern pieces, linings, closures and finishing details. Our dedicated dress lines are equipped to handle both knit and woven constructions, with inline quality checks at every critical operation to ensure that each piece meets the designer’s intent.',
+      'Backed by over 20 years as a vertical knit and woven manufacturer with sales and design in New York, production in Cambodia and distribution in Los Angeles our dress lines handle both lined and unlined constructions, invisible zippers, elasticated waists and bias cut silhouettes. Using CAD marker making and bulk Asia-Pacific fabric procurement, we maximize material utilization to deliver competitive pricing on large-volume U.S. retail programs.',
     ],
     styles: [
       'Wrap and faux-wrap dresses',
       'Tiered maxi and midi dresses',
-      'Shirt dresses and button-front styles',
+      'Knit bodycon & T-shirt dresses',
       'Fit-and-flare and A-line silhouettes',
-      'Knit bodycon and T-shirt dresses',
+      'Metallic & lurex occasion dresses',
       'Smocked and babydoll dresses',
     ],
-    fabrics: ['Viscose georgette', 'Printed rayon', 'Chiffon with lining', 'Cotton voile', 'ITY knit', 'Linen viscose'],
+    fabrics: ['Polyester / Spandex Knit', ' Polyester / Metallic & Lurex Knit', 'Cotton & Cotton-Blend Knit', '100% Polyester Woven', 'Rayon & Viscose Georgette', 'Chiffon with Lining',],
     details: ['Invisible and exposed zippers', 'Full and partial linings', 'Self-fabric belts and sashes', 'Placement and engineered prints'],
     moq: '500 pcs per style / 250 per color',
-    leadTime: '50 – 65 days after PP approval',
+    leadTime: '50 – 70 days after PP approval',
   },
   {
     slug: 'shirts',
@@ -129,48 +131,48 @@ export const categories: Category[] = [
     image: '/images/251959_0002.webp',
     detailImage: '/images/254628_0001.webp',
     summary:
-      'Precisely tailored women’s woven shirts, where clean collars, straight plackets and perfectly matched stripes define the quality.',
+    'Precisely tailored women’s woven shirts, where clean collars, straight plackets and intricate neckline trims define the quality.',
     description: [
       'A great shirt is judged in the details: a collar that rolls cleanly, a placket that lies flat, cuffs that close neatly and stripes or checks that match across every seam. Our shirt lines are equipped with automatic collar-turning, buttonhole and button-sewing machines, and operated by specialists who sew shirts every day, so the finish is consistent from the first piece to the ten-thousandth.',
-      'We produce classic button-down and tailored shirts, relaxed camp-collar styles, oversized boyfriend fits and longline tunic shirts. Each style is developed on our Missy, Petite and Plus blocks, with shoulder width, sleeve length, bust ease and button spacing adjusted per size group to prevent gaping and keep the silhouette intended by the designer.',
+      ' From classic button-down shirts and relaxed camp collar styles to embroidered peasant tunics and popover blouses, our Phnom Penh woven lines are built for consistency at scale. Each style is graded across dedicated Missy, Petit and Plus blocks adjusting shoulder width, sleeve length, bust ease, and button spacing per size group to prevent gaping and preserve the designers intended silhouette.',
     ],
     styles: [
       'Classic button-down and tailored shirts',
       'Camp-collar and resort shirts',
-      'Oversized boyfriend shirts',
-      'Longline tunic and shirt jackets',
-      'Popover and band-collar shirts',
+      'Embroideresd and lace-trim peasant tunics',
+      'Oversized boyfriend and longline shirts',
+      'Popover and band-collar blouses',
       'Utility and pocket-detail shirts',
     ],
-    fabrics: ['Cotton poplin', 'Oxford cotton', 'Yarn-dyed stripes', 'Linen and linen blends', 'Chambray', 'Viscose twill'],
+    fabrics: ['100% Poloyester Woven', 'Rayon/ Polyester Blends',' Cotton Poplin & Oxford', 'Viscose Challis & Twill', 'Yarn-Dyed Stripes & Chambray', 'Linen & Linen Blends'],
     details: ['Stripe and check matching', 'Fused and soft collars', 'Mother-of-pearl and horn-look buttons', 'Single-needle and flat-felled seams'],
     moq: '600 pcs per style / 300 per color',
-    leadTime: '45 – 60 days after PP approval',
+    leadTime: '50 - 70 adays after PP approval',
   },
   {
     slug: 'skirts',
-    name: 'Skirts',
+    name: '',
     tagline: 'Pleated, A-line, wrap, maxi and pencil skirts',
     image: '/images/1_0006.JPG',
     detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
-      'Skirts that move beautifully and hold their shape, from crisp pleats and pencil cuts to soft tiered maxis.',
+     'Skirts engineered for fluid movement and clean drape, from crisp sunray pleats and tailored pencil silhouettes to tiered, pull on maxis.',
     description: [
       'Skirts look simple, but the difference between an average skirt and a great one is in the waistband, the hem and the way the fabric hangs. Our team pays close attention to waistband construction, interfacing selection and hem finishing so that each skirt sits correctly on the body and keeps its shape after washing.',
-      'We work with knife and accordion pleating partners within the region, as well as in-house tiering, gathering and bias cutting. Every skirt style is graded across Missy, Petite and Plus with adjusted lengths and hip ease, so a midi stays a midi on every customer.',
+      'Operating out of our Phnom Penh facility with regional pleating specialists and in-house tiering, smocking and bias cutting capabilities, we produce both knit and woven skirts for major U.S. retail programs. Every silhouette is graded across dedicated Missy, Petit and Plus size blocks calibrating sweep, hip ease and proportional hem lengths so a midi or maxi hits properly on every customer.',
     ],
     styles: [
       'Pleated midi and accordion skirts',
-      'A-line and circle skirts',
+      'A-line and bias-cut slip skirts',
       'Tiered and gathered maxi skirts',
-      'Wrap and sarong skirts',
-      'Pencil and slip skirts',
-      'Button-front and denim-look skirts',
+      'Wrap and sarong-front skirts',
+      'Knit pencil & pull-on tube skirts',
+      'Metallic & lurex occasion skirts',
     ],
-    fabrics: ['Satin', 'Poly crepe', 'Cotton sateen', 'Viscose twill', 'Ponte knit', 'Printed chiffon'],
+    fabrics: ['100% Poloyester Woven', 'Rayon/ Polyester Blends',' Cotton Poplin & Oxford', 'Viscose Challis & Twill', 'Yarn-Dyed Stripes & Chambray', 'Linen & Linen Blends'],
     details: ['Contoured and elastic waistbands', 'Permanent pleating', 'Slits and front splits', 'Blind and baby hems'],
     moq: '600 pcs per style / 300 per color',
-    leadTime: '45 – 60 days after PP approval',
+    leadTime: '50-70 days after PP approval',
   },
 ]
 

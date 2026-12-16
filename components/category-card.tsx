@@ -18,7 +18,7 @@ export function CategoryCard({ category }: { category: Category }) {
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-sm bg-background/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-foreground">
-          Missy · Petite · Plus
+          Missy · Petit · Plus
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
