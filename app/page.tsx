@@ -150,7 +150,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Size groups"
               title="Three fit blocks, one consistent standard."
-              description="Every category we produce is available in Missy, Petite and Plus. Each group is developed on its own block, not simply scaled up or down."
+              description="Every category we produce is available in Missy, Petit and Plus. Each group is developed on its own block, not simply scaled up or down."
             />
             <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
               <Image src="/images/size.webp" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />

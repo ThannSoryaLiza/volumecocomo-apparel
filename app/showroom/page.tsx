@@ -49,7 +49,7 @@ const partnerLogos = [
 const partnerTypes = [
   'Private label programs for department stores and retail chains',
   'Seasonal collections for independent fashion brands',
-  'Size-inclusive lines for Plus and Petite specialists',
+  'Size-inclusive lines for Plus and Petit specialists',
   'Repeat basics and core programs with stable re-orders',
   'Start-up and growing brands with development support',
   'Sourcing agents and buying offices',
@@ -180,7 +180,7 @@ export default function ShowroomPage() {
           <SectionHeading eyebrow="The showroom" title="Over 600 current samples, merchandised by category." />
           <p className="leading-relaxed text-muted-foreground">
             The showroom is organized by category and size group so buyers can compare construction, fabric and fit side by
-            side. Each rail tells a color and fabric story for the upcoming season, with Missy, Petite and Plus versions
+            side. Each rail tells a color and fabric story for the upcoming season, with Missy, Petit and Plus versions
             displayed together to show how our grading keeps the design consistent.
           </p>
           <p className="leading-relaxed text-muted-foreground">
