@@ -42,7 +42,7 @@ export default function HomePage() {
     <>
       <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
         <Image
-          src="/images/hero-factory.webp"
+          src="/images/cap-sewing.webp"
           alt="Rows of sewing lines on the VolumenCocomo Apparel factory floor in Cambodia"
           fill
           priority
@@ -112,10 +112,10 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-5 grid-rows-5 gap-4">
           <div className="relative col-span-3 row-span-5 overflow-hidden rounded-lg">
-            <Image src="/images/sewing-closeup.webp" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
+            <Image src="/images/cap-sewing.webp" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
           </div>
           <div className="relative col-span-2 row-span-3 overflow-hidden rounded-lg">
-            <Image src="/images/factory-exterior.webp" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+            <Image src="/images/factory.jpg" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
           </div>
           <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-lg bg-accent p-5 text-accent-foreground">
             <p className="font-display text-3xl font-bold">Since 1996 </p>
@@ -153,7 +153,7 @@ export default function HomePage() {
               description="Every category we produce is available in Missy, Petit and Plus. Each group is developed on its own block, not simply scaled up or down."
             />
             <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
-              <Image src="/images/size.jpeg" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+              <Image src="/images/size.webp" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
             </div>
           </div>
           <div className="flex flex-col justify-end lg:col-span-3">
@@ -197,7 +197,7 @@ export default function HomePage() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="relative min-h-96 overflow-hidden rounded-lg">
-          <Image src="/images/team.webp" alt="The VolumenCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/showroom1.jpg" alt="The VolumenCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-8">
           <SectionHeading eyebrow="Why partner with us" title="The advantages of producing with VolumeCocomo in Cambodia." />

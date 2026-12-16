@@ -76,8 +76,8 @@ export const categories: Category[] = [
     slug: 'tops',
     name: '',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
-    image: '/images/3CNP4D6395643_HOUS_0001.JPG',
-    detailImage: '/images/3CNP4D6395643_HOUS_0001.JPG',
+    image: '/images/3CNP4D6395643_HOUS_0001.webp',
+    detailImage: '/images/3CNP4D6395643_HOUS_0001.webp',
     summary:
       'From everyday polyester-spandex knit tops to detailed rayon and woven blouses, women’s tops are the core, highest-volume production program at our Phnom Penh facility.',
 
@@ -103,7 +103,7 @@ export const categories: Category[] = [
     slug: 'dresses',
     name: 'Dresses',
     tagline: 'Day, occasion, maxi, midi and knit dresses',
-    image: '/images/3CNP4D9494817G_HOUS_0001.JPG',
+    image: '/images/3CNP4D9494817G_HOUS_0001.webp',
     detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
     summary:
     'Dresses require precision across fit, drape and finishing, making them one of the core strengths of our Phnom Penh manufacturing operation.',
@@ -128,8 +128,8 @@ export const categories: Category[] = [
     slug: 'shirts',
     name: 'Shirts',
     tagline: 'Button-downs, camp collars, oversized and tunic shirts',
-    image: '/images/251959_0002.JPG',
-    detailImage: '/images/254628_0001.JPG',
+    image: '/images/251959_0002.webp',
+    detailImage: '/images/254628_0001.webp',
     summary:
     'Precisely tailored women’s woven shirts, where clean collars, straight plackets and intricate neckline trims define the quality.',
     description: [
