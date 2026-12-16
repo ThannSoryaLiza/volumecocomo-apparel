@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Anchor, Boxes, FileCheck2, Plane, Ship, Truck } from 'lucide-react'
+import { Anchor, Boxes, FileCheck2, Ship, Truck } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
+import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
   title: 'Logistics',
@@ -12,7 +13,6 @@ export const metadata: Metadata = {
 
 const modes = [
   { icon: Ship, title: 'Sea freight', text: 'FCL and LCL shipments from Sihanoukville Autonomous Port and Phnom Penh Autonomous Port, with weekly sailings to major global hubs.' },
-  { icon: Plane, title: 'Air freight', text: 'Express air shipments from Phnom Penh and Siem Reap international airports for urgent replenishment, samples and launch orders.' },
   { icon: Truck, title: 'Land & sea-air', text: 'Cross-border trucking to regional hubs and sea-air combinations through Singapore or Bangkok to balance speed and cost.' },
 ]
 
@@ -45,21 +45,16 @@ export default function LogisticsPage() {
         <div className="flex flex-col gap-6">
           <SectionHeading eyebrow="Strategic location" title="Cambodia: duty-advantaged and well connected." />
           <p className="leading-relaxed text-muted-foreground">
-            Our factory is located inside the Phnom Penh Special Economic Zone, less than 30 minutes from the capital’s
-            river port and international airport, and connected by national highway and rail to Sihanoukville, Cambodia’s
-            deep-sea port. Bonded-zone status simplifies the import of fabrics and trims and speeds customs clearance for
-            finished goods.
+            Our factory is located in Phnom Penh’s key manufacturing corridor with direct access to the capital's river port, international airport and expressway routes to Sihanoukville, Cambodia’s deep sea port. Proximity to major Asian textile suppliers simplifies the import of fabrics and trims and keeps customs clearance moving on schedule.
           </p>
           <p className="leading-relaxed text-muted-foreground">
-            Cambodian-made apparel benefits from preferential trade access to the European Union, the United Kingdom,
-            Canada, Japan, Australia and other markets. We prepare all origin documentation so our partners can claim those
-            duty savings with confidence.
+          Cambodian made apparel benefits from preferential trade access to the European Union, the United Kingdom, Canada, Japan, Australia and other markets. We handle all origin documentation in-house so our partners can claim those duty savings with confidence.
           </p>
           <dl className="grid grid-cols-3 gap-6 border-t pt-6">
             {[
-              { value: '98%', label: 'On-time shipment rate' },
-              { value: '25', label: 'Containers shipped monthly' },
-              { value: '< 30 min', label: 'To Phnom Penh port' },
+              { value: '30+', label: 'Preferential trade markets' },
+              { value: '2.5 hrs', label: 'To Sihanoukville deep-sea port' },
+              { value: '100%', label: 'In-house origin documentation' },
             ].map((stat) => (
               <div key={stat.label}>
                 <dt className="sr-only">{stat.label}</dt>
@@ -70,21 +65,25 @@ export default function LogisticsPage() {
           </dl>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-          <Image src="/images/container-loading.png" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/logistics.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
       <section className="bg-secondary py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
           <SectionHeading eyebrow="Shipping modes" title="The right mode for every order." align="center" />
-          <ul className="grid gap-6 md:grid-cols-3">
-            {modes.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex flex-col gap-4 rounded-lg bg-card p-8">
-                <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="font-display text-xl font-bold">{title}</h3>
-                <p className="leading-relaxed text-muted-foreground">{text}</p>
+          <ul className="mx-auto grid w-full max-w-[50rem] gap-6 md:grid-cols-2">
+            {modes.map(({ icon: Icon, title, text }, index) => (
+              <li key={title} className="h-full">
+                <Reveal delay={index * 140} className="h-full">
+                  <div className="flex h-full flex-col gap-4 rounded-lg bg-card p-8 shadow-sm transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-reduce:transition-none">
+                    <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-xl font-bold">{title}</h3>
+                    <p className="leading-relaxed text-muted-foreground">{text}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -142,7 +141,7 @@ export default function LogisticsPage() {
             </ul>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/packing.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/cap-floor-l1.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

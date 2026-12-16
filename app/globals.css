@@ -108,8 +108,27 @@
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.showroom-reveal {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showroom-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;
+  }
+
+  .showroom-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
