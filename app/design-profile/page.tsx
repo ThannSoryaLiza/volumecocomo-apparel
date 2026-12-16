@@ -132,8 +132,8 @@ export default function DesignProfilePage() {
 
       <section className="bg-primary py-24 text-primary-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/size-range.png" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <div className="relative mx-auto aspect-[5/6] w-[94%] overflow-hidden rounded-lg lg:max-w-[32rem]">
+            <Image src="/images/size.webp" alt="Garments shown across Missy, Petite and Plus fit models" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
           </div>
           <div className="flex flex-col gap-6">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Inclusive by design</p>

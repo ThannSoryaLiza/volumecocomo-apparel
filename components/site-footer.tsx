@@ -5,14 +5,18 @@ import { Logo } from '@/components/logo'
 
 export function SiteFooter() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="stitch-border" aria-hidden="true" />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div className="flex flex-col gap-5">
-          <Logo inverted />
-          <p className="text-sm leading-relaxed text-primary-foreground/75">
-            A women’s wear garment manufacturer in Cambodia, producing tops, dresses, shirts and skirts in Missy, Petite and Plus
-            sizes for brands and retailers worldwide.
+    <footer className="border-t border-white/10 bg-primary text-slate-200">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-16 lg:px-8">
+        <div className="flex flex-col items-start gap-5">
+          <Link href="/" aria-label={company.name} className="flex flex-col leading-none">
+            <span className="font-display text-xl font-bold tracking-tight text-white">{company.shortName}</span>
+            <span className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-slate-400">
+              Apparel Inc.
+            </span>
+            <span className="mt-3 h-0.5 w-10 bg-accent" aria-hidden="true" />
+          </Link>
+          <p className="text-sm leading-relaxed text-slate-300">
+            Full-package women's wear manufacturer in Phnom Penh, Cambodia. (Est 2006)
           </p>
         </div>
 
