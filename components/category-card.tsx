@@ -6,13 +6,13 @@ import type { Category } from '@/lib/site-data'
 export function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
-      href={`/products/${category.slug}`}
+      href={`/products`}
       className="group flex flex-col overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-xl"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">
         <Image
           src={category.image}
-          alt={`${category.name} sample from VolumenCocomo Apparel`}
+          alt={`${category.name} sample from VulomeCocomo Apparel`}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"

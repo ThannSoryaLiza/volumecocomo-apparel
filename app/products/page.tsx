@@ -98,7 +98,7 @@ export default function ProductsPage() {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
                   <Image
                     src={category.image}
-                    alt={`Model wearing ${category.name.toLowerCase()} produced by VolumeCocomo`}
+                    alt={`Model wearing ${category.name.toLowerCase()} produced by VulomeCocomo`}
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
                     className="object-cover"

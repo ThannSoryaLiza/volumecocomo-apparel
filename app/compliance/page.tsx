@@ -1,105 +1,20 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { CertificationCard } from '@/components/certification-card'
-import { CheckpointCard, type Checkpoint } from '@/components/checkpoint-card'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 
 export const metadata: Metadata = {
   title: 'Compliance',
   description:
-    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VolumenCocomo Apparel.',
+    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VulomeCocomo Apparel.',
 }
 
-const checkpoints: Checkpoint[] = [
-  {
-    stage: 'PATTERN /SAMPLING /FITTING',
-    text: 'Pattern Making 28 Pattern Makers. Sample Making Capable of producing 1000 styles per month. Fitting - Full range of fit models are available from Plus, Missy, Petite, Juniors and Girls 7-16.',
-    photos: [
-      {
-        title: 'Pattern making',
-        image: '/images/cutting.webp',
-        alt: 'Pattern maker planning garment designs in a studio',
-      },
-      {
-        title: 'Sampling',
-        image: '/images/sampling.webp',
-        alt: 'Designer developing garment patterns and samples',
-      },
-      {
-        title: 'Fitting',
-        image: '/images/fitting.webp',
-        alt: 'Quality team measuring a garment during fitting',
-      },
-    ],
-  },
-  {
-    stage: 'SEWING',
-    text: 'Sewing - Direct Sewing Facilities over 800,000 pieces per month.',
-    photos: [
-      {
-        title: 'Sewing',
-        image: '/images/sewing.webp',
-        alt: 'Garment workers sewing apparel on industrial sewing machines',
-      },
-      {
-        title: 'Sewing',
-        image: '/images/sewing1.webp',
-        alt: 'Garment workers sewing apparel on industrial sewing machines',
-      },
-      {
-        title: 'Sewing',
-        image: '/images/sewing2.webp',
-        alt: 'Garment workers sewing apparel on industrial sewing machines',
-      },
-    ],
-  },
-  {
-    stage: 'CUTTING',
-    text: 'Cutting - Capable of producing 800,000 to 1,000,000 pieces per month.',
-    photos: [
-      {
-        title: 'Cutting',
-        image: '/images/cutting1.webp',
-        alt: 'Garment team cutting fabric in the cutting room',
-      },
-      {
-        title: 'Cutting',
-        image: '/images/cutting2.webp',
-        alt: 'Garment team cutting fabric in the cutting room',
-      },{
-        title: 'Cutting',
-        image: '/images/cutting3.webp',
-        alt: 'Garment team cutting fabric in the cutting room',
-      },
-    ],
-  },
-  {
-    stage: 'SUBLIMATION / SILKSCREEN',
-    text: 'Sublimation / Silkscreen - 20 sublimation machines with a capacity of 160,000 pieces per month and full range of silkscreen capabilities.',
-    photos: [
-      {
-        title: 'Silkscreen',
-        image: '/images/silkscreen.webp',
-        alt: 'Silkscreen printing machines in a garment production facility',
-      },
-      {
-        title: 'Sublimation',
-        image: '/images/sublimation.webp',
-        alt: 'Sublimation equipment and fabric in a garment production facility',
-      },
-      {
-        title: 'Sublimation',
-        image: '/images/sublimation1.webp',
-        alt: 'Large-format sublimation transfer printers in the garment printing room',
-      },
-      // {
-      //   title: 'Sublimation',
-      //   image: '/images/cutting3.png',
-      //   alt: 'Sublimation equipment and fabric in a garment production facility',
-      // },
-    ],
-  },
+const checkpoints = [
+  { stage: 'Incoming materials', text: 'Four-point fabric inspection, shade banding, shrinkage and colorfastness testing before any fabric is approved for cutting.' },
+  { stage: 'Cutting', text: 'Ply count, marker accuracy and panel measurements are verified, and every bundle is ticketed for traceability.' },
+  { stage: 'Inline sewing', text: 'Roving inspectors audit each operator using a traffic-light system, catching issues within the first hour of production.' },
+  { stage: 'End of line', text: 'Every garment is inspected for workmanship and measured at key points against the approved size-group spec.' },
+  { stage: 'Final audit', text: 'AQL 2.5 inspection by our independent QA team before shipment, with third-party inspections welcomed.' },
 ]
 
 const compliance = [
@@ -109,12 +24,6 @@ const compliance = [
   { title: 'Product safety', text: 'Needle and metal detection, restricted-substance testing and labeling that meets destination-market regulations.' },
 ]
 
-const certifications = [
-  { image: '/images/ILO.webp', alt: 'ILO qualified certified facility logo' },
-  { image: '/images/global-cert.webp', alt: 'Global Winfashion network certified facility logo' },
-  { image: '/images/c-tpat.webp', alt: 'Certified member logo' },
-]
-
 export default function CompliancePage() {
   return (
     <>
@@ -122,32 +31,38 @@ export default function CompliancePage() {
         eyebrow="Quality & compliance"
         title="Quality is measured at every step, not just at the end."
         description="Our quality system is designed to prevent defects rather than find them. Combined with audited, responsible production, it gives our partners confidence in every shipment."
-        image="/images/compliance-hero.webp"
-        imageAlt="Quality team inspecting and measuring garments on mannequins"
+        image="/images/quality-inspection.png"
+        imageAlt="Quality inspector measuring a finished blouse"
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <SectionHeading eyebrow="Quality system" title="Four checkpoints between fabric and carton." />
-            <p className="leading-relaxed text-muted-foreground">
-              A garment that fails at final inspection has already cost time, fabric and labor. That is why our quality team works
-              alongside production from the moment materials arrive. Each checkpoint has clear standards, trained inspectors and recorded
-              results, so problems are identified early and corrected at the source.
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              Measurement control is especially important for a factory working across three size groups. We maintain separate
-              approved spec sheets and tolerance tables for Missy, Petite and Plus, and inspectors check against the correct sheet
-              for every bundle.
-            </p>
-          </div>
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-lg">
-            <Image src="/images/cutting.webp" alt="Inspector checking garment measurements against a spec sheet" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
+        <div className="flex flex-col gap-6">
+          <SectionHeading eyebrow="Quality system" title="Five checkpoints between fabric and carton." />
+          <p className="leading-relaxed text-muted-foreground">
+            A garment that fails at final inspection has already cost time, fabric and labor. That is why our quality team works
+            alongside production from the moment materials arrive. Each checkpoint has clear standards, trained inspectors and recorded
+            results, so problems are identified early and corrected at the source.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            Measurement control is especially important for a factory working across three size groups. We maintain separate
+            approved spec sheets and tolerance tables for Missy, Petite and Plus, and inspectors check against the correct sheet
+            for every bundle.
+          </p>
+          <div className="relative mt-2 aspect-[4/3] overflow-hidden rounded-lg">
+            <Image src="/images/quality-inspection.png" alt="Inspector checking garment measurements against a spec sheet" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
-        <ol className="mt-12 grid grid-cols-1 gap-4">
+        <ol className="flex flex-col gap-4 self-center">
           {checkpoints.map((c, index) => (
-            <CheckpointCard key={c.stage} checkpoint={c} index={index} />
+            <li key={c.stage} className="flex gap-5 rounded-lg border bg-card p-6">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-display font-bold text-primary-foreground">
+                {index + 1}
+              </span>
+              <div className="flex flex-col gap-1">
+                <h3 className="font-display text-lg font-bold">{c.stage}</h3>
+                <p className="leading-relaxed text-muted-foreground">{c.text}</p>
+              </div>
+            </li>
           ))}
         </ol>
       </section>
@@ -172,55 +87,25 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section
-        id="global-winfashion-profile"
-        className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8"
-      >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-lg ">
-          <Image
-            src="/images/Global.webp"
-            alt="Illustration of a globe connected to computer screens showing apparel design and order information"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-contain"
-          />
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+          <Image src="/images/team.png" alt="VulomeCocomo team members" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Global operations" title="Global Winfashion Profile" />
-          <ul className="flex flex-col gap-5">
-            <li className="flex items-start gap-3">
-              <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <p className="leading-relaxed text-muted-foreground">
-                Our advanced internal system that allows us to track progress of orders from initial design to final
-                shipping. Our Technology provides us with real-time direct links between NY, LA and our production
-                facilities. This allows us to be more efficient and streamlined than our competition.
-              </p>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <p className="leading-relaxed text-muted-foreground">
-                Video conferencing and linked operating systems at all locations allows for superior communication and
-                speed which enables us to provide the lowest cost to customers.
-              </p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-          <SectionHeading eyebrow="Certifications" title="Independently audited, openly shared." align="center" />
-          <p className="text-lg font-medium leading-relaxed">
-            VolumeCocomo prides itself on our multi-agency certification and compliance programs to insure standards
-            of quality and service that our customers expect.
+          <SectionHeading eyebrow="Certifications" title="Independently audited, openly shared." />
+          <p className="leading-relaxed text-muted-foreground">
+            Our facility is regularly reviewed under internationally recognized social and environmental programs. Audit reports and
+            certificates are available to qualified partners on request, and we are happy to host brand compliance teams on site.
           </p>
+          <ul className="flex flex-wrap gap-3">
+            {['Social audit program', 'Environmental management', 'OEKO-TEX® fabrics available', 'Better Factories participation'].map((label) => (
+              <li key={label} className="rounded-md border-2 border-dashed border-primary/30 px-4 py-2 text-sm font-medium">
+                {label}
+              </li>
+            ))}
+          </ul>
           <p className="text-sm text-muted-foreground">Certification names shown are sample placeholders for this demonstration site.</p>
         </div>
-        <ul aria-label="Certifications" className="mx-auto mt-12 grid w-full max-w-5xl gap-6 sm:grid-cols-3">
-          {certifications.map((certification) => (
-            <CertificationCard key={certification.image} {...certification} />
-          ))}
-        </ul>
       </section>
 
       <CtaBand />

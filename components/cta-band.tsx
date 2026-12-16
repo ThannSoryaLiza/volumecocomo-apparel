@@ -4,22 +4,20 @@ import { ArrowRight } from 'lucide-react'
 
 export function CtaBand() {
   return (
-    <section className="py-20">
+    <section className="pt-20">
       <div className="relative isolate w-full overflow-hidden bg-primary text-primary-foreground">
         <Image
-          src="/images/fabric-warehouse.webp"
+          src="/images/cta.webp"
           alt=""
           fill
           sizes="100vw"
           className="-z-10 object-cover opacity-25"
         />
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-16 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
-          <div className="flex max-w-3xl flex-col gap-4">
+          <div className="flex max-w-2xl flex-col gap-4">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Start a program</p>
-            <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-balance sm:text-2xl lg:text-3xl">
-              Send us your tech pack. We will return a
-              <br className="hidden lg:block" />
-              {' '}costed sample plan within three working days.
+            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
+              Send us your tech pack. We will return a costed sample plan within five working days.
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
               Whether you are launching a new private label or moving an existing program to Cambodia, our merchandising team will

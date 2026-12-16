@@ -1,12 +1,10 @@
 export const company = {
   name: 'VulomeCocomo Apparel Inc.',
   shortName: 'VulomeCocomo',
-  location: 'Phum Trapeng Thleng sangkat Chomchao, khan Dongkor, Phnom Penh, Cambodia',
-  email: 'info@volumecocomom.com',
-  phone: '+855 23-995-636',
-  emails: ['info@volumecocomom.com'],
-  phones: ['+855 23-995-636','+855 78 55 727'],
-  hours: 'Mon – Sat, 7:30 AM – 4:30 PM; Mon – Sat, 8:00 AM – 5:00 PM',
+  location: 'Phnom Penh Special Economic Zone, Cambodia',
+  email: 'sales@vulomecocomo.com',
+  phone: '+855 23 000 000',
+  hours: 'Mon – Sat, 7:30 – 17:30 (ICT, GMT+7)',
 }
 
 export const navLinks = [
@@ -14,6 +12,7 @@ export const navLinks = [
   { href: '/factory-profile', label: 'Factory Profile' },
   { href: '/design-profile', label: 'Design Profile' },
   { href: '/products', label: 'Products' },
+  { href: '/shop', label: 'Shop' },
   { href: '/showroom', label: 'Showroom & Partners' },
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/compliance', label: 'Compliance' },
@@ -181,27 +180,27 @@ export function getCategory(slug: string) {
 export const processSteps = [
   {
     title: 'Design & Development',
-    image: '/images/cap-design.webp',
+    image: '/images/sampling-room.png',
     text: 'We review your tech pack, reference samples or sketches, recommend fabrics and trims, and create first patterns using CAD pattern systems for every size group.',
   },
   {
     title: 'Sampling & Fit',
-    image: '/images/cap-sampling.webp',
+    image: '/images/sewing-closeup.png',
     text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cap-floor-l1.webp',
+    image: '/images/cutting-room.png',
     text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
   },
   {
     title: 'Sewing & Finishing',
-    image: '/images/cap-sewing.webp',
+    image: '/images/hero-factory.png',
     text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
   },
   {
     title: 'Inspection & Shipping',
-    image: '/images/cap-finishing-l5.webp',
+    image: '/images/packing.png',
     text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
   },
 ]
