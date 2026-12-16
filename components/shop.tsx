@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { SectionHeading } from '@/components/page-hero'
+import { WinfashionStock } from '@/components/winfashion-stock'
 
 const products = [
   {
@@ -207,6 +208,8 @@ export function Shop() {
         </div>
         <div className="stitch-border" aria-hidden="true" />
       </section>
+
+      <WinfashionStock />
 
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
         <div className="mb-10 flex flex-col gap-4 border-b pb-8 sm:flex-row sm:items-end sm:justify-between">
