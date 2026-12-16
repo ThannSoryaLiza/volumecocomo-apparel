@@ -35,10 +35,14 @@ export function SiteFooter() {
                 <Link href={link.href} className="text-slate-300 transition-colors hover:text-white">
                   {link.label}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           <h2 className="font-display text-xs font-semibold uppercase tracking-widest text-[#c8a75e]">Capabilities</h2>
           <ul className="mt-5 flex flex-col gap-3 text-sm text-slate-300">
-            {capabilities.map((capability) => (
-              <li key={capability}>{capability}</li>
             {capabilities.map((capability) => (
               <li key={capability}>{capability}</li>
             ))}
