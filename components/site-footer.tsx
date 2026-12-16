@@ -69,25 +69,18 @@ export function SiteFooter() {
             <div className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-[#c8a75e]" aria-hidden="true" />
               <div className="flex flex-col gap-2">
-                {company.emails.map((email) => (
-                  <a key={email} href={`mailto:${email}`} className="font-medium text-[#c8a75e] hover:text-white">
-                    {email}
-                  </a>
-                ))}
+                <a href={`mailto:${company.email}`} className="font-medium text-[#c8a75e] hover:text-white">
+                  {company.email}
+                </a>
               </div>
             </div>
             <div>
               <div className="inline-flex max-w-full items-center gap-2">
                 <Phone className="size-4 shrink-0 text-[#c8a75e]" aria-hidden="true" />
                 <span className="whitespace-nowrap text-[13px] font-semibold text-white sm:text-sm">
-                  {company.phones.map((phone, index) => (
-                    <span key={phone}>
-                      {index > 0 && <span className="mx-2" aria-hidden="true">/</span>}
-                      <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="hover:text-slate-300">
-                        {phone}
-                      </a>
-                    </span>
-                  ))}
+                  <a href={`tel:${company.phone.replace(/[^\d+]/g, '')}`} className="hover:text-slate-300">
+                    {company.phone}
+                  </a>
                 </span>
               </div>
             </div>

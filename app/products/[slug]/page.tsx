@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!category) return {}
   return {
     title: `${category.name} Manufacturing`,
-    description: `${category.summary} Available in Missy, Petit and Plus sizes.`,
+    description: `${category.summary} Available in Missy, Petite and Plus sizes.`,
   }
 }
 
@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     <>
       <PageHero
         eyebrow={`Products · ${category.name}`}
-        title={`${category.name} manufacturing for Missy, Petit and Plus.`}
+        title={`${category.name} manufacturing for Missy, Petite and Plus.`}
         description={category.summary}
         image={category.image}
         imageAlt={`${category.name} sample`}

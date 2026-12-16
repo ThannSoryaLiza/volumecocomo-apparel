@@ -3,7 +3,6 @@ import Image from 'next/image'
 import { Anchor, Boxes, FileCheck2, Ship, Truck } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
-import { Reveal } from '@/components/reveal'
 
 export const metadata: Metadata = {
   title: 'Logistics',
@@ -17,11 +16,12 @@ const modes = [
 ]
 
 const transit = [
-  { destination: 'Phnom Penh, Cambodia', sea: 'Origin' },
-  { destination: 'Preah Sihanouk, Cambodia', sea: 'Regional transfer' },
-  { destination: 'Vietnam', sea: 'Regional hub' },
-  { destination: 'China', sea: 'Regional hub' },
-  { destination: 'Los Angeles, USA', sea: '18 – 22 days' },
+  { destination: 'Los Angeles, USA', sea: '18 – 22 days', air: '2 – 3 days' },
+  { destination: 'New York, USA', sea: '30 – 35 days', air: '3 – 4 days' },
+  { destination: 'Rotterdam, Netherlands', sea: '26 – 30 days', air: '2 – 3 days' },
+  { destination: 'Felixstowe, UK', sea: '28 – 32 days', air: '2 – 3 days' },
+  { destination: 'Sydney, Australia', sea: '16 – 20 days', air: '2 days' },
+  { destination: 'Tokyo, Japan', sea: '10 – 14 days', air: '1 – 2 days' },
 ]
 
 const services = [
@@ -75,7 +75,7 @@ export default function LogisticsPage() {
           <ul className="mx-auto grid w-full max-w-[50rem] gap-6 md:grid-cols-2">
             {modes.map(({ icon: Icon, title, text }, index) => (
               <li key={title} className="h-full">
-                <Reveal delay={index * 140} className="h-full">
+                <div className="h-full">
                   <div className="flex h-full flex-col gap-4 rounded-lg bg-card p-8 shadow-sm transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-reduce:transition-none">
                     <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground">
                       <Icon className="size-5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function LogisticsPage() {
                     <h3 className="font-display text-xl font-bold">{title}</h3>
                     <p className="leading-relaxed text-muted-foreground">{text}</p>
                   </div>
-                </Reveal>
+                </div>
               </li>
             ))}
           </ul>
@@ -99,7 +99,7 @@ export default function LogisticsPage() {
           />
         </div>
         <div className="overflow-x-auto rounded-lg border lg:col-span-3">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[480px] text-left text-sm">
             <caption className="sr-only">Indicative transit times from Cambodia</caption>
             <thead className="bg-primary text-primary-foreground">
               <tr>
@@ -141,7 +141,7 @@ export default function LogisticsPage() {
             </ul>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/cap-floor-l1.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/packing.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
