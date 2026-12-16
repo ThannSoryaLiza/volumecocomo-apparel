@@ -109,7 +109,14 @@ export default function ProductsPage() {
                     <span className="mr-3 inline-block h-0.5 w-8 bg-accent align-middle" aria-hidden="true" />
                     {category.tagline}
                   </p>
-                  <h2 id={`${category.slug}-title`} className="font-display text-4xl font-bold tracking-tight md:text-5xl">
+                  <h2
+                    id={`${category.slug}-title`}
+                    className={
+                      category.slug === 'dresses' || category.slug === 'shirts'
+                        ? 'sr-only'
+                        : 'font-display text-4xl font-bold tracking-tight md:text-5xl'
+                    }
+                  >
                     {category.name}
                   </h2>
                   <p className="text-lg leading-relaxed text-foreground/80 text-pretty">{category.summary}</p>
