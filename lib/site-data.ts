@@ -14,6 +14,7 @@ export const navLinks = [
   { href: '/factory-profile', label: 'Factory Profile' },
   { href: '/design-profile', label: 'Design Profile' },
   { href: '/products', label: 'Products' },
+  { href: '/shop', label: 'Shop' },
   { href: '/showroom', label: 'Showroom & Partners' },
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/compliance', label: 'Compliance' },
