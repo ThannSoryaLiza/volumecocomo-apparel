@@ -5,7 +5,7 @@ export const company = {
   email: 'info@volumecocomom.com',
   phone: '+855 23-995-636',
   emails: ['info@volumecocomom.com'],
-  phones: ['+855 23-995-636','+855 78 55 727'],
+  phones: ['+855 23-995-636', '+855 78-55-727'],
   hours: 'Mon – Sat, 7:30 AM – 4:30 PM; Mon – Sat, 8:00 AM – 5:00 PM',
 }
 
