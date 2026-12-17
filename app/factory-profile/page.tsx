@@ -116,13 +116,11 @@ export default function FactoryProfilePage() {
               More than 1,200 skilled team members, most of whom have grown their careers with us.
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
-              Our workforce is the heart of our capability. New operators complete a structured training program before joining a
-              line, and experienced operators can progress to line leader, quality inspector, technician and supervisor roles through
-              our in-house academy. Over seventy percent of our supervisors started on the sewing floor.
+              At the heart of VolumeCocomo and Cocovol Apparel (Cambodia) Inc. is a dedicated workforce of over 1,500 technicians, pattern makers, sample specialists, sewing operators, quality inspectors and logistics professionals in Phnom Penh.
+              Rather than relying on short-term turnover, we invest in long-term training, safe working conditions and internal career advancement allowing operators to grow into line leaders, supervisors and department heads. 
             </p>
             <p className="leading-relaxed text-primary-foreground/80">
-              We provide on-site health care, a canteen with subsidized meals, transport support and a childcare allowance, because a
-              stable, supported team produces better garments.
+              That stability translates directly into consistent stitch quality, lower defect rates and dependable on time delivery for every international program we produce.
             </p>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
