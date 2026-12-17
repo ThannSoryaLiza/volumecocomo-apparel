@@ -62,29 +62,6 @@ export default function ProductsPage() {
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <nav aria-label="Product categories" className="sticky top-18 z-40 border-b bg-background/95 backdrop-blur">
-        <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-5 lg:px-8">
-          {categories.map((category) => (
-            <li key={category.slug}>
-              <a
-                href={`#${category.slug}`}
-                className="inline-flex whitespace-nowrap border-b-2 border-transparent px-4 py-4 text-sm font-semibold text-muted-foreground transition-colors hover:border-accent hover:text-primary"
-              >
-                {category.name}
-              </a>
-            </li>
-          ))}
-          <li className="ml-auto">
-            <a
-              href="#compare"
-              className="inline-flex whitespace-nowrap px-4 py-4 text-sm font-semibold text-muted-foreground hover:text-primary"
-            >
-              Compare
-            </a>
-          </li>
-        </ul>
-      </nav>
-
       <div className="flex flex-col">
         {categories.map((category, index) => (
           <section

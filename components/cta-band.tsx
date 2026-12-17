@@ -16,12 +16,15 @@ export function CtaBand() {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-16 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
           <div className="flex max-w-2xl flex-col gap-4">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Start a program</p>
-            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
-              Send us your tech pack. We will return a costed sample plan within five working days.
+            <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-balance sm:text-2xl lg:text-3xl">
+             Send us your tech pack. Get a direct factory quote and sample plan.
+              <br className="hidden lg:block" />
+              {' '}
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
-              Whether you are launching a new private label or moving an existing program to Cambodia, our merchandising team will
-              review your styles, size groups and target price and recommend the right path to production.
+           Ready to bring your next women's wear collection to life? Share your tech packs, reference samples or target price points with our team. 
+           We will review your styles and return a transparent costing breakdown, fabric and trim options and a tailored 
+           proto-to-production timeline with no middlemen and direct support from our New York, Los Angeles and Phnom Penh teams.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
