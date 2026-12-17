@@ -12,7 +12,7 @@ const capabilities = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#111827] text-slate-200">
+    <footer className="border-t border-white/10 bg-primary text-slate-200">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-16 lg:px-8">
         <div className="flex flex-col items-start gap-5">
           <Link href="/" aria-label={company.name} className="flex flex-col leading-none">
