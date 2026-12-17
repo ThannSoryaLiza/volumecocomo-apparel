@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Anchor, Boxes, FileCheck2, Plane, Ship, Truck } from 'lucide-react'
+import { Anchor, Boxes, FileCheck2, Ship, Truck } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 
@@ -16,11 +16,12 @@ const modes = [
 ]
 
 const transit = [
-  { destination: 'Phnom Penh, Cambodia', sea: 'Origin' },
-  { destination: 'Preah Sihanouk, Cambodia', sea: 'Regional transfer' },
-  { destination: 'Vietnam', sea: 'Regional hub' },
-  { destination: 'China', sea: 'Regional hub' },
-  { destination: 'Los Angeles, USA', sea: '18 – 22 days' },
+  { destination: 'Los Angeles, USA', sea: '18 – 22 days', air: '2 – 3 days' },
+  { destination: 'New York, USA', sea: '30 – 35 days', air: '3 – 4 days' },
+  { destination: 'Rotterdam, Netherlands', sea: '26 – 30 days', air: '2 – 3 days' },
+  { destination: 'Felixstowe, UK', sea: '28 – 32 days', air: '2 – 3 days' },
+  { destination: 'Sydney, Australia', sea: '16 – 20 days', air: '2 days' },
+  { destination: 'Tokyo, Japan', sea: '10 – 14 days', air: '1 – 2 days' },
 ]
 
 const services = [

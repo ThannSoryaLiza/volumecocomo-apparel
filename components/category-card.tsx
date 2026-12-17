@@ -12,13 +12,13 @@ export function CategoryCard({ category }: { category: Category }) {
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">
         <Image
           src={category.image}
-          alt={`${category.name} sample from VolumenCocomo Apparel`}
+          alt={`${category.name} sample from VulomeCocomo Apparel`}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-sm bg-background/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-foreground">
-          Missy · Petit · Plus
+          Missy · Petite · Plus
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">

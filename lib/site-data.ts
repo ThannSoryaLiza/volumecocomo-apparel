@@ -182,7 +182,7 @@ export function getCategory(slug: string) {
 export const processSteps = [
   {
     title: 'Design & Development',
-    image: '/images/cap-design.webp',
+    image: '/images/sampling-room.png',
     text: 'We review your tech pack, reference samples or sketches, recommend fabrics and trims, and create first patterns using CAD pattern systems for every size group.',
   },
   {
@@ -202,7 +202,7 @@ export const processSteps = [
   },
   {
     title: 'Inspection & Shipping',
-    image: '/images/cap-finishing-l5.webp',
+    image: '/images/packing.png',
     text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
   },
 ]
