@@ -13,7 +13,7 @@ const products = [
     description:
       'A sleeveless V-neck maxi dress with a solid black bodice/waistband trim and bold vertical black-and-white stripes on the skirt.',
     material: 'Cotton poplin',
-    image: '/images/shop1.jpg',
+    image: '/images/product3.webp',
     price: 8,
   },
   {
@@ -23,7 +23,7 @@ const products = [
     description:
       'A loose-fitting, short-sleeve bohemian blouse in a muted mint/sage green medallion (mandala) print, accented with a cream crochet-lace V-neckline and tie-front tassels.',
     material: 'Printed rayon',
-    image: '/images/shop2.jpg',
+    image: '/images/product2.webp',
     price: 18,
   },
   {
@@ -186,7 +186,7 @@ export function Shop() {
     <>
       <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
         <Image
-          src="/images/shop.webp"
+          src="/images/showroom2.jpg"
           alt=""
           fill
           priority
@@ -237,7 +237,7 @@ export function Shop() {
                     fill
                     priority={index < 2}
                     sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">

@@ -187,17 +187,17 @@ export const processSteps = [
   },
   {
     title: 'Sampling & Fit',
-    image: '/images/sewing-closeup.png',
+    image: '/images/cap-sewing.webp',
     text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cutting-room.png',
+    image: '/images/cutting1.webp',
     text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
   },
   {
     title: 'Sewing & Finishing',
-    image: '/images/hero-factory.png',
+    image: '/images/sewing.webp',
     text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
   },
   {

@@ -45,14 +45,17 @@ export default function LogisticsPage() {
         <div className="flex flex-col gap-6">
           <SectionHeading eyebrow="Strategic location" title="Cambodia: duty-advantaged and well connected." />
           <p className="leading-relaxed text-muted-foreground">
-            Our factory is located in Phnom Penh’s key manufacturing corridor with direct access to the capital's river port, international airport and expressway routes to Sihanoukville, Cambodia’s deep sea port. Proximity to major Asian textile suppliers simplifies the import of fabrics and trims and keeps customs clearance moving on schedule.
+            Our factory is located in Phnom Penh’s key manufacturing corridor with direct access to the capital's river port, 
+            international airport and expressway routes to Sihanoukville, Cambodia’s deep sea port. Proximity to major Asian 
+            textile suppliers simplifies the import of fabrics and trims and keeps customs clearance moving on schedule.
           </p>
           <p className="leading-relaxed text-muted-foreground">
-          Cambodian made apparel benefits from preferential trade access to the European Union, the United Kingdom, Canada, Japan, Australia and other markets. We handle all origin documentation in-house so our partners can claim those duty savings with confidence.
+            Cambodian made apparel benefits from preferential trade access to the European Union, the United Kingdom, Canada, 
+            Japan, Australia and other markets. We handle all origin documentation in-house so our partners can claim those duty savings with confidence.
           </p>
           <dl className="grid grid-cols-3 gap-6 border-t pt-6">
             {[
-              { value: '30+', label: 'Preferential trade markets' },
+              { value: '30+', label: 'Perferential trade markets' },
               { value: '2.5 hrs', label: 'To Sihanoukville deep-sea port' },
               { value: '100%', label: 'In-house origin documentation' },
             ].map((stat) => (
@@ -66,7 +69,6 @@ export default function LogisticsPage() {
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
           <Image src="/images/logistics.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          <Image src="/images/logistics.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -74,17 +76,16 @@ export default function LogisticsPage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
           <SectionHeading eyebrow="Shipping modes" title="The right mode for every order." align="center" />
           <ul className="mx-auto grid w-full max-w-[50rem] gap-6 md:grid-cols-2">
-            {modes.map(({ icon: Icon, title, text }, index) => (
-              <li key={title} className="h-full">
-                <div className="h-full">
-                  <div className="flex h-full flex-col gap-4 rounded-lg bg-card p-8 shadow-sm transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-reduce:transition-none">
-                    <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="font-display text-xl font-bold">{title}</h3>
-                    <p className="leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </div>
+            {modes.map(({ icon: Icon, title, text }) => (
+              <li
+                key={title}
+                className="group flex flex-col gap-4 rounded-lg border border-transparent bg-card p-8 shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:border-border hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground motion-reduce:transition-none">
+                  <Icon className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                </span>
+                <h3 className="font-display text-xl font-bold">{title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{text}</p>
               </li>
             ))}
           </ul>
@@ -142,7 +143,7 @@ export default function LogisticsPage() {
             </ul>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/packing.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/cap-floor-l1.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
