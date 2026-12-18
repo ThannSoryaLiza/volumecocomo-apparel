@@ -28,64 +28,28 @@ const garmentCategories = [
       '/images/251975_0003.webp',
       '/images/252689_0002.webp',
       '/images/254628_0001.webp',
-      '/images/254633_0001.webp',
-      '/images/3ASF2B5995426A_HOUS_0002.webp',
-      '/images/3CCL5D0995303A_HOUS_0001.webp',
-      '/images/3DY87W695607I_HOUS_0001.webp',
-      '/images/3DY99V095149_HOUS_0001.webp',
-      '/images/3HAM8D3295254E_HOUS_0001.webp',
-      '/images/3MFL95452A_HOUS_0002.webp',
     ],
   },
   {
     title: 'Shirts',
     singular: 'Shirt',
     images: [
-      '/images/3AWB0D5895590A_HOUS_0001.webp',
-      '/images/3CNP4D6395643_HOUS_0001.webp',
+      '/images/Shirt.webp',
+      '/images/tops.webp',
       '/images/3CTP4D9995256_HOUS_0001.webp',
       '/images/3EOB3D2195613_HOUS_0001.webp',
       '/images/3NTC3D4695001B_HOUS_0001.webp',
-      '/images/3WSG3D1394993L_HOUS_0001.webp',
-      '/images/3WSG3D1395643_HOUS_0001.webp',
-      '/images/3YY2D4695555C_HOUS_0001.webp',
-      '/images/3YYE7B1595352B_HOUS_0001.webp',
     ],
   },
   {
     title: 'Dresses',
     singular: 'Dress',
     images: [
-      '/images/1_0005.webp',
-      '/images/250623_0001.webp',
-      '/images/250624_0001.webp',
+      '/images/dress.webp',
+      '/images/dress1.webp',
+      '/images/dress2.webp',
       '/images/251358_0003.webp',
       '/images/251672_0003.webp',
-      '/images/251783_0017.webp',
-      '/images/252521_0001.webp',
-      '/images/252629_0002.webp',
-      '/images/253679_0001.webp',
-      '/images/254645_0002.webp',
-      '/images/2_0007.webp',
-      '/images/3AHT4D8195637B_HOUS_0001.webp',
-      '/images/3AYY3D5495649_HOUS_0001.webp',
-      '/images/3CNP4D9391289A_HOUS_0001.webp',
-      '/images/3CNP4D9494817G_HOUS_0001.webp',
-      '/images/3CRC3D8895637_HOUS_0001.webp',
-      '/images/3CRC3D8895655A_HOUS_0001.webp',
-      '/images/3DY4D1591856A_HOUS_0001.webp',
-      '/images/3GST5D3994229H_HOUS_0001.webp',
-      '/images/3GST8C3294746_HOUS_0002.webp',
-      '/images/3HC3D9995637A_HOUS_0001.webp',
-      '/images/3MES4D5094927D_HOUS_0001.webp',
-      '/images/3MES5D4795173C_HOUS_0001.webp',
-      '/images/3MES9C3595101D_HOUS_0003.webp',
-      '/images/3MEZ5D4894177E_HOUS_0001.webp',
-      '/images/3NTC95641A_HOUS_0001.webp',
-      '/images/3SFN4D2094834D_HOUS_0001.webp',
-      '/images/3SFN4D6095161I_HOUS_0001.webp',
-      '/images/3TSY3D8994704A_HOUS_0001.webp',
-      '/images/3WSG4D2594706_HOUS_0001.webp',
     ],
   },
 ]
@@ -131,7 +95,7 @@ export default function DesignProfilePage() {
         <div className="mx-auto grid w-[94%] grid-cols-2 gap-4 lg:mx-0 lg:w-full">
           <figure className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
             <Image
-              src="/images/1_0005.webp"
+              src="/images/dress1.webp"
               alt="Printed dress sample on a mannequin"
               fill
               sizes="(min-width: 1024px) 20vw, 45vw"
@@ -140,7 +104,7 @@ export default function DesignProfilePage() {
           </figure>
           <figure className="relative aspect-[5/6] overflow-hidden rounded-lg border bg-white">
             <Image
-              src="/images/254193_0001.webp"
+              src="/images/Shirt.webp"
               alt="Blue sleeveless top sample on a mannequin"
               fill
               sizes="(min-width: 1024px) 20vw, 45vw"

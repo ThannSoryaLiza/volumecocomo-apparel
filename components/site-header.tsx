@@ -42,6 +42,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <Link
+            href="/shop"
+            aria-current={isActive('/shop') ? 'page' : undefined}
+            className="hidden whitespace-nowrap rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 sm:inline-flex"
+          >
+            Shop Now
+          </Link>
+          <Link
             href="/contact"
             aria-current={isActive('/contact') ? 'page' : undefined}
             className="hidden whitespace-nowrap rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:inline-flex"

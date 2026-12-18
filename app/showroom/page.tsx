@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { CalendarCheck, Handshake, Video } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
+import { printDesigns } from '@/lib/print-data'
 
 export const metadata: Metadata = {
   title: 'Showroom & Partners',
@@ -95,25 +97,6 @@ const oneStopSolutions = [
     number: '08',
     title: 'OUR CLIENTS',
     text: 'Our clients include proven major retailers like AAFES, Ashley Stewart, Avenue, Belk, Bealls Florida, Boscove\'s, Cato, Dressbarn, Fred Meyer, Gordman\'s, Maurices, Meijer, Ricki\'s, Sears, Stage Stores, Stein Mart, Vanity Fair, Walmart, and Wrangler.',
-  },
-]
-
-const textileArchive = [
-  {
-    src: '/images/facture1.jpg',
-    alt: 'Textile rolls organized in the fabric warehouse',
-  },
-  {
-    src: '/images/facture2.jpg',
-    alt: 'Textile and lace detail on a fashion top',
-  },
-  {
-    src: '/images/facture3.jpg',
-    alt: 'Print and construction detail on a dress',
-  },
-  {
-    src: '/images/facture4.jpg',
-    alt: 'Textile detail on a shirt',
   },
 ]
 
@@ -281,19 +264,21 @@ export default function ShowroomPage() {
               TEXTILE &amp; PRINT ARCHIVE
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-              {textileArchive.map((image) => (
-                <div
-                  key={image.src}
+              {printDesigns.map((print) => (
+                <Link
+                  key={print.printId}
+                  href={`/print/${print.printId}`}
+                  aria-label={`View print ${print.printId} details`}
                   className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-muted"
                 >
                   <Image
-                    src={image.src}
-                    alt={image.alt}
+                    src={print.image}
+                    alt={print.alt}
                     fill
                     sizes="(min-width: 768px) 25vw, 50vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
+                </Link>
               ))}
             </div>
           </div>

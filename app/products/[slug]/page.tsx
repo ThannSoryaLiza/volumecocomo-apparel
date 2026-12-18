@@ -53,8 +53,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           ))}
         </div>
         <aside className="flex flex-col gap-6 lg:col-span-2">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
-            <Image src={category.image} alt={`${category.name} sample garment`} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-muted">
+            <Image src={category.image} alt={`${category.name} sample garment`} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
           </div>
           <dl className="grid grid-cols-2 gap-4 rounded-lg bg-primary p-6 text-primary-foreground">
             <div>

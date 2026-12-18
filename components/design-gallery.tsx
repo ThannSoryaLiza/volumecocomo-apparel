@@ -126,7 +126,7 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
           </figure>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
+      {/* <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <p aria-live="polite">
           Showing {visibleRange.start}–{visibleRange.end} of {category.images.length} designs
         </p>
@@ -150,7 +150,7 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
             <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </div>
-      </div>
+      </div> */}
       <dialog
         ref={imageDialogRef}
         aria-label={selectedImage?.label ?? `${category.title} design preview`}

@@ -14,13 +14,13 @@ export const navLinks = [
   { href: '/factory-profile', label: 'Factory Profile' },
   { href: '/design-profile', label: 'Design Profile' },
   { href: '/products', label: 'Products' },
-  { href: '/shop', label: 'Shop' },
   { href: '/showroom', label: 'Showroom & Partners' },
   { href: '/print', label: 'Print' },
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/compliance', label: 'Compliance' },
   { href: '/logistics', label: 'Logistics' },
   { href: '/contact', label: 'Contact' },
+  { href: '/shop', label: 'Shop Now' }
 ]
 
 export type SizeGroup = {
@@ -78,8 +78,8 @@ export const categories: Category[] = [
     slug: 'tops',
     name: '',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
-    image: '/images/3CNP4D6395643_HOUS_0001.webp',
-    detailImage: '/images/3CNP4D6395643_HOUS_0001.webp',
+    image: '/images/tops.webp',
+    detailImage: '/images/tops.webp',
     summary:
       'From everyday polyester-spandex knit tops to detailed rayon and woven blouses, women’s tops are the core, highest-volume production program at our Phnom Penh facility.',
 
@@ -105,8 +105,8 @@ export const categories: Category[] = [
     slug: 'dresses',
     name: 'Dresses',
     tagline: 'Day, occasion, maxi, midi and knit dresses',
-    image: '/images/3CNP4D9494817G_HOUS_0001.webp',
-    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
+    image: '/images/Dress.webp',
+    detailImage: '/images/Dress.webp',
     summary:
     'Dresses require precision across fit, drape and finishing, making them one of the core strengths of our Phnom Penh manufacturing operation.',
     description: [
@@ -130,8 +130,8 @@ export const categories: Category[] = [
     slug: 'shirts',
     name: 'Shirts',
     tagline: 'Button-downs, camp collars, oversized and tunic shirts',
-    image: '/images/251959_0002.webp',
-    detailImage: '/images/254628_0001.webp',
+    image: '/images/Shirt.webp',
+    detailImage: '/images/Shirt.webp',
     summary:
     'Precisely tailored women’s woven shirts, where clean collars, straight plackets and intricate neckline trims define the quality.',
     description: [
@@ -155,10 +155,10 @@ export const categories: Category[] = [
     slug: 'skirts',
     name: '',
     tagline: 'Pleated, A-line, wrap, maxi and pencil skirts',
-    image: '/images/1_0006.JPG',
-    detailImage: '/images/3CNP4D9494817G_HOUS_0001.JPG',
+    image: '/images/Skirt.webp',
+    detailImage: '/images/Skirt.webp',
     summary:
-     'Skirts engineered for fluid movement and clean drape, from crisp sunray pleats and tailored pencil silhouettes to tiered, pull on maxis.',
+    'Skirts engineered for fluid movement and clean drape, from crisp sunray pleats and tailored pencil silhouettes to tiered, pull on maxis.',
     description: [
       'Skirts look simple, but the difference between an average skirt and a great one is in the waistband, the hem and the way the fabric hangs. Our team pays close attention to waistband construction, interfacing selection and hem finishing so that each skirt sits correctly on the body and keeps its shape after washing.',
       'Operating out of our Phnom Penh facility with regional pleating specialists and in-house tiering, smocking and bias cutting capabilities, we produce both knit and woven skirts for major U.S. retail programs. Every silhouette is graded across dedicated Missy, Petit and Plus size blocks calibrating sweep, hip ease and proportional hem lengths so a midi or maxi hits properly on every customer.',

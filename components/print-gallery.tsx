@@ -40,8 +40,8 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {visiblePrints.map((print) => (
             <Link
-              key={print.slug}
-              href={`/print/${print.slug}`}
+              key={print.printId}
+              href={`/print/${print.printId}`}
               className="group overflow-hidden rounded-lg border border-border/80 bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-white">
@@ -55,12 +55,16 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
               </div>
               <div className="flex items-center justify-between gap-3 p-4">
                 <div className="min-w-0">
-                  <h2 className="truncate font-display text-sm font-semibold text-foreground">{print.name}</h2>
-                  <p className="mt-1 text-xs text-muted-foreground">{print.category}</p>
+                  <h2 className="truncate font-display text-sm font-semibold text-foreground">
+                    Print: {print.printId}
+                  </h2>
+                  <p className="mt-1 truncate text-xs text-muted-foreground">Color: {print.color}</p>
+                  <p className="truncate text-xs text-muted-foreground">Garment: {print.garment}</p>
+                  <p className="truncate text-xs text-muted-foreground">Category: {print.category}</p>
                 </div>
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full border text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
                   <ArrowRight className="size-4" aria-hidden="true" />
-                  <span className="sr-only">View {print.name} details</span>
+                  <span className="sr-only">View print {print.printId} details</span>
                 </span>
               </div>
             </Link>
