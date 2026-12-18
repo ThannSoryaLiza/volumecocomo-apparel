@@ -41,13 +41,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/shop"
-            aria-current={isActive('/shop') ? 'page' : undefined}
+          <a
+            href="https://vulomecocomo-fashion.vercel.app/"
             className="hidden whitespace-nowrap rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 sm:inline-flex"
           >
             Shop Now
-          </Link>
+          </a>
           <Link
             href="/contact"
             aria-current={isActive('/contact') ? 'page' : undefined}
