@@ -8,6 +8,10 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const workbookPath = join(projectRoot, 'content', 'PRINT.xlsx')
 const generatedPath = join(projectRoot, 'lib', 'print-catalog.generated.ts')
 const requiredColumns = ['PRINT ID', 'COLOR', 'GARMENT', 'CATEGORY']
+
+if (!existsSync(workbookPath)) {
+  console.warn(`Workbook not found at ${workbookPath}; keeping the existing generated print catalog.`)
+} else {
 const archive = unzipSync(new Uint8Array(readFileSync(workbookPath)))
 const xmlParser = new XMLParser({
   ignoreAttributes: false,
@@ -152,3 +156,4 @@ if (printDesigns.length === 0) {
 const generatedSource = `import type { PrintDesign } from './print-data'\n\nexport const printDesigns: PrintDesign[] = ${JSON.stringify(printDesigns, null, 2)}\n`
 writeFileSync(generatedPath, generatedSource, 'utf8')
 console.info(`Generated print data for ${printDesigns.length} records.`)
+}

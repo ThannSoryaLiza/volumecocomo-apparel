@@ -1,11 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Inter } from 'next/font/google'
 import { PublicShell } from '@/components/public-shell'
 import './globals.css'
-
-const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', display: 'swap' })
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
   title: {
@@ -32,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable} bg-background`}>
+    <html lang="en" className="bg-background">
       <body className="font-sans antialiased">
         <PublicShell>{children}</PublicShell>
         {process.env.NODE_ENV === 'production' && <Analytics />}
