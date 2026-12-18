@@ -29,7 +29,7 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
   const print = getPrintDesign(slug)
   if (!print) notFound()
 
-  const relatedPrints = printDesigns.filter((item) => item.printId !== print.printId).slice(0, 3)
+  const relatedPrints = printDesigns.filter((item) => item.printId !== print.printId).slice(0, 5)
 
   return (
     <>
@@ -42,9 +42,9 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
           Back to Print Archive
         </Link>
 
-        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-10">
+        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)] lg:gap-10">
           <div>
-            <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-white p-3 shadow-sm sm:p-5">
+            <div className="relative h-[72vh] min-h-[360px] max-h-[850px] overflow-hidden rounded-xl border border-border bg-white p-3 shadow-sm sm:p-5">
               <Image
                 src={print.image}
                 alt={print.alt}
@@ -87,7 +87,7 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
           {relatedPrints.length > 0 && (
             <div className="lg:col-start-1">
               <h2 className="mb-3 font-display text-sm font-semibold">More prints</h2>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {relatedPrints.map((related) => (
                   <Link
                     key={related.printId}

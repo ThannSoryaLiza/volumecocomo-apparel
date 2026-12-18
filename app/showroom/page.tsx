@@ -264,7 +264,7 @@ export default function ShowroomPage() {
               TEXTILE &amp; PRINT ARCHIVE
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-              {printDesigns.map((print) => (
+              {printDesigns.slice(0, 4).map((print) => (
                 <Link
                   key={print.printId}
                   href={`/print/${print.printId}`}
@@ -281,6 +281,12 @@ export default function ShowroomPage() {
                 </Link>
               ))}
             </div>
+            <Link
+              href="/print"
+              className="inline-flex self-center items-center justify-center rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              View All
+            </Link>
           </div>
         </div>
       </section>

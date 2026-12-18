@@ -41,14 +41,7 @@ export const printDesigns: PrintDesign[] = [
     "image": "/images/62Z6.webp",
     "alt": "Print 62Z6 in WHITE - BLUE"
   },
-  {
-    "printId": "188H",
-    "color": "WHITE - FUCHSL",
-    "garment": "REGULAR",
-    "category": "FLORAL",
-    "image": "/images/188H.webp",
-    "alt": "Print 188H in WHITE - FUCHSL"
-  },
+ 
   {
     "printId": "18Y7",
     "color": "TAUPE - TEAL",
@@ -121,14 +114,7 @@ export const printDesigns: PrintDesign[] = [
     "image": "/images/242I.webp",
     "alt": "Print 242I in BLUE - BROWN"
   },
-  {
-    "printId": "027Z",
-    "color": "PINK - ORANGE",
-    "garment": "REGULAR",
-    "category": "PAISLEY",
-    "image": "/images/027Z.webp",
-    "alt": "Print 027Z in PINK - ORANGE"
-  },
+
   {
     "printId": "154Q",
     "color": "RED - BLK",

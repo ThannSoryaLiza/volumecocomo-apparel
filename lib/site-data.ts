@@ -78,8 +78,8 @@ export const categories: Category[] = [
     slug: 'tops',
     name: '',
     tagline: 'Blouses, knit tees, camisoles and layering pieces',
-    image: '/images/tops.webp',
-    detailImage: '/images/tops.webp',
+    image: '/images/tops4.webp',
+    detailImage: '/images/tops4.webp',
     summary:
       'From everyday polyester-spandex knit tops to detailed rayon and woven blouses, women’s tops are the core, highest-volume production program at our Phnom Penh facility.',
 

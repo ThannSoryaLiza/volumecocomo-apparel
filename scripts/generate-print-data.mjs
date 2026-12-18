@@ -8,10 +8,14 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const workbookPath = join(projectRoot, 'content', 'PRINT.xlsx')
 const generatedPath = join(projectRoot, 'lib', 'print-catalog.generated.ts')
 const requiredColumns = ['PRINT ID', 'COLOR', 'GARMENT', 'CATEGORY']
-
 if (!existsSync(workbookPath)) {
-  console.warn(`Workbook not found at ${workbookPath}; keeping the existing generated print catalog.`)
-} else {
+  if (!existsSync(generatedPath)) {
+    throw new Error(`Missing print workbook "${workbookPath}" and generated catalog "${generatedPath}"`)
+  }
+  console.warn(`Print workbook not found at "${workbookPath}"; using the existing generated catalog.`)
+  process.exit(0)
+}
+
 const archive = unzipSync(new Uint8Array(readFileSync(workbookPath)))
 const xmlParser = new XMLParser({
   ignoreAttributes: false,

@@ -191,16 +191,13 @@ export default function CompliancePage() {
             <li className="flex items-start gap-3">
               <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               <p className="leading-relaxed text-muted-foreground">
-                Our advanced internal system that allows us to track progress of orders from initial design to final
-                shipping. Our Technology provides us with real-time direct links between NY, LA and our production
-                facilities. This allows us to be more efficient and streamlined than our competition.
+                Our advanced integrated operating system provides real-time visibility and control over every stage of the manufacturing process, from initial design and product development to final shipment. Through connected technology, we maintain direct communication between our New York, Los Angeles, and Cambodia production facilities, ensuring efficient order tracking, smooth coordination, and greater transparency throughout the entire process.
               </p>
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               <p className="leading-relaxed text-muted-foreground">
-                Video conferencing and linked operating systems at all locations allows for superior communication and
-                speed which enables us to provide the lowest cost to customers.
+                Our global communication network and linked operating systems enable seamless collaboration across all locations. By combining digital technology, video conferencing, and real-time information sharing, our teams can make faster decisions, improve production efficiency, and maintain consistent quality while delivering reliable service and competitive costs to our customers worldwide.
               </p>
             </li>
           </ul>
