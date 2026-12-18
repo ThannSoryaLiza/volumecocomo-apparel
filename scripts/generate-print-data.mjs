@@ -160,4 +160,3 @@ if (printDesigns.length === 0) {
 const generatedSource = `import type { PrintDesign } from './print-data'\n\nexport const printDesigns: PrintDesign[] = ${JSON.stringify(printDesigns, null, 2)}\n`
 writeFileSync(generatedPath, generatedSource, 'utf8')
 console.info(`Generated print data for ${printDesigns.length} records.`)
-}
