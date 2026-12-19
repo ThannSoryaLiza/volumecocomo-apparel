@@ -41,7 +41,6 @@ export const printDesigns: PrintDesign[] = [
     "image": "/images/62Z6.webp",
     "alt": "Print 62Z6 in WHITE - BLUE"
   },
- 
   {
     "printId": "18Y7",
     "color": "TAUPE - TEAL",
@@ -114,7 +113,6 @@ export const printDesigns: PrintDesign[] = [
     "image": "/images/242I.webp",
     "alt": "Print 242I in BLUE - BROWN"
   },
-
   {
     "printId": "154Q",
     "color": "RED - BLK",

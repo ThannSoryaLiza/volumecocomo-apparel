@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { navLinks } from '@/lib/site-data'
+import { navLinks, shopUrl } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/logo'
 
@@ -42,7 +42,9 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <a
-            href="https://vulomecocomo-fashion.vercel.app/"
+            href={shopUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden whitespace-nowrap rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 sm:inline-flex"
           >
             Shop Now
@@ -70,21 +72,27 @@ export function SiteHeader() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t bg-background xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col px-5 py-3">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={cn(
-                    'block border-b py-3 text-base font-medium',
-                    isActive(link.href) ? 'text-primary' : 'text-muted-foreground',
-                  )}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isExternal = link.href.startsWith('http')
+
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                    className={cn(
+                      'block border-b py-3 text-base font-medium',
+                      isActive(link.href) ? 'text-primary' : 'text-muted-foreground',
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </nav>
       )}

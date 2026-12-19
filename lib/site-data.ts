@@ -1,13 +1,15 @@
 export const company = {
   name: 'VulomeCocomo Apparel Inc.',
   shortName: 'VulomeCocomo',
-  location: 'Phum Trapeng Thleng sangkat Chomchao, khan Dongkor, Phnom Penh, Cambodia',
+  location: '4160 Bandini Bldv., Vernon, CA 90058, USA',
   email: 'info@volumecocomom.com',
-  phone: '+855 23-995-636',
+  phone: '(323) 881-1830',
   emails: ['info@volumecocomom.com'],
-  phones: ['+855 23-995-636','+855 78 55 727'],
-  hours: 'Mon – Sat, 7:30 AM – 4:30 PM; Mon – Sat, 8:00 AM – 5:00 PM',
+  phones: ['(323) 881-1830 - (323) 881-1859'],
+  hours: 'Mon – Fri, 8:00 AM – 5:00 PM',
 }
+
+export const shopUrl = 'https://vulomecocomo-fashion.vercel.app/'
 
 export const navLinks = [
   { href: '/', label: 'Home' },
@@ -19,8 +21,7 @@ export const navLinks = [
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/compliance', label: 'Compliance' },
   { href: '/logistics', label: 'Logistics' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/shop', label: 'Shop Now' }
+  { href: shopUrl, label: 'Shop Now' }
 ]
 
 export type SizeGroup = {
@@ -50,7 +51,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     name: 'Plus',
-    label: 'Plus Size',
+    label: 'Plus ',
     range: '0X – 7X',
     height: 'All heights',
     description:
