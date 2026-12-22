@@ -4,10 +4,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { printCategories, type PrintDesign } from '@/lib/print-data'
+import type { PrintDesign } from '@/lib/print-data'
 
 export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
   const [activeCategory, setActiveCategory] = useState('All Prints')
+  const printCategories = useMemo(
+    () => ['All Prints', ...new Set(prints.map((print) => print.category))],
+    [prints],
+  )
   const visiblePrints = useMemo(
     () =>
       activeCategory === 'All Prints'

@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
-import { printDesigns } from '@/lib/print-data'
+import { getPrintDesigns } from '@/lib/print-api'
 import { PrintGallery } from '@/components/print-gallery'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Textile & Print Archive',
   description: 'Explore a selection of textile prints and patterns from the VolumeCocomo design archive.',
 }
 
-export default function PrintPage() {
+export default async function PrintPage() {
+  const printDesigns = await getPrintDesigns()
+
   return (
     <>
       <section

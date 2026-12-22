@@ -3,7 +3,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { getPrintDesign, printDesigns } from '@/lib/print-data'
+import { printDesigns } from '@/lib/print-data'
+import { getPrintDesigns } from '@/lib/print-api'
+
+export const dynamic = 'force-dynamic'
+export const dynamicParams = true
 
 type PrintDetailPageProps = {
   params: Promise<{ slug: string }>
@@ -15,7 +19,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PrintDetailPageProps): Promise<Metadata> {
   const { slug } = await params
-  const print = getPrintDesign(slug)
+  const printDesigns = await getPrintDesigns()
+  const print = printDesigns.find((item) => item.printId === slug)
   return print
     ? {
         title: `Print ${print.printId}`,
@@ -26,7 +31,8 @@ export async function generateMetadata({ params }: PrintDetailPageProps): Promis
 
 export default async function PrintDetailPage({ params }: PrintDetailPageProps) {
   const { slug } = await params
-  const print = getPrintDesign(slug)
+  const printDesigns = await getPrintDesigns()
+  const print = printDesigns.find((item) => item.printId === slug)
   if (!print) notFound()
 
   const relatedPrints = printDesigns.filter((item) => item.printId !== print.printId).slice(0, 5)
