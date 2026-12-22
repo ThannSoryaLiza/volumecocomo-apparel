@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { processSteps } from '@/lib/site-data'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 
@@ -59,6 +60,43 @@ const values = [
   },
 ]
 
+const facilityStats = [
+  { label: 'Factory floor area', value: '10,000 m²' },
+  { label: 'Sewing lines', value: '28' },
+  { label: 'Monthly capacity', value: '150,000 pcs' },
+  { label: 'Sewing machines', value: '1,100+' },
+  { label: 'Sample room capacity', value: '400 samples/month' },
+  { label: 'Export port', value: 'Phnom Penh' },
+  { label: 'Export port', value: 'Sihanoukville' },
+]
+
+const equipment = [
+  'Gerber AccuMark CAD pattern and marker making',
+  'Automated multi-ply fabric cutting system',
+  'Fabric inspection and relaxing machines',
+  'Juki and Brother single-needle lockstitch machines',
+  'Overlock, coverstitch and flatlock machines',
+  'Programmable buttonhole, button-attach and bartack units',
+  'Smocking, shirring and elastic attachment machines',
+  'Steam tunnel finishing and vacuum pressing tables',
+  'Needle-detection and metal-detection conveyors',
+]
+
+const serviceModels = [
+  {
+    title: 'Full package (FOB)',
+    text: 'We source and manage all fabrics and trims, develop samples, produce, inspect and ship. You approve; we handle the rest.',
+  },
+  {
+    title: 'Cut, make & trim (CMT)',
+    text: 'You supply fabric and trims, while we handle cutting, sewing, finishing and packing to your specifications.',
+  },
+  {
+    title: 'Private label development',
+    text: 'Starting from mood boards or reference garments, our design team builds a cohesive collection with tech packs ready for production.',
+  },
+]
+
 export default function FactoryProfilePage() {
   return (
     <>
@@ -69,6 +107,24 @@ export default function FactoryProfilePage() {
         image="/images/story1.jpg"
         imageAlt="The VulomeCocomo Apparel factory building in Phnom Penh"
       />
+
+      <section className="border-b bg-card">
+        <div role="region" aria-label="Factory statistics" tabIndex={0} className="overflow-x-auto">
+          <dl className="mx-auto grid min-w-[720px] max-w-7xl grid-cols-7 gap-px bg-border">
+            {facilityStats.map((stat) => (
+              <div
+                key={`${stat.label}-${stat.value}`}
+                className="flex min-w-0 flex-col items-center justify-center gap-1 bg-card px-1.5 py-4 text-center sm:px-3 sm:py-5"
+              >
+                <dt className="order-2 text-[9px] leading-tight text-muted-foreground sm:text-[11px]">{stat.label}</dt>
+                <dd className="order-1 font-display text-[11px] font-bold leading-tight tracking-tight text-primary sm:text-sm lg:text-base">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="flex flex-col gap-6">
@@ -92,6 +148,94 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
             <Image src="/images/story3.jpg" alt="Close-up of precise stitching" fill sizes="25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" className="bg-secondary py-24">
+        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
+          <SectionHeading
+            eyebrow="Production capabilities"
+            title="From first pattern to final carton."
+            description="Every order follows a documented process with clear approval points, keeping your team informed from development through shipment."
+          />
+          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {processSteps.map((step, index) => (
+              <li key={step.title} className="group overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm transition-shadow hover:shadow-lg">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={step.image}
+                    alt={step.title}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1.5 font-display text-sm font-semibold tracking-wider text-primary-foreground">
+                    {String(index + 1).padStart(2, '0')} / {String(processSteps.length).padStart(2, '0')}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-3 p-6 sm:p-7">
+                  <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">{step.title}</h3>
+                  <p className="text-base leading-7 text-foreground/75">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto flex max-w-7xl flex-col gap-12 px-5 py-24 lg:px-8">
+        <SectionHeading
+          eyebrow="Machinery & technology"
+          title="Well-equipped for precision and consistency."
+          description="Our in-house technical team maintains equipment on a preventive schedule to reduce downtime and protect delivery dates."
+          align="center"
+        />
+        <div className="grid items-stretch gap-6 lg:grid-cols-2">
+          <div className="relative min-h-72 overflow-hidden rounded-xl">
+            <Image
+              src="/images/cap-sewing.webp"
+              alt="Industrial sewing lines inside the VolumeCocomo factory"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {equipment.map((item, index) => (
+              <li key={item} className="flex min-h-20 items-start gap-3 rounded-lg border bg-card p-4">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary font-display text-xs font-bold text-primary">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="text-sm leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-secondary py-24">
+        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
+          <SectionHeading eyebrow="Service models" title="Flexible ways to work together." align="center" />
+          <ul className="grid gap-5 md:grid-cols-3">
+            {serviceModels.map((service, index) => (
+              <li key={service.title} className="flex flex-col gap-5 rounded-xl border bg-card p-7 shadow-sm">
+                <span className="font-display text-sm font-bold tracking-widest text-accent">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-display text-xl font-bold">{service.title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{service.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="relative aspect-[21/9] overflow-hidden rounded-xl">
+            <Image
+              src="/images/cap-finishing-l5.webp"
+              alt="Garment finishing, inspection tables, and production carts on the factory floor"
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>

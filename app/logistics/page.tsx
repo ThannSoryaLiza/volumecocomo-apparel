@@ -37,8 +37,8 @@ export default function LogisticsPage() {
         eyebrow="Logistics"
         title="From our loading dock to your distribution center, on time."
         description="Reliable delivery is as important as quality. Our in-house shipping team plans every order backwards from your in-store date, coordinating packing, documentation and freight so goods leave Cambodia exactly when promised."
-        image="/images/logistics-port.png"
-        imageAlt="Container port in Sihanoukville, Cambodia, at golden hour"
+        image="/images/cap-floor-l1.webp"
+        imageAlt="Garment production team working on the factory floor"
       />
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
@@ -68,7 +68,7 @@ export default function LogisticsPage() {
           </dl>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-          <Image src="/images/logistics.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/logistic.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 

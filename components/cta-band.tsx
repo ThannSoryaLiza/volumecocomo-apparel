@@ -35,10 +35,10 @@ export function CtaBand() {
               Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/capabilities"
+              href="/factory-profile#capabilities"
               className="inline-flex items-center justify-center rounded-md border border-primary-foreground/30 px-6 py-3.5 font-semibold hover:bg-primary-foreground/10"
             >
-              View Capabilities
+              View Factory Capabilities
             </Link>
           </div>
         </div>

@@ -23,12 +23,12 @@ const checkpoints: Checkpoint[] = [
       },
       {
         title: 'Sampling',
-        image: '/images/sampling.webp',
+        image: '/images/sewing-1.webp',
         alt: 'Designer developing garment patterns and samples',
       },
       {
         title: 'Fitting',
-        image: '/images/fitting.webp',
+        image: '/images/fitting-1.webp',
         alt: 'Quality team measuring a garment during fitting',
       },
     ],

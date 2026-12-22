@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Check } from 'lucide-react'
-import { categories, sizeGroups } from '@/lib/site-data'
+import { ArrowUpRight } from 'lucide-react'
+import { categories, productGalleryCategories, sizeGroups } from '@/lib/site-data'
 import { SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
+import { DesignGallery } from '@/components/design-gallery'
 
 export const metadata: Metadata = {
   title: 'Products',
@@ -14,203 +15,98 @@ export const metadata: Metadata = {
 }
 
 export default function ProductsPage() {
+  const sampleCount = productGalleryCategories.reduce((count, category) => count + category.images.length, 0)
+
   return (
-    <>
-      <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
-          <div className="flex flex-col gap-6">
-            <p className="rise font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Product collection</p>
-            <h1 className="rise font-display text-4xl font-bold leading-tight tracking-tight text-balance md:text-6xl [animation-delay:100ms]">
-              Four categories. Three size groups. One standard of fit.
-            </h1>
-            <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
-              We focus on tops, dresses, shirts and skirts so our pattern makers, operators and quality team can master
-              every construction. Each style is developed and graded for Missy, Petit and Plus, with separate fit
-              approvals for every group.
+    <div className="bg-secondary/40">
+      <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+        <div className="pointer-events-none absolute -right-36 -top-40 size-[30rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 -top-24 size-[22rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-24">
+          <div className="relative z-10 flex flex-col items-start gap-6">
+            <p className="rise font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+              VolumeCocomo · Women’s collection
             </p>
-            <ul className="rise flex flex-wrap gap-2 [animation-delay:300ms]">
+            <h1 className="rise max-w-2xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance md:text-6xl [animation-delay:100ms]">
+              A better fit for
+              <span className="block text-accent">every collection.</span>
+            </h1>
+            <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/80 text-pretty [animation-delay:200ms]">
+              Discover tops, shirts, dresses and skirts for Missy, Petit and Plus—developed with considered design,
+              dependable construction and fit expertise from sample through production.
+            </p>
+
+            <div className="rise flex flex-wrap gap-2 [animation-delay:300ms]">
               {sizeGroups.map((group) => (
-                <li key={group.name} className="rounded-full border border-primary-foreground/30 px-4 py-1.5 text-sm font-medium">
+                <span key={group.name} className="rounded-full border border-primary-foreground/25 px-4 py-2 text-sm font-medium">
                   {group.label}
-                </li>
+                </span>
               ))}
-            </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="#product-styles"
+                className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+              >
+                Explore the collection <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center rounded-md border border-primary-foreground/30 px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+              >
+                Discuss a style
+              </Link>
+            </div>
+
+            <div className="mt-3 grid w-full max-w-lg grid-cols-3 border-t border-primary-foreground/15 pt-5">
+              {[
+                { value: String(categories.length).padStart(2, '0'), label: 'Core categories' },
+                { value: String(sizeGroups.length).padStart(2, '0'), label: 'Dedicated fits' },
+                { value: String(sampleCount).padStart(2, '0'), label: 'Sample looks' },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <span className="font-display text-2xl font-bold">{stat.value}</span>
+                  <span className="text-xs text-primary-foreground/65">{stat.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 md:gap-4">
-            {categories.map((category, index) => (
-              <Link
-                key={category.slug}
-                href={`#${category.slug}`}
-                className={`group relative aspect-[3/4] overflow-hidden rounded-lg bg-muted ${index % 2 === 1 ? 'translate-y-8' : ''}`}
+          <div
+            role="group"
+            aria-label="Featured product images"
+            className="grid aspect-[0.98/1] grid-cols-12 grid-rows-12 gap-3 sm:gap-4"
+          >
+            {productGalleryCategories.map((category, index) => (
+              <figure
+                key={category.title}
+                className={`relative overflow-hidden rounded-2xl border border-primary-foreground/20 bg-secondary shadow-lg ${
+                  index === 0
+                    ? 'col-span-7 col-start-1 row-span-8 row-start-1'
+                    : index === 1
+                      ? 'col-span-5 col-start-8 row-span-6 row-start-1'
+                      : index === 2
+                        ? 'col-span-5 col-start-8 row-span-6 row-start-7'
+                        : 'col-span-7 col-start-1 row-span-4 row-start-9'
+                }`}
               >
                 <Image
-                  src={category.image}
-                  alt={`${category.name} sample`}
+                  src={category.images[0]}
+                  alt={`${category.title} sample`}
                   fill
-                  priority={index < 2}
-                  sizes="(min-width: 1024px) 25vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  priority={index === 0}
+                  sizes="(min-width: 1024px) 25vw, 45vw"
+                  className="object-contain p-2 mix-blend-multiply sm:p-4"
                 />
-              </Link>
+              </figure>
             ))}
           </div>
         </div>
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <nav aria-label="Product categories" className="sticky top-18 z-40 border-b bg-background/95 backdrop-blur">
-        <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-5 lg:px-8">
-          {categories.map((category) => (
-            <li key={category.slug}>
-              <a
-                href={`#${category.slug}`}
-                className="inline-flex whitespace-nowrap border-b-2 border-transparent px-4 py-4 text-sm font-semibold text-muted-foreground transition-colors hover:border-accent hover:text-primary"
-              >
-                {category.name}
-              </a>
-            </li>
-          ))}
-          <li className="ml-auto">
-            <a
-              href="#compare"
-              className="inline-flex whitespace-nowrap px-4 py-4 text-sm font-semibold text-muted-foreground hover:text-primary"
-            >
-              Compare
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <div className="flex flex-col">
-        {categories.map((category, index) => (
-          <section
-            key={category.slug}
-            id={category.slug}
-            aria-labelledby={`${category.slug}-title`}
-            className={`scroll-mt-36 py-24 ${index % 2 === 1 ? 'bg-secondary' : ''}`}
-          >
-            <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
-              <div className={`relative lg:col-span-6 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
-                  <Image
-                    src={category.image}
-                    alt={`Model wearing ${category.name.toLowerCase()} produced by VolumeCocomo`}
-                    fill
-                    sizes="(min-width: 1024px) 45vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-7 lg:col-span-6 lg:py-6">
-                <div className="flex flex-col gap-4">
-                  <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-primary">
-                    <span className="mr-3 inline-block h-0.5 w-8 bg-accent align-middle" aria-hidden="true" />
-                    {category.tagline}
-                  </p>
-                  <h2
-                    id={`${category.slug}-title`}
-                    className={
-                      category.slug === 'dresses' || category.slug === 'shirts'
-                        ? 'sr-only'
-                        : 'font-display text-4xl font-bold tracking-tight md:text-5xl'
-                    }
-                  >
-                    {category.name}
-                  </h2>
-                  <p className="text-lg leading-relaxed text-foreground/80 text-pretty">{category.summary}</p>
-                  <p className="leading-relaxed text-muted-foreground">{category.description[1]}</p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {sizeGroups.map((group) => (
-                    <div key={group.name} className="rounded-md border bg-card p-4">
-                      <p className="font-display font-bold">{group.label}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{group.range}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-col gap-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Styles we produce</h3>
-                  <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                    {category.styles.map((style) => (
-                      <li key={style} className="flex items-start gap-2 text-sm">
-                        <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-                        {style}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Typical fabrics</h3>
-                  <ul className="flex flex-wrap gap-2">
-                    {category.fabrics.map((fabric) => (
-                      <li key={fabric} className="rounded-full bg-primary/8 px-3 py-1 text-xs font-medium text-primary">
-                        {fabric}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-end sm:justify-between">
-                  <dl className="flex gap-8 text-sm">
-                    <div>
-                      <dt className="text-xs uppercase tracking-wider text-muted-foreground">Minimum order</dt>
-                      <dd className="mt-1 font-semibold">{category.moq}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs uppercase tracking-wider text-muted-foreground">Lead time</dt>
-                      <dd className="mt-1 font-semibold">{category.leadTime}</dd>
-                    </div>
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <section id="compare" className="scroll-mt-36 border-t py-24">
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 lg:px-8">
-          <SectionHeading
-            eyebrow="At a glance"
-            title="Compare our product programs."
-            description="Indicative minimums and lead times for new styles. Repeat orders, fabric availability and combined programs across categories can shorten timelines and lower minimums."
-          />
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <caption className="sr-only">Comparison of product categories</caption>
-              <thead className="bg-primary text-primary-foreground">
-                <tr>
-                  <th scope="col" className="px-5 py-4 font-display font-semibold">Category</th>
-                  <th scope="col" className="px-5 py-4 font-display font-semibold">Key fabrics</th>
-                  <th scope="col" className="px-5 py-4 font-display font-semibold">Size groups</th>
-                  <th scope="col" className="px-5 py-4 font-display font-semibold">Minimum order</th>
-                  <th scope="col" className="px-5 py-4 font-display font-semibold">Lead time</th>
-                </tr>
-              </thead>
-              <tbody>
-                {categories.map((category) => (
-                  <tr key={category.slug} className="border-t bg-card">
-                    <th scope="row" className="px-5 py-4">
-                      <Link href={`/products/${category.slug}`} className="font-display font-bold hover:text-primary">
-                        {category.name}
-                      </Link>
-                    </th>
-                    <td className="px-5 py-4 text-muted-foreground">{category.fabrics.slice(0, 3).join(', ')}</td>
-                    <td className="px-5 py-4">Missy · Petit · Plus</td>
-                    <td className="px-5 py-4">{category.moq}</td>
-                    <td className="px-5 py-4">{category.leadTime}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      <DesignGallery categories={productGalleryCategories} />
 
       <section className="bg-secondary py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
@@ -225,6 +121,6 @@ export default function ProductsPage() {
       </section>
 
       <CtaBand />
-    </>
+    </div>
   )
 }

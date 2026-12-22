@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import { categories, company } from './site-data'
+import { company } from './site-data'
 import { buildFullPermissions, type PermissionsMap } from './permissions'
 import { hashPassword } from './password'
 
@@ -415,34 +415,7 @@ function seedInitialData(db: DatabaseSync) {
   }
 
   // 5. Seed Products from lib/site-data.ts categories
-  const productCount = (db.prepare('SELECT COUNT(*) as c FROM products').get() as { c: number }).c
-  if (productCount === 0) {
-    const categoryNameMap: Record<string, string> = {
-      tops: 'Tops',
-      dresses: 'Dresses',
-      shirts: 'Shirt',
-      skirts: 'Skirts',
-    }
-    const insertProduct = db.prepare(
-      'INSERT INTO products (name, slug, category, size_group, description, images, moq, lead_time, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    )
-    for (const cat of categories) {
-      const mappedCat = categoryNameMap[cat.slug] || 'Tops'
-      insertProduct.run(
-        `${cat.name} Core Program`,
-        `${cat.slug}-core-program`,
-        mappedCat,
-        'Missy',
-        cat.summary,
-        JSON.stringify([cat.image, cat.detailImage]),
-        cat.moq,
-        cat.leadTime,
-        'Published',
-        now,
-        now,
-      )
-    }
-  }
+  
 
   // 6. Seed Site Sections (Factory Profile, Partnerships, Showroom, General Settings)
   const sectionCount = (db.prepare('SELECT COUNT(*) as c FROM site_sections').get() as { c: number }).c

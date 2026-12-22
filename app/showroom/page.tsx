@@ -32,18 +32,14 @@ const showroomImages = [
 ]
 
 const partnerLogos = [
-  { name: 'ILO Qualified Facility', logoSrc: '/images/partners1.jpg' },
-  { name: 'Global WinFashion', logoSrc: '/images/partners2.jpg' },
-  { name: 'CFT Certified Member', logoSrc: '/images/partners3.jpg' },
   { name: 'Belk', logoSrc: '/images/partners4.jpg' },
   { name: 'Bealls', logoSrc: '/images/partners5.jpg' },
   { name: "Bosco's", logoSrc: '/images/partners6.jpg' },
-  { name: 'Cato', logoSrc: '/images/partners7.jpg' },
+  // { name: 'Cato', logoSrc: '/images/partners7.jpg' },
   { name: 'Fred Meyer', logoSrc: '/images/partners8.jpg' },
-  { name: 'Gordmans', logoSrc: '/images/partners9.jpg' },
-  { name: "Laura's", logoSrc: '/images/partners10.jpg' },
+  // { name: 'Gordmans', logoSrc: '/images/partners9.jpg' },
   { name: 'Maurices', logoSrc: '/images/partners11.jpg' },
-  { name: 'Meijer', logoSrc: '/images/partners12.jpg' },
+  // { name: 'Meijer', logoSrc: '/images/partners12.jpg' },
   { name: "Ricki's", logoSrc: '/images/partners13.jpg' },
   { name: 'AAFES', logoSrc: '/images/partners14.jpg' },
 ]
@@ -181,7 +177,7 @@ export default function ShowroomPage() {
             description="We work with more than 40 active brand and retail partners. Most have worked with us for over five seasons."
             align="center"
           />
-          <div className="w-full overflow-hidden" aria-label="Partner logos">
+          <div className="w-full">
             <svg aria-hidden="true" className="absolute h-0 w-0" focusable="false">
               <defs>
                 <filter id="partner-logo-matte" colorInterpolationFilters="sRGB">
@@ -192,33 +188,25 @@ export default function ShowroomPage() {
                 </filter>
               </defs>
             </svg>
-            <div className="partner-marquee-track flex w-max">
-              {[0, 1].map((copy) => (
-                <ul
-                  key={copy}
-                  className="flex shrink-0 gap-6 pr-6"
-                  aria-hidden={copy === 1}
+            <ul aria-label="Partner logos" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+              {partnerLogos.map((partner) => (
+                <li
+                  key={partner.name}
+                  className="flex h-[88px] items-center justify-center rounded-lg border border-border/60 bg-white px-4 shadow-sm sm:h-[100px] sm:px-8"
                 >
-                  {partnerLogos.map((partner) => (
-                    <li
-                      key={`${copy}-${partner.name}`}
-                      className="flex h-[100px] w-[190px] shrink-0 items-center justify-center rounded-lg border border-border/60 bg-white px-8 shadow-sm sm:w-[210px]"
-                    >
-                      <div className="relative h-[72px] w-full max-w-[170px]">
-                        <Image
-                          src={partner.logoSrc}
-                          alt={copy === 0 ? partner.name : ''}
-                          fill
-                          sizes="170px"
-                          className="object-contain"
-                          style={{ filter: 'url(#partner-logo-matte)' }}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                  <div className="relative h-[64px] w-full max-w-[170px] sm:h-[72px]">
+                    <Image
+                      src={partner.logoSrc}
+                      alt={partner.name}
+                      fill
+                      sizes="(min-width: 1024px) 170px, 30vw"
+                      className="object-contain"
+                      style={{ filter: 'url(#partner-logo-matte)' }}
+                    />
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

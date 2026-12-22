@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { navLinks, shopUrl } from '@/lib/site-data'
+import { navLinks } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/logo'
 
@@ -23,7 +23,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-5">
-            {navLinks.slice(0, -1).map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -41,14 +41,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={shopUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 sm:inline-flex"
-          >
-            Shop Now
-          </a>
           <Link
             href="/contact"
             aria-current={isActive('/contact') ? 'page' : undefined}

@@ -3,11 +3,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
-import { categories, getCategory } from '@/lib/site-data'
+import { categories, getCategory, productGalleryCategories } from '@/lib/site-data'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CategoryCard } from '@/components/category-card'
 import { CtaBand } from '@/components/cta-band'
+import { DesignGallery } from '@/components/design-gallery'
 
 export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }))
@@ -29,6 +30,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   if (!category) notFound()
 
   const others = categories.filter((c) => c.slug !== category.slug)
+  const productGallery = productGalleryCategories.find(
+    (galleryCategory) => galleryCategory.title.toLowerCase() === category.slug,
+  )
 
   return (
     <>
@@ -69,27 +73,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         </aside>
       </section>
 
-      <section className="bg-secondary py-24">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-3 lg:px-8">
-          {[
-            { title: 'Styles we produce', items: category.styles },
-            { title: 'Typical fabrics', items: category.fabrics },
-            { title: 'Trims & finishing', items: category.details },
-          ].map((group) => (
-            <div key={group.title} className="flex flex-col gap-5 rounded-lg bg-card p-8">
-              <h2 className="font-display text-xl font-bold">{group.title}</h2>
-              <ul className="flex flex-col gap-3">
-                {group.items.map((item) => (
-                  <li key={item} className="flex gap-3 border-b pb-3 text-sm last:border-0 last:pb-0">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+      {productGallery && <DesignGallery categories={[productGallery]} />}
 
       <section className="mx-auto flex max-w-7xl flex-col gap-12 px-5 py-24 lg:px-8">
         <SectionHeading
