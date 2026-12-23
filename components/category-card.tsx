@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Category } from '@/lib/site-data'
 
-export function CategoryCard({ category }: { category: Category }) {
+export function CategoryCard({ category, image = category.image }: { category: Category; image?: string }) {
   return (
     <Link
       href={`/products`}
@@ -11,7 +11,7 @@ export function CategoryCard({ category }: { category: Category }) {
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">
         <Image
-          src={category.image}
+          src={image}
           alt={`${category.name} sample from VolumenCocomo Apparel`}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"

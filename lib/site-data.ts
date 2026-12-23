@@ -277,12 +277,12 @@ export const processSteps = [
   },
   {
     title: 'Sampling & Fit',
-    image: '/images/cap-sampling.webp',
+    image: '/images/cutting.webp',
     text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cap-floor-l1.webp',
+    image: '/images/cutting3.webp',
     text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
   },
   {
@@ -292,7 +292,7 @@ export const processSteps = [
   },
   {
     title: 'Inspection & Shipping',
-    image: '/images/cap-finishing-l5.webp',
+    image: '/images/cap-floor-l1.webp',
     text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
   },
 ]

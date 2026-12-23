@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowDown } from 'lucide-react'
 import { printDesigns } from '@/lib/print-data'
 import { PrintGallery } from '@/components/print-gallery'
 
@@ -27,6 +29,12 @@ export default function PrintPage() {
               Explore original prints and patterns from our design archive, created to bring color and character to women’s wear collections.
               Find inspiration for your next seasonal program.
             </p>
+            <Link
+              href="#print-archive"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            >
+              Browse prints <ArrowDown className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
         <div className="stitch-border" aria-hidden="true" />

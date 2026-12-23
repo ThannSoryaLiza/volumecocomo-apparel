@@ -24,7 +24,7 @@ export const printDesigns: PrintDesign[] = generatedPrintDesigns.map((print) => 
   printId: print.printId.trim(),
   registerNo: print.registerNo.trim(),
   color: print.color.trim(),
-  category: formatCategoryName(print.category),
+  category: formatCategoryName(print.category) || 'Uncategorized',
   garmentTypeDescription: print.garmentTypeDescription.trim(),
 }))
 

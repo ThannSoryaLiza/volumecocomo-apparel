@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { getPrintDesign, printDesigns } from '@/lib/print-data'
+import { PrintImageViewer } from '@/components/print-image-viewer'
 
 type PrintDetailPageProps = {
   params: Promise<{ slug: string }>
@@ -25,71 +26,87 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
   const print = getPrintDesign(slug)
   if (!print) notFound()
 
-  const relatedPrints = printDesigns.filter((item) => item.printId !== print.printId).slice(0, 5)
+  const relatedPrints = printDesigns
+    .filter((item) => item.printId !== print.printId)
+    .sort((a, b) => Number(b.category === print.category) - Number(a.category === print.category))
+    .slice(0, 5)
+  const hasRelatedInCategory = relatedPrints.some((item) => item.category === print.category)
 
   return (
     <>
       <section className="mx-auto max-w-7xl px-5 py-8 sm:py-12 lg:px-8">
-        <Link
-          href="/print"
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to Print Archive
-        </Link>
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-2 text-sm">
+            <li>
+              <Link
+                href="/print"
+                className="inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+                Print archive
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-muted-foreground">/</li>
+            <li aria-current="page" className="font-medium text-foreground">
+              Print {print.printId}
+            </li>
+          </ol>
+        </nav>
 
-        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)] lg:gap-10">
-          <div>
-            <div className="relative h-[72vh] min-h-[360px] max-h-[850px] overflow-hidden rounded-xl border border-border bg-white p-3 shadow-sm sm:p-5">
-              <Image
-                src={print.image}
-                alt={print.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-contain p-3 sm:p-5"
-              />
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(360px,0.8fr)] lg:gap-10">
+          <div className="space-y-3">
+            <div className="relative h-[55vh] min-h-[340px] max-h-[760px] sm:h-[65vh]">
+              <PrintImageViewer src={print.image} alt={print.alt} printId={print.printId} />
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Print Design</p>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7 lg:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Print details</p>
+              <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">
+                {print.category}
+              </span>
+            </div>
             <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
               PrintNo: {print.printId}
             </h1>
 
-            <dl className="mt-7 border-y border-border">
+            <dl className="mt-6 grid gap-2 border-y border-border py-3">
               {[
                 ['ID', print.registerNo],
                 ['Color', print.color],
-                ['Category', print.category],
                 ['Garment type', print.garmentTypeDescription],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between gap-4 py-4">
+                <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-3 rounded-lg px-3 py-3 odd:bg-secondary/50">
                   <dt className="text-sm text-muted-foreground">{label}</dt>
-                  <dd className="text-sm font-semibold">{value}</dd>
+                  <dd className="break-words text-right text-sm font-semibold text-foreground">{value}</dd>
                 </div>
               ))}
             </dl>
 
             <Link
               href="/contact"
-              className="mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
             >
-              Contact Us About This Print
+              Ask about this print
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
 
           {relatedPrints.length > 0 && (
             <div className="lg:col-start-1">
-              <h2 className="mb-3 font-display text-sm font-semibold">More prints</h2>
+              <div className="mb-4">
+                <h2 className="font-display text-xl font-semibold text-foreground">
+                  {hasRelatedInCategory ? `More in ${print.category}` : 'Explore more prints'}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">Select a design to view its details.</p>
+              </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {relatedPrints.map((related) => (
                   <Link
                     key={related.printId}
                     href={`/print/${related.printId}`}
-                    className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="relative aspect-square bg-white">
                       <Image
@@ -97,10 +114,13 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
                         alt={related.alt}
                         fill
                         sizes="(min-width: 1024px) 17vw, 33vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="object-contain p-1 transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
-                    <p className="truncate px-2.5 py-2 text-xs font-medium">{related.printId}</p>
+                    <div className="px-3 py-2.5">
+                      <p className="truncate text-xs font-semibold text-foreground">PrintNo: {related.printId}</p>
+                      <p className="mt-1 truncate text-xs text-muted-foreground">{related.color}</p>
+                    </div>
                   </Link>
                 ))}
               </div>

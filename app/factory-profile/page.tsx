@@ -102,44 +102,37 @@ export default function FactoryProfilePage() {
         eyebrow="Factory profile"
         title="Craftsmanship from Cambodia, built for global brands."
         description="For more than fifteen years we have helped women’s wear brands turn their designs into well-made garments, delivered on time and produced responsibly."
-        image="/images/story1.jpg"
+        image="/images/fitting1.jpg"
         imageAlt="The VulomeCocomo Apparel factory building in Phnom Penh"
       />
 
-      <section className="border-b bg-card">
-        <div role="region" aria-label="Factory statistics" tabIndex={0} className="overflow-x-auto">
-          <dl className="mx-auto grid min-w-[720px] max-w-7xl grid-cols-7 gap-px bg-border">
-            {facilityStats.map((stat) => (
-              <div
-                key={`${stat.label}-${stat.value}`}
-                className="flex min-w-0 flex-col items-center justify-center gap-1 bg-card px-1.5 py-4 text-center sm:px-3 sm:py-5"
-              >
-                <dt className="order-2 text-[9px] leading-tight text-muted-foreground sm:text-[11px]">{stat.label}</dt>
-                <dd className="order-1 font-display text-[11px] font-bold leading-tight tracking-tight text-primary sm:text-sm lg:text-base">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <section className="border-b bg-card" aria-label="Factory statistics">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border sm:grid-cols-3 lg:grid-cols-6">
+          {facilityStats.map((stat) => (
+            <div
+              key={`${stat.label}-${stat.value}`}
+              className="flex min-h-24 min-w-0 flex-col items-center justify-center gap-1 bg-card px-3 py-4 text-center sm:min-h-28 sm:px-4 sm:py-5"
+            >
+              <dt className="order-2 text-xs leading-snug text-muted-foreground sm:text-sm">{stat.label}</dt>
+              <dd className="order-1 font-display text-base font-bold leading-tight tracking-tight text-primary sm:text-lg lg:text-xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Our story" title="Started with one line. Grown through trust." />
+          <SectionHeading eyebrow="Our story" title="Rooted in craft. Built to last" />
           <p className="leading-relaxed text-muted-foreground">
-                Started with one line. Grown through trust.
-
-VolumeCocomo Apparel began in Cambodia with a focused mission: to prove that local manufacturing can deliver world-class quality, consistency and craftsmanship. Starting with a single production line, our team focused on mastering the fundamentals treating every stitch, fabric selection and delivery schedule with complete accountability.
-
-Over the years, that commitment turned early buyers into long-term partners. Rather than chasing rapid expansion, we grew alongside the brands we serve building our reputation through transparent communication, on-time shipments and garments that meet exact specifications every season.
-
-Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bring together skilled technicians, pattern makers and production specialists under one roof. From initial sample development to full-scale garment manufacturing, we remain driven by the same principle that launched our very first line: trust earned through every piece we make.
+                Volumecocomo Apparel (Cambodia) Inc. is a full-service garment manufacturer, wholesaler, and exporter headquartered in Trapeang Thloeung Village, Sangkat Choamchao, Khan Pou Senchey, Phnom Penh. Operating a vertically integrated supply chain, the company manages end-to-end production—from design research, product development, and fabric sourcing to manufacturing and quality control—supported by fully staffed offices in New York, Los Angeles, China, Korea, and Cambodia.
           </p>
+          <p className="leading-relaxed text-muted-foreground">Built for large-volume, quick-turn production and replenishment cycles, the company primarily exports via sea freight to international fashion brands through Los Angeles and Long Beach, California. Its core product lines span women's, men's, and children's apparel, featuring knitted garments such as ladies' tops, dresses, jumpsuits, tees, pullovers, and cardigans, alongside woven corporate wear, cotton and synthetic dresses, and custom readymade clothing.</p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="group relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg">
-            <img src="/images/story1.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/fitting1.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
             <img src="/images/story2.jpg" alt="Pattern maker working in the sampling studio" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -224,7 +217,7 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
           </ul>
           <div className="relative aspect-[21/9] overflow-hidden rounded-xl">
             <img
-              src="/images/cap-finishing-l5.webp"
+              src="/images/fitting1.jpg"
               alt="Garment finishing, inspection tables, and production carts on the factory floor"
               className="absolute inset-0 h-full w-full object-cover"
             />

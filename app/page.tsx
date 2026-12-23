@@ -138,7 +138,11 @@ export default function HomePage() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
-              <CategoryCard key={category.slug} category={category} />
+              <CategoryCard
+                key={category.slug}
+                category={category}
+                image={category.slug === 'dresses' ? '/images/dress5.webp' : category.image}
+              />
             ))}
           </div>
         </div>
