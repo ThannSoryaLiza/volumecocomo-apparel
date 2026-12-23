@@ -4,6 +4,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { company } from './site-data'
 import { buildFullPermissions, type PermissionsMap } from './permissions'
 import { hashPassword } from './password'
+import { initialMediaAssets } from './media-catalog.generated'
 
 const DATA_DIR = path.join(process.cwd(), 'data')
 const DB_PATH = path.join(DATA_DIR, 'volumecocomo.db')
@@ -387,30 +388,23 @@ function seedInitialData(db: DatabaseSync) {
     }
   }
 
-  // 4. Seed Media Library from public/images
+  // 4. Seed Media Library from the build-generated image catalog
   const mediaCount = (db.prepare('SELECT COUNT(*) as c FROM media_assets').get() as { c: number }).c
   if (mediaCount === 0) {
-    const imagesDir = path.join(process.cwd(), 'public', 'images')
-    if (fs.existsSync(imagesDir)) {
-      const files = fs.readdirSync(imagesDir).filter((f) => /\.(png|jpe?g|webp|svg)$/i.test(f))
-      const insertMedia = db.prepare(
-        'INSERT INTO media_assets (filename, url, folder, alt_text, mime_type, size_bytes, uploaded_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    const insertMedia = db.prepare(
+      'INSERT INTO media_assets (filename, url, folder, alt_text, mime_type, size_bytes, uploaded_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    )
+    for (const asset of initialMediaAssets) {
+      insertMedia.run(
+        asset.filename,
+        asset.url,
+        asset.folder,
+        asset.altText,
+        asset.mimeType,
+        asset.sizeBytes,
+        'System',
+        now,
       )
-      for (const file of files) {
-        const fullPath = path.join(imagesDir, file)
-        const stat = fs.statSync(fullPath)
-        const folder = file.startsWith('cat-') || file.startsWith('detail-')
-          ? 'products'
-          : file.includes('logistics') || file.includes('container')
-            ? 'logistics'
-            : file.includes('showroom') || file.includes('partners')
-              ? 'showroom'
-              : 'factory'
-        const ext = path.extname(file).toLowerCase()
-        const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : ext === '.svg' ? 'image/svg+xml' : 'image/png'
-        const alt = file.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ')
-        insertMedia.run(file, `/images/${file}`, folder, alt, mime, stat.size, 'System', now)
-      }
     }
   }
 
