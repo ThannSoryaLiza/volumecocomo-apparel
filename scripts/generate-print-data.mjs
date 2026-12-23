@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { XMLParser } from 'fast-xml-parser'
@@ -7,12 +7,55 @@ import { strFromU8, unzipSync } from 'fflate'
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const workbookPath = join(projectRoot, 'content', 'PRINT.xlsx')
 const generatedPath = join(projectRoot, 'lib', 'print-catalog.generated.ts')
-const requiredColumns = ['PRINT ID', 'COLOR', 'GARMENT', 'CATEGORY']
+const publicPrintImagesPath = join(projectRoot, 'public', 'images')
+const columnAliases = {
+  'PRINT ID': ['PRINT ID', 'PRINTNO', 'PRINT NO'],
+  'REGISTER NO': ['REGISTER NO', 'REGISTRATION NO', 'REGISTER NO.', 'REG. NO.', 'REGISTRATION'],
+  'COLOR': ['COLOR'],
+  'GARMENT': ['GARMENT', 'GARMENT TYPE', 'GARMENT TYPE DESCRIPTION'],
+  'CATEGORY': ['CATEGORY'],
+}
+const requiredColumns = Object.keys(columnAliases)
 if (!existsSync(workbookPath)) {
   if (!existsSync(generatedPath)) {
     throw new Error(`Missing print workbook "${workbookPath}" and generated catalog "${generatedPath}"`)
   }
-  console.warn(`Print workbook not found at "${workbookPath}"; using the existing generated catalog.`)
+  let generatedSource = readFileSync(generatedPath, 'utf8')
+  const publicImages = readdirSync(publicPrintImagesPath).filter((file) => /\.(avif|gif|jpe?g|png|webp)$/i.test(file))
+  const publicImagesByStem = new Map(
+    publicImages.map((file) => [file.slice(0, file.lastIndexOf('.')).toLowerCase(), file]),
+  )
+  let updatedCount = 0
+  generatedSource = generatedSource.replace(
+    /\{\r?\n\s+"printId":\s+"([^"]+)"[\s\S]*?\r?\n\s+\}/g,
+    (block, printId) => {
+      const colorMatch = block.match(/"color":\s+"([^"]+)"/)
+      const color = colorMatch?.[1] ?? ''
+      const matchingFile =
+        publicImagesByStem.get(`${printId}_${color}`.toLowerCase()) ??
+        publicImagesByStem.get(printId.toLowerCase())
+      if (!matchingFile) {
+        const currentImageMatch = block.match(/"image":\s+"([^"]+)"/)
+        if (currentImageMatch?.[1].startsWith('/images/')) {
+          updatedCount += 1
+          return block.replace(/("image":\s+")[^"]*(")/, '$1/placeholder.jpg$2')
+        }
+        return block
+      }
+      const imagePath = `/images/${matchingFile}`
+      const currentImageMatch = block.match(/"image":\s+"([^"]+)"/)
+      const currentImage = currentImageMatch?.[1] ?? ''
+      if (currentImage === imagePath) {
+        return block
+      }
+      updatedCount += 1
+      return block.replace(/("image":\s+")[^"]*(")/, `$1${imagePath}$2`)
+    },
+  )
+  if (updatedCount > 0) {
+    writeFileSync(generatedPath, generatedSource, 'utf8')
+  }
+  console.warn(`Print workbook not found at "${workbookPath}"; matched ${updatedCount} catalog entries to local print images.`)
   process.exit(0)
 }
 
@@ -89,7 +132,14 @@ for (const cell of asArray(rows[0]?.c)) {
   columnByName.set(getCellValue(cell).toUpperCase(), getColumnNumber(cell['@_r']))
 }
 
-const missingColumns = requiredColumns.filter((column) => !columnByName.has(column))
+const resolvedColumns = new Map(
+  requiredColumns.map((column) => {
+    const alias = columnAliases[column].find((name) => columnByName.has(name))
+    return [column, alias ? columnByName.get(alias) : undefined]
+  }),
+)
+
+const missingColumns = requiredColumns.filter((column) => !resolvedColumns.get(column))
 if (missingColumns.length > 0) {
   throw new Error(`Missing required Excel columns: ${missingColumns.join(', ')}`)
 }
@@ -113,6 +163,32 @@ function getCellValue(cell) {
 
 const printDesigns = []
 const seenPrintIds = new Set()
+const publicImages = readdirSync(join(projectRoot, 'public', 'images')).filter((file) => /\.(avif|gif|jpe?g|png|webp)$/i.test(file))
+
+function findLocalImage(printId) {
+  const matchingFile = publicImages.find((file) => file.slice(0, file.lastIndexOf('.')).toLowerCase() === printId.toLowerCase())
+  return matchingFile ? `/images/${matchingFile}` : '/placeholder.jpg'
+}
+
+function normalizeImageValue(value, printId) {
+  const image = value.trim()
+  if (!image) {
+    return findLocalImage(printId)
+  }
+  if (/^data:image\//i.test(image)) {
+    return image
+  }
+  if (/^https?:\/\//i.test(image)) {
+    return image
+  }
+  if (image.startsWith('/')) {
+    return image
+  }
+  if (/\.(avif|gif|jpe?g|png|webp)$/i.test(image)) {
+    return `/images/${image.replace(/^.*[\\/]/, '')}`
+  }
+  return findLocalImage(image)
+}
 
 for (let rowIndex = 1; rowIndex < rows.length; rowIndex += 1) {
   const row = rows[rowIndex]
@@ -120,15 +196,15 @@ for (let rowIndex = 1; rowIndex < rows.length; rowIndex += 1) {
   const cells = new Map(
     asArray(row.c).map((cell) => [getColumnNumber(cell['@_r']), getCellValue(cell)]),
   )
-  const [printId, color, garment, category] = requiredColumns.map((column) =>
-    cells.get(columnByName.get(column)) ?? '',
+  const [printId, registerNo, color, garment, category] = requiredColumns.map((column) =>
+    cells.get(resolvedColumns.get(column)) ?? '',
   )
 
-  if (![printId, color, garment, category].some(Boolean)) {
+  if (![printId, registerNo, color, garment, category].some(Boolean)) {
     continue
   }
 
-  if ([printId, color, garment, category].some((value) => !value)) {
+  if ([printId, registerNo, color, garment, category].some((value) => !value)) {
     throw new Error(`Incomplete print data in Excel row ${rowNumber}`)
   }
 
@@ -137,18 +213,18 @@ for (let rowIndex = 1; rowIndex < rows.length; rowIndex += 1) {
   }
   seenPrintIds.add(printId)
 
-  const image = `/images/${printId}.webp`
-  const imagePath = join(projectRoot, 'public', image.slice(1))
-  if (!existsSync(imagePath)) {
-    console.warn(`Missing image for Print ID "${printId}": ${imagePath}`)
-  }
+  const imageAlias = ['IMAGE', 'IMAGE URL', 'PHOTO', 'PICTURE'].find((name) => columnByName.has(name))
+  const imageColumn = imageAlias ? columnByName.get(imageAlias) : undefined
+  const imageValue = imageColumn ? (cells.get(imageColumn) ?? '') : ''
+  const image = normalizeImageValue(imageValue, printId)
 
   printDesigns.push({
-    printId,
-    color,
-    garment,
-    category,
     image,
+    printId,
+    registerNo,
+    color,
+    category,
+    garmentTypeDescription: garment,
     alt: `Print ${printId} in ${color}`,
   })
 }

@@ -35,7 +35,7 @@ const partnerLogos = [
   { name: 'Belk', logoSrc: '/images/partners4.jpg' },
   { name: 'Bealls', logoSrc: '/images/partners5.jpg' },
   { name: "Bosco's", logoSrc: '/images/partners6.jpg' },
-  // { name: 'Cato', logoSrc: '/images/partners7.jpg' },
+  { name: 'Cato', logoSrc: '/images/partners7.jpg' },
   { name: 'Fred Meyer', logoSrc: '/images/partners8.jpg' },
   // { name: 'Gordmans', logoSrc: '/images/partners9.jpg' },
   { name: 'Maurices', logoSrc: '/images/partners11.jpg' },

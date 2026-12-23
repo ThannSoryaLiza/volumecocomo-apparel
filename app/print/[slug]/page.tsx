@@ -9,17 +9,13 @@ type PrintDetailPageProps = {
   params: Promise<{ slug: string }>
 }
 
-export function generateStaticParams() {
-  return printDesigns.map((print) => ({ slug: print.printId }))
-}
-
 export async function generateMetadata({ params }: PrintDetailPageProps): Promise<Metadata> {
   const { slug } = await params
   const print = getPrintDesign(slug)
   return print
     ? {
         title: `Print ${print.printId}`,
-        description: `Color: ${print.color}. Garment: ${print.garment}. Category: ${print.category}.`,
+        description: `ID: ${print.registerNo}. Color: ${print.color}. Category: ${print.category}. Garment type: ${print.garmentTypeDescription}.`,
       }
     : {}
 }
@@ -59,14 +55,15 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
           <div className="rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Print Design</p>
             <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
-              Print: {print.printId}
+              PrintNo: {print.printId}
             </h1>
 
             <dl className="mt-7 border-y border-border">
               {[
+                ['ID', print.registerNo],
                 ['Color', print.color],
-                ['Garment', print.garment],
                 ['Category', print.category],
+                ['Garment type', print.garmentTypeDescription],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between gap-4 py-4">
                   <dt className="text-sm text-muted-foreground">{label}</dt>

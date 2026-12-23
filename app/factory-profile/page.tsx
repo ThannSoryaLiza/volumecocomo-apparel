@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { processSteps } from '@/lib/site-data'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
@@ -67,7 +66,6 @@ const facilityStats = [
   { label: 'Sewing machines', value: '1,100+' },
   { label: 'Sample room capacity', value: '400 samples/month' },
   { label: 'Export port', value: 'Phnom Penh' },
-  { label: 'Export port', value: 'Sihanoukville' },
 ]
 
 const equipment = [
@@ -141,13 +139,13 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="group relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg">
-            <Image src="/images/story1.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/story1.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
-            <Image src="/images/story2.jpg" alt="Pattern maker working in the sampling studio" fill sizes="25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/story2.jpg" alt="Pattern maker working in the sampling studio" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
-            <Image src="/images/story3.jpg" alt="Close-up of precise stitching" fill sizes="25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/story3.jpg" alt="Close-up of precise stitching" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </section>
@@ -163,12 +161,10 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
             {processSteps.map((step, index) => (
               <li key={step.title} className="group overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm transition-shadow hover:shadow-lg">
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
+                  <img
                     src={step.image}
                     alt={step.title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1.5 font-display text-sm font-semibold tracking-wider text-primary-foreground">
                     {String(index + 1).padStart(2, '0')} / {String(processSteps.length).padStart(2, '0')}
@@ -193,12 +189,10 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
         />
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
           <div className="relative min-h-72 overflow-hidden rounded-xl">
-            <Image
+            <img
               src="/images/cap-sewing.webp"
               alt="Industrial sewing lines inside the VolumeCocomo factory"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -229,12 +223,10 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
             ))}
           </ul>
           <div className="relative aspect-[21/9] overflow-hidden rounded-xl">
-            <Image
+            <img
               src="/images/cap-finishing-l5.webp"
               alt="Garment finishing, inspection tables, and production carts on the factory floor"
-              fill
-              sizes="100vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
         </div>
@@ -291,7 +283,7 @@ Today, our Phnom Penh operations anchored by Cocovol Apparel (Cambodia) Inc. bri
             </p>
           </div>
           <div className="group relative aspect-[4/3] overflow-hidden rounded-lg">
-            <Image src="/images/story2.jpg" alt="Operators working on organized sewing lines" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/story2.jpg" alt="Operators working on organized sewing lines" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </section>
