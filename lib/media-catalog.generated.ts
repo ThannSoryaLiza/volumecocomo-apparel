@@ -21144,20 +21144,20 @@ export const initialMediaAssets = [
     "sizeBytes": 704385
   },
   {
-    "filename": "Army&Air.jpg",
-    "url": "/images/Army&Air.jpg",
+    "filename": "bealls-outlet.png",
+    "url": "/images/bealls-outlet.png",
     "folder": "factory",
-    "altText": "Army&Air",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 16812
+    "altText": "bealls outlet",
+    "mimeType": "image/png",
+    "sizeBytes": 4817
   },
   {
-    "filename": "bealls.jpg",
-    "url": "/images/bealls.jpg",
+    "filename": "bealls.png",
+    "url": "/images/bealls.png",
     "folder": "factory",
     "altText": "bealls",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 13497
+    "mimeType": "image/png",
+    "sizeBytes": 5180
   },
   {
     "filename": "belk.jpg",
@@ -21165,15 +21165,15 @@ export const initialMediaAssets = [
     "folder": "factory",
     "altText": "belk",
     "mimeType": "image/jpeg",
-    "sizeBytes": 18617
+    "sizeBytes": 27651
   },
   {
-    "filename": "boscors.jpg",
-    "url": "/images/boscors.jpg",
+    "filename": "burlington.jpg",
+    "url": "/images/burlington.jpg",
     "folder": "factory",
-    "altText": "boscors",
+    "altText": "burlington",
     "mimeType": "image/jpeg",
-    "sizeBytes": 22553
+    "sizeBytes": 15714
   },
   {
     "filename": "c-tpat.webp",
@@ -21224,12 +21224,12 @@ export const initialMediaAssets = [
     "sizeBytes": 126062
   },
   {
-    "filename": "cato.jpg",
-    "url": "/images/cato.jpg",
+    "filename": "cato.png",
+    "url": "/images/cato.png",
     "folder": "factory",
     "altText": "cato",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 14345
+    "mimeType": "image/png",
+    "sizeBytes": 7218
   },
   {
     "filename": "compliance-hero.webp",
@@ -21238,14 +21238,6 @@ export const initialMediaAssets = [
     "altText": "compliance hero",
     "mimeType": "image/webp",
     "sizeBytes": 90528
-  },
-  {
-    "filename": "container-loading.png",
-    "url": "/images/container-loading.png",
-    "folder": "logistics",
-    "altText": "container loading",
-    "mimeType": "image/png",
-    "sizeBytes": 2325300
   },
   {
     "filename": "cutting-room.webp",
@@ -21376,14 +21368,6 @@ export const initialMediaAssets = [
     "sizeBytes": 229502
   },
   {
-    "filename": "factory-exterior.webp",
-    "url": "/images/factory-exterior.webp",
-    "folder": "factory",
-    "altText": "factory exterior",
-    "mimeType": "image/webp",
-    "sizeBytes": 144194
-  },
-  {
     "filename": "factory.jpg",
     "url": "/images/factory.jpg",
     "folder": "factory",
@@ -21456,14 +21440,6 @@ export const initialMediaAssets = [
     "sizeBytes": 188136
   },
   {
-    "filename": "fredmeyer.jpg",
-    "url": "/images/fredmeyer.jpg",
-    "folder": "factory",
-    "altText": "fredmeyer",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 11818
-  },
-  {
     "filename": "Gemini_Generated_Image_aw6l67aw6l67aw6l.jpeg",
     "url": "/images/Gemini_Generated_Image_aw6l67aw6l67aw6l.jpeg",
     "folder": "factory",
@@ -21488,20 +21464,12 @@ export const initialMediaAssets = [
     "sizeBytes": 1007652
   },
   {
-    "filename": "gordmans.jpg",
-    "url": "/images/gordmans.jpg",
+    "filename": "hoch-finn.webp",
+    "url": "/images/hoch-finn.webp",
     "folder": "factory",
-    "altText": "gordmans",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 19112
-  },
-  {
-    "filename": "hero-factory.webp",
-    "url": "/images/hero-factory.webp",
-    "folder": "factory",
-    "altText": "hero factory",
+    "altText": "hoch finn",
     "mimeType": "image/webp",
-    "sizeBytes": 194888
+    "sizeBytes": 43680
   },
   {
     "filename": "ILO.webp",
@@ -21510,14 +21478,6 @@ export const initialMediaAssets = [
     "altText": "ILO",
     "mimeType": "image/webp",
     "sizeBytes": 44114
-  },
-  {
-    "filename": "laura.jpg",
-    "url": "/images/laura.jpg",
-    "folder": "factory",
-    "altText": "laura",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 13811
   },
   {
     "filename": "logistic.webp",
@@ -21552,12 +21512,12 @@ export const initialMediaAssets = [
     "sizeBytes": 39767
   },
   {
-    "filename": "maurices.jpg",
-    "url": "/images/maurices.jpg",
+    "filename": "macy's-backstage.png",
+    "url": "/images/macy's-backstage.png",
     "folder": "factory",
-    "altText": "maurices",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 13321
+    "altText": "macy's backstage",
+    "mimeType": "image/png",
+    "sizeBytes": 4213
   },
   {
     "filename": "packing.webp",
@@ -21566,126 +21526,6 @@ export const initialMediaAssets = [
     "altText": "packing",
     "mimeType": "image/webp",
     "sizeBytes": 166584
-  },
-  {
-    "filename": "partners-meeting.png",
-    "url": "/images/partners-meeting.png",
-    "folder": "showroom",
-    "altText": "partners meeting",
-    "mimeType": "image/png",
-    "sizeBytes": 2383495
-  },
-  {
-    "filename": "partners1.jpg",
-    "url": "/images/partners1.jpg",
-    "folder": "showroom",
-    "altText": "partners1",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 55117
-  },
-  {
-    "filename": "partners10.jpg",
-    "url": "/images/partners10.jpg",
-    "folder": "showroom",
-    "altText": "partners10",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 13811
-  },
-  {
-    "filename": "partners11.jpg",
-    "url": "/images/partners11.jpg",
-    "folder": "showroom",
-    "altText": "partners11",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 13321
-  },
-  {
-    "filename": "partners12.jpg",
-    "url": "/images/partners12.jpg",
-    "folder": "showroom",
-    "altText": "partners12",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 12779
-  },
-  {
-    "filename": "partners13.jpg",
-    "url": "/images/partners13.jpg",
-    "folder": "showroom",
-    "altText": "partners13",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 18032
-  },
-  {
-    "filename": "partners14.jpg",
-    "url": "/images/partners14.jpg",
-    "folder": "showroom",
-    "altText": "partners14",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 16812
-  },
-  {
-    "filename": "partners2.jpg",
-    "url": "/images/partners2.jpg",
-    "folder": "showroom",
-    "altText": "partners2",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 55932
-  },
-  {
-    "filename": "partners3.jpg",
-    "url": "/images/partners3.jpg",
-    "folder": "showroom",
-    "altText": "partners3",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 37542
-  },
-  {
-    "filename": "partners4.jpg",
-    "url": "/images/partners4.jpg",
-    "folder": "showroom",
-    "altText": "partners4",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 18617
-  },
-  {
-    "filename": "partners5.jpg",
-    "url": "/images/partners5.jpg",
-    "folder": "showroom",
-    "altText": "partners5",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 13497
-  },
-  {
-    "filename": "partners6.jpg",
-    "url": "/images/partners6.jpg",
-    "folder": "showroom",
-    "altText": "partners6",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 22553
-  },
-  {
-    "filename": "partners7.jpg",
-    "url": "/images/partners7.jpg",
-    "folder": "showroom",
-    "altText": "partners7",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 14345
-  },
-  {
-    "filename": "partners8.jpg",
-    "url": "/images/partners8.jpg",
-    "folder": "showroom",
-    "altText": "partners8",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 11818
-  },
-  {
-    "filename": "partners9.jpg",
-    "url": "/images/partners9.jpg",
-    "folder": "showroom",
-    "altText": "partners9",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 19112
   },
   {
     "filename": "product1.webp",
@@ -21720,12 +21560,12 @@ export const initialMediaAssets = [
     "sizeBytes": 286600
   },
   {
-    "filename": "Ricki.jpg",
-    "url": "/images/Ricki.jpg",
+    "filename": "ross-stores.webp",
+    "url": "/images/ross-stores.webp",
     "folder": "factory",
-    "altText": "Ricki",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 18032
+    "altText": "ross stores",
+    "mimeType": "image/webp",
+    "sizeBytes": 52688
   },
   {
     "filename": "sampling&fitting.webp",
@@ -21734,14 +21574,6 @@ export const initialMediaAssets = [
     "altText": "sampling&fitting",
     "mimeType": "image/webp",
     "sizeBytes": 279788
-  },
-  {
-    "filename": "sampling-room.webp",
-    "url": "/images/sampling-room.webp",
-    "folder": "factory",
-    "altText": "sampling room",
-    "mimeType": "image/webp",
-    "sizeBytes": 144178
   },
   {
     "filename": "sampling.webp",
@@ -21758,14 +21590,6 @@ export const initialMediaAssets = [
     "altText": "sewing 1",
     "mimeType": "image/webp",
     "sizeBytes": 195282
-  },
-  {
-    "filename": "sewing-closeup.webp",
-    "url": "/images/sewing-closeup.webp",
-    "folder": "factory",
-    "altText": "sewing closeup",
-    "mimeType": "image/webp",
-    "sizeBytes": 101246
   },
   {
     "filename": "sewing.webp",
@@ -21990,14 +21814,6 @@ export const initialMediaAssets = [
     "altText": "sublimation1",
     "mimeType": "image/webp",
     "sizeBytes": 30796
-  },
-  {
-    "filename": "team.webp",
-    "url": "/images/team.webp",
-    "folder": "factory",
-    "altText": "team",
-    "mimeType": "image/webp",
-    "sizeBytes": 142418
   },
   {
     "filename": "tops1.webp",
