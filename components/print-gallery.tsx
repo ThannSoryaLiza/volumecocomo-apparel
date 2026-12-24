@@ -8,7 +8,13 @@ import { printCategories, type PrintDesign } from '@/lib/print-data'
 
 const PAGE_SIZE = 100
 
-export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
+export function PrintGallery({
+  prints,
+  garmentCountsByPrintId = {},
+}: {
+  prints: PrintDesign[]
+  garmentCountsByPrintId?: Record<string, number>
+}) {
   const [activeCategory, setActiveCategory] = useState('All Prints')
   const [categorySearch, setCategorySearch] = useState('')
   const [isCategoryListOpen, setIsCategoryListOpen] = useState(false)
@@ -208,7 +214,10 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
 
         {pagePrints.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:justify-items-center">
-            {pagePrints.map((print) => (
+            {pagePrints.map((print) => {
+              const linkedGarmentCount = garmentCountsByPrintId[print.printId.trim().toUpperCase()] ?? 0
+
+              return (
               <Link
                 key={print.printId}
                 href={`/print/${print.printId}`}
@@ -222,6 +231,11 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                   />
+                  {linkedGarmentCount > 0 && (
+                    <span className="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-semibold text-primary-foreground shadow-sm">
+                      {linkedGarmentCount} {linkedGarmentCount === 1 ? 'garment' : 'garments'}
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <div className="flex min-w-0 items-start justify-between gap-2">
@@ -245,7 +259,8 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
                   </span>
                 </div>
               </Link>
-            ))}
+              )
+            })}
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-border bg-card px-6 py-12 text-center" role="status">

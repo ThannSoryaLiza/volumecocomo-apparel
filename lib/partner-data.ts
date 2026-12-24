@@ -1,4 +1,4 @@
-import sql from 'mssql/msnodesqlv8'
+import sql from 'mssql'
 
 export type PartnerCard = {
   key: string
@@ -15,8 +15,30 @@ type CustomerRow = {
 
 type LogoMapping = Omit<PartnerCard, 'name'>
 
-function odbcValue(value: string) {
-  return `{${value.replace(/}/g, '}}')}}`
+function parseServer(rawServer: string): {
+  server: string
+  port?: number
+  instanceName?: string
+} {
+  const commaIndex = rawServer.indexOf(',')
+  if (commaIndex !== -1) {
+    const server = rawServer.slice(0, commaIndex).trim()
+    const portValue = Number(rawServer.slice(commaIndex + 1).trim())
+    if (Number.isInteger(portValue) && portValue > 0 && portValue <= 65535) {
+      return { server, port: portValue }
+    }
+  }
+
+  const backslashIndex = rawServer.indexOf('\\')
+  if (backslashIndex !== -1) {
+    const server = rawServer.slice(0, backslashIndex).trim()
+    const instanceName = rawServer.slice(backslashIndex + 1).trim()
+    if (instanceName) {
+      return { server, instanceName }
+    }
+  }
+
+  return { server: rawServer }
 }
 
 const logoByCustomerCode: Record<string, LogoMapping> = {
@@ -88,7 +110,37 @@ const logoByCustomerCode: Record<string, LogoMapping> = {
   },
 }
 
+const fallbackNameByKey: Record<string, string> = {
+  burlington: 'Burlington',
+  bealls: 'Bealls',
+  'bealls-outlets': 'Bealls Outlets',
+  belk: 'Belk',
+  boscovs: "Boscov's",
+  cato: 'Cato',
+  'ross-stores': 'Ross Stores',
+  'huck-finn': 'Huck & Finn',
+  'macys-backstage': "Macy's Backstage",
+}
+
+function getFallbackPartnerCards(): PartnerCard[] {
+  const partners: PartnerCard[] = []
+  const seen = new Set<string>()
+
+  for (const mapping of Object.values(logoByCustomerCode)) {
+    if (seen.has(mapping.key)) continue
+    seen.add(mapping.key)
+    partners.push({
+      ...mapping,
+      name: fallbackNameByKey[mapping.key] ?? mapping.key,
+    })
+  }
+
+  return partners
+}
+
+const DB_RETRY_COOLDOWN_MS = 60_000
 let poolPromise: Promise<sql.ConnectionPool> | undefined
+let lastFailureAt: number | undefined
 
 function requiredSetting(name: string) {
   const value = process.env[name]
@@ -109,43 +161,33 @@ function getPool() {
       throw new Error('Missing required SQL Server setting: DB_PASSWORD')
     }
 
-    const config: ConstructorParameters<typeof sql.ConnectionPool>[0] = {
-      server: requiredSetting('DB_SERVER'),
+    const { server, port, instanceName } = parseServer(requiredSetting('DB_SERVER'))
+    const encrypt = process.env.DB_ENCRYPT
+      ? !/^(false|no|0)$/i.test(process.env.DB_ENCRYPT.trim())
+      : false
+    const trustServerCertificate = process.env.DB_TRUST_SERVER_CERTIFICATE
+      ? /^(true|yes|1)$/i.test(process.env.DB_TRUST_SERVER_CERTIFICATE.trim())
+      : false
+
+    const config: sql.config = {
+      server,
+      ...(port !== undefined ? { port } : {}),
       database: requiredSetting('DB_DATABASE'),
       user: requiredSetting('DB_USERNAME'),
       password,
-      connectionTimeout: 15000,
-      requestTimeout: 15000,
-      options: { trustedConnection: false },
+      connectionTimeout: 5000,
+      requestTimeout: 10000,
+      options: {
+        encrypt,
+        trustServerCertificate,
+        ...(instanceName ? { instanceName } : {}),
+      },
       pool: {
         max: 5,
         min: 0,
         idleTimeoutMillis: 30000,
       },
     }
-
-    const connectionParts = [
-      `Driver=${odbcValue(requiredSetting('DB_DRIVER'))}`,
-      `Server=${odbcValue(requiredSetting('DB_SERVER'))}`,
-      `Database=${odbcValue(requiredSetting('DB_DATABASE'))}`,
-      `UID=${odbcValue(requiredSetting('DB_USERNAME'))}`,
-      `PWD=${odbcValue(password)}`,
-      'Trusted_Connection=No',
-    ]
-
-    if (process.env.DB_ENCRYPT) {
-      connectionParts.push(
-        `Encrypt=${process.env.DB_ENCRYPT.toLowerCase() === 'false' ? 'No' : 'Yes'}`,
-      )
-    }
-
-    if (process.env.DB_TRUST_SERVER_CERTIFICATE) {
-      connectionParts.push(
-        `TrustServerCertificate=${process.env.DB_TRUST_SERVER_CERTIFICATE.toLowerCase() === 'true' ? 'Yes' : 'No'}`,
-      )
-    }
-
-    Object.assign(config, { connectionString: connectionParts.join(';') })
 
     const pool = new sql.ConnectionPool(config)
 
@@ -159,46 +201,59 @@ function getPool() {
 }
 
 export async function getPartnerCards(): Promise<PartnerCard[]> {
-  const pool = await getPool()
-  const result = await pool.request().query<CustomerRow>(`
-    SELECT code, name
-    FROM customer
-    WHERE code IN (
-      SELECT DISTINCT customer
-      FROM v_open_order_sale_temp
-    )
-    ORDER BY code;
-  `)
-
-  const partners: PartnerCard[] = []
-  const seen = new Set<string>()
-  const unmappedCodes: string[] = []
-
-  for (const customer of result.recordset) {
-    const code = customer.code.trim().toUpperCase()
-    const mapping = logoByCustomerCode[code]
-
-    if (!mapping) {
-      unmappedCodes.push(code)
-      continue
-    }
-
-    if (seen.has(mapping.key)) continue
-
-    const name = customer.name?.trim()
-    if (!name) {
-      throw new Error(`SQL customer ${code} has no partner name.`)
-    }
-
-    seen.add(mapping.key)
-    partners.push({ ...mapping, name })
+  if (lastFailureAt && Date.now() - lastFailureAt < DB_RETRY_COOLDOWN_MS) {
+    return getFallbackPartnerCards()
   }
 
-  if (unmappedCodes.length > 0) {
-    console.warn(
-      `Omitting active partner customer codes without a matched logo: ${unmappedCodes.join(', ')}`,
-    )
-  }
+  try {
+    const pool = await getPool()
+    const result = await pool.request().query<CustomerRow>(`
+      SELECT code, name
+      FROM customer
+      WHERE code IN (
+        SELECT DISTINCT customer
+        FROM v_open_order_sale_temp
+      )
+      ORDER BY code;
+    `)
 
-  return partners
+    lastFailureAt = undefined
+
+    const partners: PartnerCard[] = []
+    const seen = new Set<string>()
+    const unmappedCodes: string[] = []
+
+    for (const customer of result.recordset) {
+      const code = customer.code.trim().toUpperCase()
+      const mapping = logoByCustomerCode[code]
+
+      if (!mapping) {
+        unmappedCodes.push(code)
+        continue
+      }
+
+      if (seen.has(mapping.key)) continue
+
+      const name = customer.name?.trim()
+      if (!name) {
+        throw new Error(`SQL customer ${code} has no partner name.`)
+      }
+
+      seen.add(mapping.key)
+      partners.push({ ...mapping, name })
+    }
+
+    if (unmappedCodes.length > 0) {
+      console.warn(
+        `Omitting active partner customer codes without a matched logo: ${unmappedCodes.join(', ')}`,
+      )
+    }
+
+    return partners.length > 0 ? partners : getFallbackPartnerCards()
+  } catch (error) {
+    lastFailureAt = Date.now()
+    const message = error instanceof Error ? error.message : String(error)
+    console.warn(`Falling back to static partner cards because SQL Server is unavailable: ${message}`)
+    return getFallbackPartnerCards()
+  }
 }

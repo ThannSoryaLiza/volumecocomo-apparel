@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { categories, productGalleryCategories, sizeGroups } from '@/lib/site-data'
+import { categories, sizeGroups } from '@/lib/site-data'
+import { featuredHeroProducts, productCatalogCategories, products } from '@/lib/product-catalog'
 import { SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 export default function ProductsPage() {
-  const sampleCount = productGalleryCategories.reduce((count, category) => count + category.images.length, 0)
+  const sampleCount = products.length
 
   return (
     <div className="bg-secondary/40">
@@ -78,10 +79,10 @@ export default function ProductsPage() {
             aria-label="Featured product images"
             className="grid aspect-[0.98/1] grid-cols-12 grid-rows-12 gap-3 sm:gap-4"
           >
-            {productGalleryCategories.map((category, index) => (
+            {featuredHeroProducts.map((product, index) => (
               <figure
-                key={category.title}
-                className={`relative overflow-hidden rounded-2xl border border-primary-foreground/20 bg-secondary shadow-lg ${
+                key={product.id}
+                className={`relative overflow-hidden rounded-2xl border border-primary-foreground/20 bg-muted shadow-lg ${
                   index === 0
                     ? 'col-span-7 col-start-1 row-span-8 row-start-1'
                     : index === 1
@@ -92,12 +93,12 @@ export default function ProductsPage() {
                 }`}
               >
                 <Image
-                  src={category.images[0]}
-                  alt={`${category.title} sample`}
+                  src={product.frontImage}
+                  alt={`${product.category} garment ${product.id} front view`}
                   fill
                   priority={index === 0}
                   sizes="(min-width: 1024px) 25vw, 45vw"
-                  className="object-contain p-2 mix-blend-multiply sm:p-4"
+                  className="object-cover object-top"
                 />
               </figure>
             ))}
@@ -106,7 +107,7 @@ export default function ProductsPage() {
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <DesignGallery categories={productGalleryCategories} />
+      <DesignGallery categories={productCatalogCategories} />
 
       <section className="bg-secondary py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">

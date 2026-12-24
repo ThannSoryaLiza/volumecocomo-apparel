@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  serverExternalPackages: ['node:sqlite', 'mssql', 'msnodesqlv8'],
+  serverExternalPackages: ['node:sqlite', 'mssql'],
   images: {
     unoptimized: true,
   },

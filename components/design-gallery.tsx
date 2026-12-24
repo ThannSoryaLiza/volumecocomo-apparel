@@ -1,29 +1,22 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
-
-type GalleryCategory = {
-  title: string
-  singular: string
-  images: string[]
-}
+import type { ProductCatalogCategory, ProductItem } from '@/lib/product-catalog'
 
 type DesignGalleryProps = {
-  categories: GalleryCategory[]
+  categories: ProductCatalogCategory[]
 }
 
-function GalleryRow({ category }: { category: GalleryCategory }) {
+function GalleryRow({ category }: { category: ProductCatalogCategory }) {
   const galleryRef = useRef<HTMLDivElement>(null)
   const imageDialogRef = useRef<HTMLDialogElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(category.images.length > 5)
-  const [selectedImage, setSelectedImage] = useState<{
-    src: string
-    alt: string
-    label: string
-  } | null>(null)
+  const [canScrollRight, setCanScrollRight] = useState(category.products.length > 5)
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null)
+  const [activeViewIndex, setActiveViewIndex] = useState(0)
 
   const updateScrollState = useCallback(() => {
     const gallery = galleryRef.current
@@ -44,6 +37,21 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
     return () => resizeObserver.disconnect()
   }, [updateScrollState])
 
+  useEffect(() => {
+    if (!selectedProduct) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        setActiveViewIndex((prev) => (prev - 1 + selectedProduct.views.length) % selectedProduct.views.length)
+      } else if (event.key === 'ArrowRight') {
+        setActiveViewIndex((prev) => (prev + 1) % selectedProduct.views.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selectedProduct])
+
   const scroll = (direction: 'left' | 'right') => {
     const gallery = galleryRef.current
     if (!gallery) return
@@ -54,18 +62,27 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
     })
   }
 
-  const openImage = (image: string, index: number) => {
-    setSelectedImage({
-      src: image,
-      alt: `${category.singular} sample ${index + 1} displayed on a mannequin`,
-      label: `${category.singular} ${String(index + 1).padStart(2, '0')}`,
-    })
+  const openProduct = (product: ProductItem) => {
+    setSelectedProduct(product)
+    setActiveViewIndex(0)
     imageDialogRef.current?.showModal()
+  }
+
+  const activeView = selectedProduct?.views[activeViewIndex] ?? selectedProduct?.views[0]
+
+  const showPrevView = () => {
+    if (!selectedProduct) return
+    setActiveViewIndex((prev) => (prev - 1 + selectedProduct.views.length) % selectedProduct.views.length)
+  }
+
+  const showNextView = () => {
+    if (!selectedProduct) return
+    setActiveViewIndex((prev) => (prev + 1) % selectedProduct.views.length)
   }
 
   return (
     <section
-      id={`product-${category.title.toLowerCase()}`}
+      id={`product-${category.slug}`}
       aria-label={`${category.title} product samples`}
       className="scroll-mt-24"
     >
@@ -78,9 +95,9 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
         </div>
         <div className="flex items-center gap-3">
           <span className="shrink-0 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-muted-foreground">
-            {String(category.images.length).padStart(2, '0')} styles
+            {String(category.products.length).padStart(2, '0')} styles
           </span>
-          {category.images.length > 5 && (
+          {category.products.length > 5 && (
             <div className="flex gap-2">
               <button
                 type="button"
@@ -105,56 +122,82 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
         </div>
       </div>
 
-      <div
-        ref={galleryRef}
-        onScroll={updateScrollState}
-        role="region"
-        aria-label={`${category.title} product samples`}
-        tabIndex={0}
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
-      >
-        {category.images.map((image, index) => {
-          const label = `${category.singular} ${String(index + 1).padStart(2, '0')}`
+      {category.products.length === 0 ? (
+        <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-dashed bg-card/60 px-6 py-10 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-display text-base font-semibold text-foreground">
+              No {category.title.toLowerCase()} styles added yet.
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              New images will appear here once uploaded. Contact our team to discuss custom{' '}
+              {category.title.toLowerCase()} development.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            Discuss a style <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      ) : (
+        <div
+          ref={galleryRef}
+          onScroll={updateScrollState}
+          role="region"
+          aria-label={`${category.title} product samples`}
+          tabIndex={0}
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
+        >
+          {category.products.map((product) => {
+            const title = product.name ? product.name : `ID: ${product.id}`
 
-          return (
-            <figure
-              key={image}
-              className="group min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border bg-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                <button
-                  type="button"
-                  onClick={() => openImage(image, index)}
-                  aria-label={`View ${label.toLowerCase()} image larger`}
-                  className="absolute inset-0 size-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  <Image
-                    src={image}
-                    alt={`${category.singular} sample ${index + 1} displayed on a mannequin`}
-                    fill
-                    sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 48vw"
-                    className="object-contain p-2 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:p-3"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full border bg-background/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground">
-                    Style {String(index + 1).padStart(2, '0')}
+            return (
+              <figure
+                key={product.id}
+                className="group min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]"
+              >
+                <div className="relative aspect-[3/4] overflow-hidden rounded-xl border bg-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                  <button
+                    type="button"
+                    onClick={() => openProduct(product)}
+                    aria-label={`View garment ${product.id}${product.name ? ` ${product.name}` : ''} details and all views`}
+                    className="absolute inset-0 size-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <Image
+                      src={product.frontImage}
+                      alt={`${category.singular} garment ${product.id}${product.name ? ` - ${product.name}` : ''} front view`}
+                      fill
+                      sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 48vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                    <span className="absolute left-2.5 top-2.5 rounded-full border bg-background/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground">
+                      {product.views.length} views
+                    </span>
+                    <span className="absolute bottom-3 right-3 flex size-8 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 shadow transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </button>
+                </div>
+                <figcaption className="flex flex-col gap-0.5 px-1 pt-3">
+                  <span className="font-display text-sm font-semibold text-foreground">{title}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {product.name ? `ID: ${product.id} · ${category.title}` : category.title}
                   </span>
-                  <span className="absolute bottom-3 right-3 flex size-8 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 shadow transition-all group-hover:translate-y-0 group-hover:opacity-100">
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </span>
-                </button>
-              </div>
-              <figcaption className="px-1 pt-3 font-display text-sm font-semibold text-foreground">
-                {label}
-              </figcaption>
-            </figure>
-          )
-        })}
-      </div>
+                </figcaption>
+              </figure>
+            )
+          })}
+        </div>
+      )}
 
       <dialog
         ref={imageDialogRef}
-        aria-label={selectedImage?.label ?? `${category.title} product sample`}
-        onClose={() => setSelectedImage(null)}
+        aria-label={selectedProduct ? `Garment ${selectedProduct.id} details` : `${category.title} product sample`}
+        onClose={() => {
+          setSelectedProduct(null)
+          setActiveViewIndex(0)
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             event.currentTarget.close()
@@ -162,26 +205,123 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
         }}
         className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-transparent p-4 open:flex open:items-center open:justify-center backdrop:bg-foreground/85 backdrop:backdrop-blur-sm"
       >
-        {selectedImage && (
-          <div className="relative flex max-h-[90vh] w-full max-w-6xl flex-col items-center gap-3">
+        {selectedProduct && activeView && (
+          <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-2xl md:grid md:grid-cols-[1.15fr_0.85fr]">
             <button
               type="button"
               onClick={() => imageDialogRef.current?.close()}
-              aria-label="Close image preview"
-              className="absolute -top-3 right-0 z-10 flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition-colors hover:bg-secondary sm:-right-3"
+              aria-label="Close garment details"
+              className="absolute right-3 top-3 z-20 flex size-9 items-center justify-center rounded-full border bg-background/95 text-foreground shadow transition-colors hover:bg-secondary"
             >
-              <X className="size-5" />
+              <X className="size-4" aria-hidden="true" />
             </button>
-            <div className="relative h-[75vh] w-full overflow-hidden rounded-2xl bg-secondary">
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.alt}
-                fill
-                sizes="100vw"
-                className="object-contain mix-blend-multiply"
-              />
+
+            <div className="relative flex flex-col bg-muted">
+              <div className="relative aspect-[3/4] max-h-[55vh] w-full md:max-h-[75vh]">
+                <Image
+                  src={activeView.src}
+                  alt={`Garment ${selectedProduct.id}${selectedProduct.name ? ` - ${selectedProduct.name}` : ''} - ${activeView.label} view`}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-contain"
+                />
+                {selectedProduct.views.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={showPrevView}
+                      aria-label="Previous image view"
+                      className="absolute left-3 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border bg-background/90 text-foreground shadow transition-colors hover:bg-background"
+                    >
+                      <ChevronLeft className="size-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={showNextView}
+                      aria-label="Next image view"
+                      className="absolute right-3 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border bg-background/90 text-foreground shadow transition-colors hover:bg-background"
+                    >
+                      <ChevronRight className="size-4" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
+                <span className="absolute bottom-3 left-3 rounded-full border bg-background/90 px-3 py-1 text-xs font-semibold text-foreground">
+                  {activeView.label}
+                </span>
+              </div>
             </div>
-            <p className="text-sm font-medium text-primary-foreground">{selectedImage.label}</p>
+
+            <div className="flex flex-col gap-5 overflow-y-auto p-6">
+              <div className="flex flex-col gap-1.5 pr-8">
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                  {selectedProduct.category}
+                </p>
+                <h4 className="font-display text-2xl font-bold tracking-tight text-foreground">
+                  {selectedProduct.name ? selectedProduct.name : `Garment ID: ${selectedProduct.id}`}
+                </h4>
+                {selectedProduct.name && (
+                  <p className="text-sm font-medium text-muted-foreground">ID: {selectedProduct.id}</p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Available views ({selectedProduct.views.length})
+                </p>
+                <div className="grid grid-cols-4 gap-2">
+                  {selectedProduct.views.map((view, index) => {
+                    const isActive = index === activeViewIndex
+
+                    return (
+                      <button
+                        key={view.src}
+                        type="button"
+                        onClick={() => setActiveViewIndex(index)}
+                        aria-pressed={isActive}
+                        aria-label={`Show ${view.label} view`}
+                        className={`flex flex-col gap-1.5 rounded-lg border p-1 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                          isActive
+                            ? 'border-primary ring-2 ring-primary/20'
+                            : 'border-border hover:border-primary/40'
+                        }`}
+                      >
+                        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md bg-muted">
+                          <Image
+                            src={view.src}
+                            alt={`${selectedProduct.id} ${view.label} thumbnail`}
+                            fill
+                            sizes="100px"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                        <span className="pb-0.5 text-center text-[11px] font-medium text-foreground">
+                          {view.label}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-auto flex flex-col gap-3 border-t pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {['Missy', 'Petit', 'Plus'].map((size) => (
+                    <span
+                      key={size}
+                      className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-foreground"
+                    >
+                      {size}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  Inquire about ID {selectedProduct.id} <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         )}
       </dialog>
@@ -190,7 +330,7 @@ function GalleryRow({ category }: { category: GalleryCategory }) {
 }
 
 export function DesignGallery({ categories }: DesignGalleryProps) {
-  const styleCount = categories.reduce((count, category) => count + category.images.length, 0)
+  const styleCount = categories.reduce((count, category) => count + category.products.length, 0)
 
   return (
     <section
@@ -208,7 +348,8 @@ export function DesignGallery({ categories }: DesignGalleryProps) {
               Product samples
             </h2>
             <p className="text-muted-foreground">
-              Explore a selection of silhouettes and details from our women’s wear collections.
+              Explore a selection of silhouettes and details from our women’s wear collections. Select any garment to
+              view its front, back, and side views.
             </p>
           </div>
           <p className="text-sm font-medium text-muted-foreground">{styleCount} curated styles</p>
@@ -216,10 +357,11 @@ export function DesignGallery({ categories }: DesignGalleryProps) {
 
         <div className="space-y-16">
           {categories.map((category) => (
-            <GalleryRow key={category.title} category={category} />
+            <GalleryRow key={category.slug} category={category} />
           ))}
         </div>
       </div>
     </section>
   )
 }
+

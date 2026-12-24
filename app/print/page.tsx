@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowDown } from 'lucide-react'
 import { printDesigns } from '@/lib/print-data'
+import { getGarmentCountByPrintId } from '@/lib/product-catalog'
 import { PrintGallery } from '@/components/print-gallery'
 
 export const metadata: Metadata = {
@@ -10,6 +11,17 @@ export const metadata: Metadata = {
 }
 
 export default function PrintPage() {
+  const garmentCountsByPrintId = getGarmentCountByPrintId()
+  const orderedPrints = [...printDesigns].sort((a, b) => {
+    const countA = garmentCountsByPrintId[a.printId.trim().toUpperCase()] ?? 0
+    const countB = garmentCountsByPrintId[b.printId.trim().toUpperCase()] ?? 0
+    const hasA = countA > 0 ? 1 : 0
+    const hasB = countB > 0 ? 1 : 0
+    if (hasA !== hasB) return hasB - hasA
+    if (countA !== countB) return countB - countA
+    return 0
+  })
+
   return (
     <>
       <section
@@ -40,7 +52,7 @@ export default function PrintPage() {
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <PrintGallery prints={printDesigns} />
+      <PrintGallery prints={orderedPrints} garmentCountsByPrintId={garmentCountsByPrintId} />
     </>
   )
 }

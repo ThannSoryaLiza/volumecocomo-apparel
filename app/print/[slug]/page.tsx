@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { getPrintDesign, printDesigns } from '@/lib/print-data'
+import { getGarmentsByPrintId } from '@/lib/product-catalog'
 import { PrintImageViewer } from '@/components/print-image-viewer'
 
 type PrintDetailPageProps = {
@@ -25,6 +26,8 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
   const { slug } = await params
   const print = getPrintDesign(slug)
   if (!print) notFound()
+
+  const matchingGarments = getGarmentsByPrintId(print.printId)
 
   const relatedPrints = printDesigns
     .filter((item) => item.printId !== print.printId)
@@ -82,6 +85,24 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
                   <dd className="break-words text-right text-sm font-semibold text-foreground">{value}</dd>
                 </div>
               ))}
+              {matchingGarments.length > 0 && (
+                <div className="grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-3 rounded-lg px-3 py-3 odd:bg-secondary/50">
+                  <dt className="text-sm text-muted-foreground">
+                    {matchingGarments.length === 1 ? 'Garment ID' : 'Garment IDs'}
+                  </dt>
+                  <dd className="flex flex-wrap justify-end gap-1.5">
+                    {matchingGarments.map((garment) => (
+                      <a
+                        key={garment.id}
+                        href={`#garment-${garment.id}`}
+                        className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                      >
+                        {garment.id}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
 
             <Link
@@ -92,6 +113,50 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
+
+          {matchingGarments.length > 0 && (
+            <div className="lg:col-start-1">
+              <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-xl font-semibold text-foreground">
+                    Garments using Print {print.printId}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    All garments associated with this Print ID.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-foreground">
+                  {matchingGarments.length} {matchingGarments.length === 1 ? 'garment' : 'garments'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {matchingGarments.map((garment) => (
+                  <Link
+                    key={garment.id}
+                    id={`garment-${garment.id}`}
+                    href={`/products#product-${garment.categorySlug}`}
+                    className="group scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="relative aspect-[3/4] bg-muted">
+                      <Image
+                        src={garment.frontImage}
+                        alt={`Garment ${garment.id}${garment.name ? ` - ${garment.name}` : ''} front view`}
+                        fill
+                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 48vw"
+                        className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="px-3 py-2.5">
+                      <p className="truncate text-xs font-semibold text-foreground">Garment ID: {garment.id}</p>
+                      <p className="mt-1 truncate text-xs text-muted-foreground">
+                        {garment.name ? garment.name : garment.category}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {relatedPrints.length > 0 && (
             <div className="lg:col-start-1">

@@ -3,7 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
-import { categories, getCategory, productGalleryCategories } from '@/lib/site-data'
+import { categories, getCategory } from '@/lib/site-data'
+import { getProductCatalogCategory } from '@/lib/product-catalog'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CategoryCard } from '@/components/category-card'
@@ -30,9 +31,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   if (!category) notFound()
 
   const others = categories.filter((c) => c.slug !== category.slug)
-  const productGallery = productGalleryCategories.find(
-    (galleryCategory) => galleryCategory.title.toLowerCase() === category.slug,
-  )
+  const productGallery = getProductCatalogCategory(category.slug)
 
   return (
     <>
