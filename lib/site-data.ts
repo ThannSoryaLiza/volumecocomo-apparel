@@ -13,7 +13,7 @@ export const company = {
 export const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/factory-profile', label: 'Factory Profile' },
-  { href: '/showroom', label: 'Partners' },
+  { href: '/partners', label: 'Partners' },
   { href: '/print', label: 'Print' },
   { href: '/products', label: 'Products' },
   { href: '/compliance', label: 'Compliance' },

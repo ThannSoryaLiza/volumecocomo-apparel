@@ -329,7 +329,7 @@ function seedInitialData(db: DatabaseSync) {
         content: 'Product category index linking to Tops, Dresses, Shirts, and Skirts.',
       },
       {
-        slug: '/showroom',
+        slug: '/partners',
         title: 'Showroom & Partners',
         meta_description: 'Visit our Phnom Penh showroom and learn how we collaborate with international retail and brand partners.',
         hero_eyebrow: 'Showroom & Partners',

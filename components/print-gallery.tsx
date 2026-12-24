@@ -2,17 +2,19 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
-import { ArrowRight, Search } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search } from 'lucide-react'
 import { printCategories, type PrintDesign } from '@/lib/print-data'
 
-const PAGE_SIZE = 24
+const PAGE_SIZE = 100
 
 export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
   const [activeCategory, setActiveCategory] = useState('All Prints')
   const [categorySearch, setCategorySearch] = useState('')
+  const [isCategoryListOpen, setIsCategoryListOpen] = useState(false)
   const [printSearch, setPrintSearch] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
+  const [showScrollTop, setShowScrollTop] = useState(false)
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>()
     for (const print of prints) {
@@ -54,109 +56,163 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
   const totalPages = Math.max(1, Math.ceil(filteredPrints.length / PAGE_SIZE))
   const pageStart = (currentPage - 1) * PAGE_SIZE
   const pagePrints = filteredPrints.slice(pageStart, pageStart + PAGE_SIZE)
-  const firstVisiblePrint = filteredPrints.length === 0 ? 0 : pageStart + 1
-  const lastVisiblePrint = Math.min(pageStart + PAGE_SIZE, filteredPrints.length)
+  const paginationItems = useMemo(() => {
+    const items: (number | 'start-ellipsis' | 'end-ellipsis')[] = []
+
+    if (totalPages <= 7) {
+      for (let page = 1; page <= totalPages; page += 1) {
+        items.push(page)
+      }
+    } else if (currentPage <= 4) {
+      items.push(1, 2, 3, 4, 'end-ellipsis', totalPages)
+    } else if (currentPage >= totalPages - 3) {
+      items.push(1, 'start-ellipsis', totalPages - 3, totalPages - 2, totalPages - 1, totalPages)
+    } else {
+      items.push(
+        1,
+        'start-ellipsis',
+        currentPage - 1,
+        currentPage,
+        currentPage + 1,
+        currentPage + 2,
+        'end-ellipsis',
+        totalPages,
+      )
+    }
+
+    return items
+  }, [currentPage, totalPages])
+
+  useEffect(() => {
+    const updateScrollTopVisibility = () => setShowScrollTop(window.scrollY > 320)
+
+    updateScrollTopVisibility()
+    window.addEventListener('scroll', updateScrollTopVisibility, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollTopVisibility)
+  }, [])
 
   return (
-    <section
-      id="print-archive"
-      className="scroll-mt-20 mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8"
-      aria-label="Print archive"
-    >
-      <div className="flex flex-col gap-6">
-        <div className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
-          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-lg font-semibold text-foreground">Browse by category</h2>
-              <p className="text-sm text-muted-foreground">
-                {printCategories.length - 1} categories · {prints.length} prints
-              </p>
+    <>
+      <section
+        id="print-archive"
+        className="scroll-mt-20 mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8"
+        aria-label="Print archive"
+      >
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <div className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
+              <div className="mb-4 flex flex-col gap-1">
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-foreground">Browse by category</h2>
+                  <p className="text-sm text-muted-foreground">
+                    {printCategories.length - 1} categories · {prints.length} prints
+                  </p>
+                </div>
+                <label className="relative mt-3 block">
+                  <span className="sr-only">Search print categories</span>
+                  <Search
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={categorySearch}
+                    onChange={(event) => {
+                      setCategorySearch(event.target.value)
+                      setIsCategoryListOpen(true)
+                    }}
+                    placeholder="Search categories"
+                    className="h-10 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setIsCategoryListOpen((open) => !open)}
+                  aria-expanded={isCategoryListOpen}
+                  aria-controls="print-category-options"
+                  className="mt-3 flex w-full items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-sm font-medium text-foreground lg:hidden"
+                >
+                  <span>{isCategoryListOpen ? 'Hide categories' : 'Browse categories'}</span>
+                  <ChevronDown
+                    className={`size-4 transition-transform ${isCategoryListOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
+              <div
+                id="print-category-options"
+                className={`${isCategoryListOpen ? 'grid' : 'hidden'} grid-cols-1 gap-2 lg:grid`}
+                role="group"
+                aria-label="Filter prints by category"
+              >
+                {filteredCategories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory(category)
+                      setCurrentPage(1)
+                      setIsCategoryListOpen(false)
+                    }}
+                    aria-pressed={activeCategory === category}
+                    className={`flex min-w-0 items-center justify-between gap-1 rounded-md border px-2 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                      activeCategory === category
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card text-foreground hover:border-primary/40 hover:text-primary'
+                    }`}
+                  >
+                    <span className="min-w-0 break-words">{category}</span>
+                    <span
+                      className={`shrink-0 rounded-full px-1.5 py-0.5 text-xs ${
+                        activeCategory === category ? 'bg-primary-foreground/15' : 'bg-secondary text-muted-foreground'
+                      }`}
+                    >
+                      {category === 'All Prints' ? prints.length : categoryCounts.get(category) ?? 0}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              {normalizedCategorySearch && !hasCategoryMatches && (
+                <p className="py-3 text-sm text-muted-foreground">
+                  No categories match “{categorySearch.trim()}”.
+                </p>
+              )}
             </div>
-            <label className="relative mt-3 block sm:mt-0 sm:w-72">
-              <span className="sr-only">Search print categories</span>
+          </aside>
+
+          <div className="flex min-w-0 flex-col gap-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-foreground">Print designs</h2>
+              <p className="text-sm text-muted-foreground">Search by print number, ID, color, or garment type.</p>
+            </div>
+            <label className="relative block sm:w-80">
+              <span className="sr-only">Search print designs</span>
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
               />
               <input
                 type="search"
-                value={categorySearch}
-                onChange={(event) => setCategorySearch(event.target.value)}
-                placeholder="Search categories"
+                value={printSearch}
+                onChange={(event) => {
+                  setPrintSearch(event.target.value)
+                  setCurrentPage(1)
+                }}
+                placeholder="Search print designs"
                 className="h-10 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
           </div>
 
-          <div
-            className="grid max-h-48 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-            role="group"
-            aria-label="Filter prints by category"
-          >
-            {filteredCategories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(category)
-                  setCurrentPage(1)
-                }}
-                aria-pressed={activeCategory === category}
-                className={`flex min-w-0 items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
-                  activeCategory === category
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border bg-card text-foreground hover:border-primary/40 hover:text-primary'
-                }`}
-              >
-                <span className="truncate">{category}</span>
-                <span
-                  className={`shrink-0 rounded-full px-1.5 py-0.5 text-xs ${
-                    activeCategory === category ? 'bg-primary-foreground/15' : 'bg-secondary text-muted-foreground'
-                  }`}
-                >
-                  {category === 'All Prints' ? prints.length : categoryCounts.get(category) ?? 0}
-                </span>
-              </button>
-            ))}
-          </div>
-          {normalizedCategorySearch && !hasCategoryMatches && (
-            <p className="py-3 text-sm text-muted-foreground">
-              No categories match “{categorySearch.trim()}”.
-            </p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="font-display text-xl font-semibold text-foreground">Print designs</h2>
-            <p className="text-sm text-muted-foreground">Search by print number, ID, color, or garment type.</p>
-          </div>
-          <label className="relative block sm:w-80">
-            <span className="sr-only">Search print designs</span>
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={printSearch}
-              onChange={(event) => {
-                setPrintSearch(event.target.value)
-                setCurrentPage(1)
-              }}
-              placeholder="Search print designs"
-              className="h-10 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
-            />
-          </label>
-        </div>
-
         {pagePrints.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:justify-items-center">
             {pagePrints.map((print) => (
               <Link
                 key={print.printId}
                 href={`/print/${print.printId}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-border/80 bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-border/80 bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:max-w-[260px]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-white">
                   <Image
@@ -212,35 +268,67 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground" aria-live="polite">
-            Showing {firstVisiblePrint}-{lastVisiblePrint} of {filteredPrints.length} prints
-          </p>
-          {totalPages > 1 && (
-            <div className="flex items-center gap-3">
+        {totalPages > 1 && (
+          <nav className="flex justify-center" aria-label="Print result pages">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
                 disabled={currentPage === 1}
-                className="rounded-md border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                aria-label="Previous page"
+                className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Previous
+                <ChevronLeft className="size-4" aria-hidden="true" />
               </button>
-              <span className="text-sm text-muted-foreground" aria-current="page">
-                Page {currentPage} of {totalPages}
-              </span>
+              {paginationItems.map((item) =>
+                typeof item === 'number' ? (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setCurrentPage(item)}
+                    aria-current={currentPage === item ? 'page' : undefined}
+                    aria-label={`Page ${item}`}
+                    className={`min-w-10 rounded-md border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      currentPage === item
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card text-foreground hover:border-primary/40 hover:text-primary'
+                    } ${
+                      item === 1 || item === currentPage || item === totalPages ? '' : 'hidden md:inline-flex'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ) : (
+                  <span key={item} className="hidden px-1 text-sm text-muted-foreground md:inline" aria-hidden="true">
+                    …
+                  </span>
+                ),
+              )}
               <button
                 type="button"
                 onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
                 disabled={currentPage === totalPages}
-                className="rounded-md border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                aria-label="Next page"
+                className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Next
+                <ChevronRight className="size-4" aria-hidden="true" />
               </button>
             </div>
-          )}
+          </nav>
+        )}
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll to top"
+          className="fixed bottom-6 right-6 z-40 inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <ChevronUp className="size-5" aria-hidden="true" />
+        </button>
+      )}
+    </>
   )
 }
