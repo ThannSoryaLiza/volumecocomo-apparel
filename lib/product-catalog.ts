@@ -11,6 +11,15 @@ export type ProductItem = {
   id: string
   /** Leave empty until official garment names are provided (do not invent names). */
   name?: string
+  style?: string
+  color?: string
+  description?: string
+  printNo?: string
+  registerNo?: string
+  applyNo?: string
+  totalBalance?: number
+  totalBalanceAmt?: number
+  unitPrice?: number
   /** Print IDs associated with this garment (must match PrintDesign.printId). */
   printIds?: string[]
   category: ProductCategoryName
@@ -36,6 +45,15 @@ function buildProduct(
     /** Set true for garments whose -1 and -2 photos are Back and Front respectively. */
     swapFrontBack?: boolean
     name?: string
+    style?: string
+    color?: string
+    description?: string
+    printNo?: string
+    registerNo?: string
+    applyNo?: string
+    totalBalance?: number
+    totalBalanceAmt?: number
+    unitPrice?: number
     /** Associated Print IDs (one or more). */
     printIds?: string[]
   },
@@ -54,6 +72,19 @@ function buildProduct(
   return {
     id,
     name: options?.name,
+    style: options?.style,
+    color: options?.color,
+    description:
+      options?.description ??
+      (options?.style && options?.color
+        ? `A garment in the ${options.color} colorway, identified by style ${options.style}.`
+        : undefined),
+    printNo: options?.printNo,
+    registerNo: options?.registerNo,
+    applyNo: options?.applyNo,
+    totalBalance: options?.totalBalance,
+    totalBalanceAmt: options?.totalBalanceAmt,
+    unitPrice: options?.unitPrice,
     printIds: options?.printIds,
     category,
     categorySlug,
@@ -62,49 +93,19 @@ function buildProduct(
   }
 }
 
-export const products: ProductItem[] = [
-  // Shirt (6)
-  buildProduct('104773', 'Shirt', 'shirts'),
-  buildProduct('104779', 'Shirt', 'shirts'),
-  buildProduct('104780', 'Shirt', 'shirts'),
-  buildProduct('104782', 'Shirt', 'shirts'),
-  buildProduct('104791', 'Shirt', 'shirts'),
-  buildProduct('104793', 'Shirt', 'shirts'),
-
-  // Tops (28)
-  buildProduct('104594', 'Tops', 'tops'),
-  buildProduct('104596', 'Tops', 'tops'),
-  buildProduct('104600', 'Tops', 'tops'),
-  buildProduct('104610', 'Tops', 'tops'),
-  buildProduct('104612', 'Tops', 'tops'),
-  buildProduct('104613', 'Tops', 'tops', { filePrefix: '104613 ' }),
-  buildProduct('104614', 'Tops', 'tops'),
-  buildProduct('104615', 'Tops', 'tops'),
-  buildProduct('104645', 'Tops', 'tops'),
-  buildProduct('104646', 'Tops', 'tops'),
-  buildProduct('104654', 'Tops', 'tops', { swapFrontBack: true }),
-  buildProduct('104655', 'Tops', 'tops'),
-  buildProduct('104656', 'Tops', 'tops', { swapFrontBack: true }),
-  buildProduct('104657', 'Tops', 'tops'),
-  buildProduct('104658', 'Tops', 'tops'),
-  buildProduct('104672', 'Tops', 'tops', { swapFrontBack: true }),
-  buildProduct('104694', 'Tops', 'tops', { swapFrontBack: true }),
-  buildProduct('104740', 'Tops', 'tops'),
-  buildProduct('104752', 'Tops', 'tops'),
-  buildProduct('104756', 'Tops', 'tops'),
-  buildProduct('104770', 'Tops', 'tops'),
-  buildProduct('104771', 'Tops', 'tops'),
-  buildProduct('104778', 'Tops', 'tops'),
-  buildProduct('104785', 'Tops', 'tops'),
-  buildProduct('104786', 'Tops', 'tops'),
-  buildProduct('104841', 'Tops', 'tops'),
-  buildProduct('104842', 'Tops', 'tops'),
-  buildProduct('104914', 'Tops', 'tops'),
-
-  // Dress (2)
-  buildProduct('104422', 'Dress', 'dresses'),
-  buildProduct('104729', 'Dress', 'dresses', { swapFrontBack: true }),
+const localProducts: ProductItem[] = [
+  buildProduct('105185', 'Tops', 'tops', { style: '6DY7A0293094C', color: 'WHTASP-COFEB', description: 'Warm animal spots give this button-front top a bold look, balanced by a softly gathered lower panel.', printNo: '7A02', printIds: ['7A02'], registerNo: '00-0000-1553312', applyNo: '0-1-1457-990358-00', totalBalance: 1, totalBalanceAmt: 5.75, unitPrice: 5.75 }),
+  buildProduct('105196', 'Tops', 'tops', { style: '3DY00Y693094C', color: 'BLACK-BONE', description: 'High-contrast black and ivory brushstrokes bring graphic energy to this relaxed button-front silhouette.', printNo: '00Y6', printIds: ['00Y6'], registerNo: '00-0000-1515889', applyNo: '0-1-1307-9093165-00', totalBalance: 1, totalBalanceAmt: 5.3, unitPrice: 5.3 }),
+  buildProduct('105242', 'Tops', 'tops', { style: '3DY7A0593094C', color: 'BLACK-TNGRED', description: 'A vivid red botanical print stands out against dark accents, with a split neckline and softly gathered shape.', printNo: '7A05', printIds: ['7A05'], registerNo: '00-0000-1553501', applyNo: '0-1-1457-9937105-00', totalBalance: 1, totalBalanceAmt: 5.3, unitPrice: 5.3 }),
+  buildProduct('105304', 'Tops', 'tops', { style: '6DY0B2293094C', color: 'BLACK-BRNIVO', description: 'Cream blossoms soften the dark floral ground, while the button front and gathered waist keep the shape easy.', printNo: '0B22', printIds: ['0B22'], registerNo: '00-0000-1565466', applyNo: '0-1-1492-6634371-00', totalBalance: 1, totalBalanceAmt: 5.75, unitPrice: 5.75 }),
+  buildProduct('105883', 'Tops', 'tops', { style: '3AJC9B3193893B', color: 'BLK-PCHBIVOR', description: 'Light floral details and fine front pintucks add a polished touch to this dark, relaxed blouse.', printNo: '9B31', printIds: ['9B31'], registerNo: '00-0000-1571819', applyNo: '0-1-1505-3521301-00', totalBalance: 1, totalBalanceAmt: 8.6, unitPrice: 8.6 }),
+  buildProduct('105970', 'Tops', 'tops', { style: '9DY5B8093094C', color: 'CREAM-MNKALM', description: 'A warm city-and-palm motif gives this cream button-front blouse a distinctive, travel-inspired character.', printNo: '5B80', printIds: ['5B80'], registerNo: '00-0000-1553312', applyNo: '0-1-1497-3040568-00', totalBalance: 1, totalBalanceAmt: 5.35, unitPrice: 5.35 }),
+  buildProduct('106648', 'Tops', 'tops', { style: '6D0P5A1091111E', color: 'HERTIABLU-WH', description: 'A pale blue floral print and delicate front pintucks give this button-front top a fresh, airy feel.', printNo: '5A10', printIds: ['5A10'], registerNo: '00-0000-1548388', applyNo: '0-1-1449-5932355-00', totalBalance: 2, totalBalanceAmt: 13.9, unitPrice: 6.95 }),
+  buildProduct('107331', 'Tops', 'tops', { style: '6DY7A0294656', color: 'WHTASP-COFEB', description: 'Oversized blooms bring bright color to a simple short-sleeve top with a clean, easy shape.', printNo: '7A02', printIds: ['7A02'], registerNo: '00-0000-1553312', applyNo: '0-1-1457-990358-00', totalBalance: 10, totalBalanceAmt: 53, unitPrice: 5.3 }),
+  buildProduct('107819', 'Tops', 'tops', { style: '3DY0B2093457A', color: 'BLK-SIERALMN', description: 'Small cream blossoms pop against black, with a button-front neckline and subtle front detailing.', printNo: '0B20', printIds: ['0B20'], registerNo: '00-0000-1556466', applyNo: '0-1-1492-6634371-00', totalBalance: 1, totalBalanceAmt: 5.4, unitPrice: 5.4 }),
 ]
+
+export const products: ProductItem[] = localProducts
 
 export const productCatalogCategories: ProductCatalogCategory[] = [
   {
@@ -134,14 +135,22 @@ export const productCatalogCategories: ProductCatalogCategory[] = [
 ]
 
 export const featuredHeroProducts: ProductItem[] = [
-  products.find((item) => item.id === '104422')!,
-  products.find((item) => item.id === '104773')!,
-  products.find((item) => item.id === '104654')!,
-  products.find((item) => item.id === '104729')!,
-]
+  '105185',
+  '105196',
+  '105242',
+  '105970',
+].flatMap((id) => {
+  const product = products.find((item) => item.id === id)
+  return product ? [product] : []
+})
 
 export function getProductCatalogCategory(slug: string) {
   return productCatalogCategories.find((category) => category.slug === slug)
+}
+
+export function getProductById(id: string) {
+  const normalizedId = id.trim()
+  return products.find((product) => product.id === normalizedId)
 }
 
 /** Return all unique garments associated with the given Print ID (trimmed, case-insensitive). */

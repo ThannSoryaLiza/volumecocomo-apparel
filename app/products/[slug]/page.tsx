@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { categories, getCategory } from '@/lib/site-data'
-import { getProductCatalogCategory } from '@/lib/product-catalog'
+import { getProductById, getProductCatalogCategory, products, type ProductItem } from '@/lib/product-catalog'
+import { printDesigns } from '@/lib/print-data'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CategoryCard } from '@/components/category-card'
@@ -12,11 +13,26 @@ import { CtaBand } from '@/components/cta-band'
 import { DesignGallery } from '@/components/design-gallery'
 
 export function generateStaticParams() {
-  return categories.map((category) => ({ slug: category.slug }))
+  return [
+    ...categories.map((category) => ({ slug: category.slug })),
+    ...products.map((product) => ({ slug: product.id })),
+  ]
+}
+
+function getProductDescription(product: ProductItem) {
+  return product.description ?? 'Product details are available from our team.'
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
+  const product = getProductById(slug)
+  if (product) {
+    return {
+      title: `Garment ${product.id}`,
+      description: getProductDescription(product),
+    }
+  }
+
   const category = getCategory(slug)
   if (!category) return {}
   return {
@@ -25,8 +41,81 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
+function ProductDetailPage({ product }: { product: ProductItem }) {
+  const matchingPrintId = product.printIds?.find((printId) =>
+    printDesigns.some((print) => print.printId.trim().toUpperCase() === printId.trim().toUpperCase()),
+  )
+
+  return (
+    <div className="min-h-screen bg-secondary/40">
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-12 lg:px-8">
+          <Link href="/products" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-primary-foreground/80 hover:text-primary-foreground">
+            <ArrowLeft className="size-4" aria-hidden="true" /> All products
+          </Link>
+          <div className="flex flex-col gap-3">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-accent">{product.category} product detail</p>
+            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              ID: {product.id} / {product.style}
+            </h1>
+            <p className="max-w-2xl leading-relaxed text-primary-foreground/80">{getProductDescription(product)}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[1.4fr_0.6fr] lg:px-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {product.views.map((view) => (
+            <figure key={view.src} className="flex flex-col overflow-hidden rounded-xl border bg-card">
+              <div className="relative aspect-[3/4] bg-muted">
+                <Image
+                  src={view.src}
+                  alt={`${product.category} ${product.id} ${view.label.toLowerCase()} view`}
+                  fill
+                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 45vw, 48vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="px-3 py-2 text-xs font-semibold text-muted-foreground">{view.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <aside className="flex h-fit flex-col gap-5 rounded-xl border bg-card p-5 sm:p-6">
+          <h2 className="font-display text-xl font-bold text-foreground">Product information</h2>
+          <dl className="grid grid-cols-1 gap-4 text-sm">
+            <div>
+              <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">ID Garment / Style ID</dt>
+              <dd className="mt-1 break-words font-semibold text-foreground">{product.id} / {product.style}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Print ID</dt>
+              <dd className="mt-1 break-words font-semibold text-foreground">{product.registerNo ?? 'N/A'}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Color</dt>
+              <dd className="mt-1 break-words font-semibold text-foreground">{product.color ?? 'N/A'}</dd>
+            </div>
+          </dl>
+          {matchingPrintId && (
+            <Link
+              href={`/print/${encodeURIComponent(matchingPrintId)}`}
+              className="inline-flex w-fit items-center rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10"
+            >
+              View registered print
+            </Link>
+          )}
+        </aside>
+      </section>
+    </div>
+  )
+}
+
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const product = getProductById(slug)
+  if (product) return <ProductDetailPage product={product} />
+
   const category = getCategory(slug)
   if (!category) notFound()
 

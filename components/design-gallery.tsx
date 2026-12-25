@@ -8,13 +8,27 @@ import type { ProductCatalogCategory, ProductItem } from '@/lib/product-catalog'
 
 type DesignGalleryProps = {
   categories: ProductCatalogCategory[]
+  registeredPrintIds?: string[]
 }
 
-function GalleryRow({ category }: { category: ProductCatalogCategory }) {
+function hasCompleteProductDetails(product: ProductItem) {
+  return Boolean(
+    product.id.trim() &&
+      product.style?.trim() &&
+      product.color?.trim() &&
+      product.printIds?.some((printId) => printId.trim()),
+  )
+}
+
+function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalogCategory; registeredPrintIds: string[] }) {
+  const registeredPrintIdMap = new Map(
+    registeredPrintIds.map((printId) => [printId.trim().toUpperCase(), printId.trim()]),
+  )
+  const visibleProducts = category.products.filter(hasCompleteProductDetails)
   const galleryRef = useRef<HTMLDivElement>(null)
   const imageDialogRef = useRef<HTMLDialogElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(category.products.length > 5)
+  const [canScrollRight, setCanScrollRight] = useState(visibleProducts.length > 5)
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null)
   const [activeViewIndex, setActiveViewIndex] = useState(0)
 
@@ -52,6 +66,26 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [selectedProduct])
 
+  useEffect(() => {
+    const syncDialogWithPath = () => {
+      const productId = window.location.pathname.match(/^\/products\/([^/]+)$/)?.[1]
+      const product = productId
+        ? category.products.find((item) => item.id === decodeURIComponent(productId))
+        : undefined
+
+      if (product) {
+        setSelectedProduct(product)
+        setActiveViewIndex(0)
+        if (!imageDialogRef.current?.open) imageDialogRef.current?.showModal()
+      } else if (imageDialogRef.current?.open) {
+        imageDialogRef.current.close()
+      }
+    }
+
+    window.addEventListener('popstate', syncDialogWithPath)
+    return () => window.removeEventListener('popstate', syncDialogWithPath)
+  }, [category.products])
+
   const scroll = (direction: 'left' | 'right') => {
     const gallery = galleryRef.current
     if (!gallery) return
@@ -65,10 +99,17 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
   const openProduct = (product: ProductItem) => {
     setSelectedProduct(product)
     setActiveViewIndex(0)
+    const productPath = `/products/${encodeURIComponent(product.id)}`
+    if (window.location.pathname !== productPath) window.history.pushState(null, '', productPath)
     imageDialogRef.current?.showModal()
   }
 
   const activeView = selectedProduct?.views[activeViewIndex] ?? selectedProduct?.views[0]
+  const getRegisteredPrintIds = (product: ProductItem) =>
+    product.printIds?.flatMap((printId) => {
+      const registeredPrintId = registeredPrintIdMap.get(printId.trim().toUpperCase())
+      return registeredPrintId ? [registeredPrintId] : []
+    }) ?? []
 
   const showPrevView = () => {
     if (!selectedProduct) return
@@ -122,7 +163,7 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
         </div>
       </div>
 
-      {category.products.length === 0 ? (
+      {visibleProducts.length === 0 ? (
         <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-dashed bg-card/60 px-6 py-10 sm:flex-row sm:items-center">
           <div>
             <p className="font-display text-base font-semibold text-foreground">
@@ -149,8 +190,8 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
           tabIndex={0}
           className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
         >
-          {category.products.map((product) => {
-            const title = product.name ? product.name : `ID: ${product.id}`
+          {visibleProducts.map((product) => {
+            const matchingPrintIds = getRegisteredPrintIds(product)
 
             return (
               <figure
@@ -179,11 +220,29 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
                     </span>
                   </button>
                 </div>
-                <figcaption className="flex flex-col gap-0.5 px-1 pt-3">
-                  <span className="font-display text-sm font-semibold text-foreground">{title}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {product.name ? `ID: ${product.id} · ${category.title}` : category.title}
-                  </span>
+                <figcaption className="flex flex-col gap-1 px-1 pt-3">
+                  <p className="font-display text-xs font-semibold leading-snug text-foreground sm:text-sm">
+                    <span>ID: {product.id}</span>
+                    <span className="px-1 text-muted-foreground">/</span>
+                    <span className="break-words">{product.style}</span>
+                  </p>
+                  <span className="text-xs text-muted-foreground">{category.title}</span>
+                  <dl className="mt-1 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 border-t pt-2 text-[10px] leading-snug sm:text-xs">
+                    <dt className="font-medium text-muted-foreground">Print ID</dt>
+                    <dd className="break-words font-semibold text-foreground">{product.registerNo}</dd>
+                    <dt className="font-medium text-muted-foreground">Color</dt>
+                    <dd className="break-words font-semibold text-foreground">{product.color}</dd>
+                  </dl>
+
+                  {matchingPrintIds.map((printId) => (
+                    <Link
+                      key={printId}
+                      href={`/print/${encodeURIComponent(printId)}`}
+                      className="mt-2 inline-flex w-fit items-center gap-1 rounded-md border border-primary/20 bg-primary/5 px-2 py-1.5 text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
+                    >
+                      View registered print <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </Link>
+                  ))}
                 </figcaption>
               </figure>
             )
@@ -195,8 +254,12 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
         ref={imageDialogRef}
         aria-label={selectedProduct ? `Garment ${selectedProduct.id} details` : `${category.title} product sample`}
         onClose={() => {
+          const wasOnProductPath = selectedProduct
+            ? window.location.pathname === `/products/${encodeURIComponent(selectedProduct.id)}`
+            : false
           setSelectedProduct(null)
           setActiveViewIndex(0)
+          if (wasOnProductPath) window.history.back()
         }}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
@@ -257,11 +320,40 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
                   {selectedProduct.category}
                 </p>
                 <h4 className="font-display text-2xl font-bold tracking-tight text-foreground">
-                  {selectedProduct.name ? selectedProduct.name : `Garment ID: ${selectedProduct.id}`}
+                  {selectedProduct.name ?? 'Garment details'}
                 </h4>
-                {selectedProduct.name && (
-                  <p className="text-sm font-medium text-muted-foreground">ID: {selectedProduct.id}</p>
-                )}
+                <dl className="mt-2 grid grid-cols-2 gap-3 rounded-lg bg-secondary/60 p-3 text-sm">
+                  <div className="min-w-0 col-span-2">
+                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">ID Garment / Style ID</dt>
+                    <dd className="mt-1 break-words font-semibold text-foreground">
+                      {selectedProduct.id} / {selectedProduct.style ?? 'N/A'}
+                    </dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Print ID</dt>
+                    <dd className="mt-1 break-words font-semibold text-foreground">{selectedProduct.registerNo ?? 'N/A'}</dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Color</dt>
+                    <dd className="mt-1 break-words font-semibold text-foreground">{selectedProduct.color ?? 'N/A'}</dd>
+                  </div>
+                  <div className="min-w-0 col-span-2">
+                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Description</dt>
+                    <dd className="mt-1 break-words font-semibold text-foreground">
+                      {selectedProduct.description ?? 'Product details are available from our team.'}
+                    </dd>
+                  </div>
+                </dl>
+
+                {getRegisteredPrintIds(selectedProduct).map((printId) => (
+                  <Link
+                    key={printId}
+                    href={`/print/${encodeURIComponent(printId)}`}
+                    className="inline-flex w-fit items-center gap-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    View registered print <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Link>
+                ))}
               </div>
 
               <div className="flex flex-col gap-2.5">
@@ -329,8 +421,11 @@ function GalleryRow({ category }: { category: ProductCatalogCategory }) {
   )
 }
 
-export function DesignGallery({ categories }: DesignGalleryProps) {
-  const styleCount = categories.reduce((count, category) => count + category.products.length, 0)
+export function DesignGallery({ categories, registeredPrintIds = [] }: DesignGalleryProps) {
+  const styleCount = categories.reduce(
+    (count, category) => count + category.products.filter(hasCompleteProductDetails).length,
+    0,
+  )
 
   return (
     <section
@@ -357,7 +452,7 @@ export function DesignGallery({ categories }: DesignGalleryProps) {
 
         <div className="space-y-16">
           {categories.map((category) => (
-            <GalleryRow key={category.slug} category={category} />
+            <GalleryRow key={category.slug} category={category} registeredPrintIds={registeredPrintIds} />
           ))}
         </div>
       </div>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { categories, sizeGroups } from '@/lib/site-data'
 import { featuredHeroProducts, productCatalogCategories, products } from '@/lib/product-catalog'
+import { printDesigns } from '@/lib/print-data'
 import { SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
@@ -16,7 +17,19 @@ export const metadata: Metadata = {
 }
 
 export default function ProductsPage() {
-  const sampleCount = products.length
+  const sampleCount = products.filter(
+    (product) => product.style && product.color && product.registerNo && product.printIds?.length,
+  ).length
+  const catalogPrintIds = new Set(
+    products.flatMap((product) => product.printIds ?? []).map((printId) => printId.trim().toUpperCase()),
+  )
+  const registeredPrintIds = [
+    ...new Set(
+      printDesigns
+        .map((print) => print.printId.trim())
+        .filter((printId) => catalogPrintIds.has(printId.toUpperCase())),
+    ),
+  ]
 
   return (
     <div className="bg-secondary/40">
@@ -107,7 +120,7 @@ export default function ProductsPage() {
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <DesignGallery categories={productCatalogCategories} />
+      <DesignGallery categories={productCatalogCategories} registeredPrintIds={registeredPrintIds} />
 
       <section className="bg-secondary py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
