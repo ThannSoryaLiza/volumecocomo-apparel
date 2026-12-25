@@ -44,7 +44,7 @@ const checkpoints: Checkpoint[] = [
       },
       {
         title: 'Sewing',
-        image: '/images/sewing1.webp',
+        image: '/images/fitting1.jpg',
         alt: 'Garment workers sewing apparel on industrial sewing machines',
       },
       {
