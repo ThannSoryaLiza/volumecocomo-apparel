@@ -221,18 +221,18 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
                   </button>
                 </div>
                 <figcaption className="flex flex-col gap-1 px-1 pt-3">
-                  <p className="font-display text-xs font-semibold leading-snug text-foreground sm:text-sm">
-                    <span>ID: {product.id}</span>
-                    <span className="px-1 text-muted-foreground">/</span>
-                    <span className="break-words">{product.style}</span>
-                  </p>
-                  <span className="text-xs text-muted-foreground">{category.title}</span>
-                  <dl className="mt-1 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 border-t pt-2 text-[10px] leading-snug sm:text-xs">
-                    <dt className="font-medium text-muted-foreground">Print ID</dt>
-                    <dd className="break-words font-semibold text-foreground">{product.registerNo}</dd>
-                    <dt className="font-medium text-muted-foreground">Color</dt>
-                    <dd className="break-words font-semibold text-foreground">{product.color}</dd>
-                  </dl>
+                  {product.name && (
+                    <p className="font-display text-sm font-medium leading-snug text-foreground sm:text-base">
+                      {product.name}
+                    </p>
+                  )}
+                  <div className="flex flex-col gap-0.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    <p className="break-words">
+                      Style: {product.style} / {product.id}
+                    </p>
+                    <p className="break-words">COLOR: {product.color}</p>
+                    <p className="mt-1.5 break-words">ID : {product.registerNo}</p>
+                  </div>
 
                   {matchingPrintIds.map((printId) => (
                     <Link
@@ -322,28 +322,21 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
                 <h4 className="font-display text-2xl font-bold tracking-tight text-foreground">
                   {selectedProduct.name ?? 'Garment details'}
                 </h4>
-                <dl className="mt-2 grid grid-cols-2 gap-3 rounded-lg bg-secondary/60 p-3 text-sm">
-                  <div className="min-w-0 col-span-2">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">ID Garment / Style ID</dt>
-                    <dd className="mt-1 break-words font-semibold text-foreground">
-                      {selectedProduct.id} / {selectedProduct.style ?? 'N/A'}
-                    </dd>
+                <div className="mt-2 flex flex-col gap-3 rounded-lg bg-secondary/60 p-3 text-sm">
+                  <div className="flex flex-col gap-0.5 text-sm leading-relaxed text-muted-foreground">
+                    <p className="break-words">
+                      Style: {selectedProduct.style ?? 'N/A'} / {selectedProduct.id}
+                    </p>
+                    <p className="break-words">COLOR: {selectedProduct.color ?? 'N/A'}</p>
+                    <p className="mt-1.5 break-words">ID : {selectedProduct.registerNo ?? 'N/A'}</p>
                   </div>
-                  <div className="min-w-0">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Print ID</dt>
-                    <dd className="mt-1 break-words font-semibold text-foreground">{selectedProduct.registerNo ?? 'N/A'}</dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Color</dt>
-                    <dd className="mt-1 break-words font-semibold text-foreground">{selectedProduct.color ?? 'N/A'}</dd>
-                  </div>
-                  <div className="min-w-0 col-span-2">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Description</dt>
-                    <dd className="mt-1 break-words font-semibold text-foreground">
-                      {selectedProduct.description ?? 'Product details are available from our team.'}
-                    </dd>
-                  </div>
-                </dl>
+                  {selectedProduct.description && (
+                    <div className="border-t pt-2.5">
+                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Description</p>
+                      <p className="mt-1 break-words leading-relaxed text-foreground">{selectedProduct.description}</p>
+                    </div>
+                  )}
+                </div>
 
                 {getRegisteredPrintIds(selectedProduct).map((printId) => (
                   <Link

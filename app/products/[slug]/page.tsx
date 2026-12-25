@@ -56,7 +56,7 @@ function ProductDetailPage({ product }: { product: ProductItem }) {
           <div className="flex flex-col gap-3">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-accent">{product.category} product detail</p>
             <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              ID: {product.id} / {product.style}
+              {product.name ?? `Style: ${product.style ?? 'N/A'} / ${product.id}`}
             </h1>
             <p className="max-w-2xl leading-relaxed text-primary-foreground/80">{getProductDescription(product)}</p>
           </div>
@@ -82,21 +82,22 @@ function ProductDetailPage({ product }: { product: ProductItem }) {
         </div>
 
         <aside className="flex h-fit flex-col gap-5 rounded-xl border bg-card p-5 sm:p-6">
-          <h2 className="font-display text-xl font-bold text-foreground">Product information</h2>
-          <dl className="grid grid-cols-1 gap-4 text-sm">
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">ID Garment / Style ID</dt>
-              <dd className="mt-1 break-words font-semibold text-foreground">{product.id} / {product.style}</dd>
+          <h2 className="font-display text-xl font-bold text-foreground">
+            {product.name ?? 'Product information'}
+          </h2>
+          <div className="flex flex-col gap-0.5 text-sm leading-relaxed text-muted-foreground">
+            <p className="break-words">
+              Style: {product.style ?? 'N/A'} / {product.id}
+            </p>
+            <p className="break-words">COLOR: {product.color ?? 'N/A'}</p>
+            <p className="mt-1.5 break-words">ID : {product.registerNo ?? 'N/A'}</p>
+          </div>
+          {product.description && (
+            <div className="border-t pt-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Description</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground">{product.description}</p>
             </div>
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Print ID</dt>
-              <dd className="mt-1 break-words font-semibold text-foreground">{product.registerNo ?? 'N/A'}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Color</dt>
-              <dd className="mt-1 break-words font-semibold text-foreground">{product.color ?? 'N/A'}</dd>
-            </div>
-          </dl>
+          )}
           {matchingPrintId && (
             <Link
               href={`/print/${encodeURIComponent(matchingPrintId)}`}
