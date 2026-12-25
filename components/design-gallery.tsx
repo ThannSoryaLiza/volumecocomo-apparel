@@ -415,7 +415,10 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
 }
 
 export function DesignGallery({ categories, registeredPrintIds = [] }: DesignGalleryProps) {
-  const styleCount = categories.reduce(
+  const visibleCategories = categories.filter((category) =>
+    category.products.some(hasCompleteProductDetails),
+  )
+  const styleCount = visibleCategories.reduce(
     (count, category) => count + category.products.filter(hasCompleteProductDetails).length,
     0,
   )
@@ -444,7 +447,7 @@ export function DesignGallery({ categories, registeredPrintIds = [] }: DesignGal
         </div>
 
         <div className="space-y-16">
-          {categories.map((category) => (
+          {visibleCategories.map((category) => (
             <GalleryRow key={category.slug} category={category} registeredPrintIds={registeredPrintIds} />
           ))}
         </div>
