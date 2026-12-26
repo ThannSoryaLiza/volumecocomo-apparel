@@ -52,7 +52,7 @@ export default function PrintPage() {
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <PrintGallery prints={orderedPrints} garmentCountsByPrintId={garmentCountsByPrintId} />
+      <PrintGallery prints={orderedPrints} />
     </>
   )
 }

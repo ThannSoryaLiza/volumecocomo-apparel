@@ -21144,62 +21144,6 @@ export const initialMediaAssets = [
     "sizeBytes": 704385
   },
   {
-    "filename": "DP.webp",
-    "url": "/images/DP.webp",
-    "folder": "factory",
-    "altText": "DP",
-    "mimeType": "image/webp",
-    "sizeBytes": 237272
-  },
-  {
-    "filename": "Dress.webp",
-    "url": "/images/Dress.webp",
-    "folder": "factory",
-    "altText": "Dress",
-    "mimeType": "image/webp",
-    "sizeBytes": 136116
-  },
-  {
-    "filename": "Gemini_Generated_Image_aw6l67aw6l67aw6l.jpeg",
-    "url": "/images/Gemini_Generated_Image_aw6l67aw6l67aw6l.jpeg",
-    "folder": "factory",
-    "altText": "Gemini Generated Image aw6l67aw6l67aw6l",
-    "mimeType": "image/jpeg",
-    "sizeBytes": 1623029
-  },
-  {
-    "filename": "Global.webp",
-    "url": "/images/Global.webp",
-    "folder": "factory",
-    "altText": "Global",
-    "mimeType": "image/webp",
-    "sizeBytes": 1007652
-  },
-  {
-    "filename": "ILO.webp",
-    "url": "/images/ILO.webp",
-    "folder": "factory",
-    "altText": "ILO",
-    "mimeType": "image/webp",
-    "sizeBytes": 44114
-  },
-  {
-    "filename": "Shirt.webp",
-    "url": "/images/Shirt.webp",
-    "folder": "factory",
-    "altText": "Shirt",
-    "mimeType": "image/webp",
-    "sizeBytes": 150130
-  },
-  {
-    "filename": "Skirt.webp",
-    "url": "/images/Skirt.webp",
-    "folder": "factory",
-    "altText": "Skirt",
-    "mimeType": "image/webp",
-    "sizeBytes": 84402
-  },
-  {
     "filename": "bealls-outlet.png",
     "url": "/images/bealls-outlet.png",
     "folder": "factory",
@@ -21352,6 +21296,22 @@ export const initialMediaAssets = [
     "sizeBytes": 2474215
   },
   {
+    "filename": "DP.webp",
+    "url": "/images/DP.webp",
+    "folder": "factory",
+    "altText": "DP",
+    "mimeType": "image/webp",
+    "sizeBytes": 237272
+  },
+  {
+    "filename": "Dress.webp",
+    "url": "/images/Dress.webp",
+    "folder": "factory",
+    "altText": "Dress",
+    "mimeType": "image/webp",
+    "sizeBytes": 136116
+  },
+  {
     "filename": "dress1.webp",
     "url": "/images/dress1.webp",
     "folder": "factory",
@@ -21480,12 +21440,28 @@ export const initialMediaAssets = [
     "sizeBytes": 188136
   },
   {
+    "filename": "Gemini_Generated_Image_aw6l67aw6l67aw6l.jpeg",
+    "url": "/images/Gemini_Generated_Image_aw6l67aw6l67aw6l.jpeg",
+    "folder": "factory",
+    "altText": "Gemini Generated Image aw6l67aw6l67aw6l",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1623029
+  },
+  {
     "filename": "global-cert.webp",
     "url": "/images/global-cert.webp",
     "folder": "factory",
     "altText": "global cert",
     "mimeType": "image/webp",
     "sizeBytes": 45816
+  },
+  {
+    "filename": "Global.webp",
+    "url": "/images/Global.webp",
+    "folder": "factory",
+    "altText": "Global",
+    "mimeType": "image/webp",
+    "sizeBytes": 1007652
   },
   {
     "filename": "hoch-finn.webp",
@@ -21496,12 +21472,28 @@ export const initialMediaAssets = [
     "sizeBytes": 43680
   },
   {
+    "filename": "ILO.webp",
+    "url": "/images/ILO.webp",
+    "folder": "factory",
+    "altText": "ILO",
+    "mimeType": "image/webp",
+    "sizeBytes": 44114
+  },
+  {
     "filename": "logistic.webp",
     "url": "/images/logistic.webp",
     "folder": "factory",
     "altText": "logistic",
     "mimeType": "image/webp",
     "sizeBytes": 180264
+  },
+  {
+    "filename": "logistic1.webp",
+    "url": "/images/logistic1.webp",
+    "folder": "factory",
+    "altText": "logistic1",
+    "mimeType": "image/webp",
+    "sizeBytes": 213810
   },
   {
     "filename": "logistics-port.png",
@@ -21630,6 +21622,22 @@ export const initialMediaAssets = [
     "altText": "sewing2",
     "mimeType": "image/webp",
     "sizeBytes": 140686
+  },
+  {
+    "filename": "shipping.jpg",
+    "url": "/images/shipping.jpg",
+    "folder": "factory",
+    "altText": "shipping",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 126770
+  },
+  {
+    "filename": "Shirt.webp",
+    "url": "/images/Shirt.webp",
+    "folder": "factory",
+    "altText": "Shirt",
+    "mimeType": "image/webp",
+    "sizeBytes": 150130
   },
   {
     "filename": "shirt1.webp",
@@ -21766,6 +21774,14 @@ export const initialMediaAssets = [
     "altText": "size",
     "mimeType": "image/webp",
     "sizeBytes": 113824
+  },
+  {
+    "filename": "Skirt.webp",
+    "url": "/images/Skirt.webp",
+    "folder": "factory",
+    "altText": "Skirt",
+    "mimeType": "image/webp",
+    "sizeBytes": 84402
   },
   {
     "filename": "skirt1.jpg",

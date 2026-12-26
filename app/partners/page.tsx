@@ -5,7 +5,7 @@ import { CalendarCheck, Handshake, Video } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 import { getPartnerCards } from '@/lib/partner-data'
-import { printDesigns } from '@/lib/print-data'
+import { getPrintDetailHref, printDesigns } from '@/lib/print-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -295,8 +295,8 @@ export default async function ShowroomPage() {
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
               {printDesigns.slice(0, 4).map((print) => (
                 <Link
-                  key={print.printId}
-                  href={`/print/${print.printId}`}
+                  key={`${print.printId}-${print.color}`}
+                  href={getPrintDetailHref(print)}
                   aria-label={`View print ${print.printId} details`}
                   className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-muted"
                 >

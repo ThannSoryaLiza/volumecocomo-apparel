@@ -2,18 +2,28 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { getPrintDesign, printDesigns } from '@/lib/print-data'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { getPrintDesign, getPrintDetailHref, printDesigns } from '@/lib/print-data'
 import { getGarmentsByPrintId } from '@/lib/product-catalog'
 import { PrintImageViewer } from '@/components/print-image-viewer'
+import { PrintAssetImage } from '@/components/print-asset-image'
+
+const FASHION_SHOP_URL = 'https://vulomecocomo-fashion.vercel.app/'
+
+function getFashionProductUrl(productId: string) {
+  const url = new URL(FASHION_SHOP_URL)
+  url.searchParams.set('product', productId)
+  return url.toString()
+}
 
 type PrintDetailPageProps = {
   params: Promise<{ slug: string }>
+  searchParams: Promise<{ color?: string | string[] }>
 }
 
-export async function generateMetadata({ params }: PrintDetailPageProps): Promise<Metadata> {
-  const { slug } = await params
-  const print = getPrintDesign(slug)
+export async function generateMetadata({ params, searchParams }: PrintDetailPageProps): Promise<Metadata> {
+  const [{ slug }, { color }] = await Promise.all([params, searchParams])
+  const print = getPrintDesign(slug, Array.isArray(color) ? color[0] : color)
   return print
     ? {
         title: `Print ${print.printId}`,
@@ -22,15 +32,15 @@ export async function generateMetadata({ params }: PrintDetailPageProps): Promis
     : {}
 }
 
-export default async function PrintDetailPage({ params }: PrintDetailPageProps) {
-  const { slug } = await params
-  const print = getPrintDesign(slug)
+export default async function PrintDetailPage({ params, searchParams }: PrintDetailPageProps) {
+  const [{ slug }, { color }] = await Promise.all([params, searchParams])
+  const print = getPrintDesign(slug, Array.isArray(color) ? color[0] : color)
   if (!print) notFound()
 
   const matchingGarments = getGarmentsByPrintId(print.printId)
 
   const relatedPrints = printDesigns
-    .filter((item) => item.printId !== print.printId)
+    .filter((item) => item.printId !== print.printId && item.image !== '/placeholder.jpg')
     .sort((a, b) => Number(b.category === print.category) - Number(a.category === print.category))
     .slice(0, 5)
   const hasRelatedInCategory = relatedPrints.some((item) => item.category === print.category)
@@ -131,16 +141,19 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {matchingGarments.map((garment) => (
-                  <Link
+                  <a
                     key={garment.id}
                     id={`garment-${garment.id}`}
-                    href={`/products#product-${garment.categorySlug}`}
-                    className="group scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    href={getFashionProductUrl(garment.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${garment.name ?? garment.category} ${garment.id} on the VolumeCocomo Fashion shop (opens in a new tab)`}
+                    className="group overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="relative aspect-[3/4] bg-muted">
                       <Image
                         src={garment.frontImage}
-                        alt={`Garment ${garment.id}${garment.name ? ` - ${garment.name}` : ''} front view`}
+                        alt={`Garment ${garment.id} - ${garment.name ?? garment.category} front view`}
                         fill
                         sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 48vw"
                         className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
@@ -151,8 +164,11 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
                       <p className="mt-1 truncate text-xs text-muted-foreground">
                         {garment.name ? garment.name : garment.category}
                       </p>
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                        Shop this garment <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </span>
                     </div>
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
@@ -169,12 +185,12 @@ export default async function PrintDetailPage({ params }: PrintDetailPageProps) 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {relatedPrints.map((related) => (
                   <Link
-                    key={related.printId}
-                    href={`/print/${related.printId}`}
+                    key={`${related.printId}-${related.color}`}
+                    href={getPrintDetailHref(related)}
                     className="group overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="relative aspect-square bg-white">
-                      <Image
+                      <PrintAssetImage
                         src={related.image}
                         alt={related.alt}
                         fill

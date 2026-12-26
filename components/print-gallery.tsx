@@ -1,33 +1,32 @@
 'use client'
 
-import Image from 'next/image'
+import { PrintAssetImage } from '@/components/print-asset-image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search } from 'lucide-react'
-import { printCategories, type PrintDesign } from '@/lib/print-data'
+import { getPrintDetailHref, type PrintDesign } from '@/lib/print-data'
 
 const PAGE_SIZE = 100
 
-export function PrintGallery({
-  prints,
-  garmentCountsByPrintId = {},
-}: {
-  prints: PrintDesign[]
-  garmentCountsByPrintId?: Record<string, number>
-}) {
+export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
   const [activeCategory, setActiveCategory] = useState('All Prints')
   const [categorySearch, setCategorySearch] = useState('')
   const [isCategoryListOpen, setIsCategoryListOpen] = useState(false)
   const [printSearch, setPrintSearch] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [showScrollTop, setShowScrollTop] = useState(false)
+  const printsWithImages = useMemo(() => prints.filter((print) => print.image !== '/placeholder.jpg'), [prints])
+  const printCategories = useMemo(
+    () => ['All Prints', ...Array.from(new Set(printsWithImages.map((print) => print.category))).sort((a, b) => a.localeCompare(b))],
+    [printsWithImages],
+  )
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>()
-    for (const print of prints) {
+    for (const print of printsWithImages) {
       counts.set(print.category, (counts.get(print.category) ?? 0) + 1)
     }
     return counts
-  }, [prints])
+  }, [printsWithImages])
   const normalizedCategorySearch = categorySearch.trim().toLowerCase()
   const filteredCategories = printCategories.filter(
     (category) =>
@@ -41,9 +40,9 @@ export function PrintGallery({
   const visiblePrints = useMemo(
     () =>
       activeCategory === 'All Prints'
-        ? prints
-        : prints.filter((print) => print.category === activeCategory),
-    [activeCategory, prints],
+        ? printsWithImages
+        : printsWithImages.filter((print) => print.category === activeCategory),
+    [activeCategory, printsWithImages],
   )
   const normalizedPrintSearch = printSearch.trim().toLowerCase()
   const filteredPrints = useMemo(
@@ -111,7 +110,7 @@ export function PrintGallery({
                 <div>
                   <h2 className="font-display text-lg font-semibold text-foreground">Browse by category</h2>
                   <p className="text-sm text-muted-foreground">
-                    {printCategories.length - 1} categories · {prints.length} prints
+                    {printCategories.length - 1} categories · {printsWithImages.length} prints
                   </p>
                 </div>
                 <label className="relative mt-3 block">
@@ -174,7 +173,7 @@ export function PrintGallery({
                         activeCategory === category ? 'bg-primary-foreground/15' : 'bg-secondary text-muted-foreground'
                       }`}
                     >
-                      {category === 'All Prints' ? prints.length : categoryCounts.get(category) ?? 0}
+                      {category === 'All Prints' ? printsWithImages.length : categoryCounts.get(category) ?? 0}
                     </span>
                   </button>
                 ))}
@@ -215,27 +214,20 @@ export function PrintGallery({
         {pagePrints.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:justify-items-center">
             {pagePrints.map((print) => {
-              const linkedGarmentCount = garmentCountsByPrintId[print.printId.trim().toUpperCase()] ?? 0
-
               return (
               <Link
-                key={print.printId}
-                href={`/print/${print.printId}`}
+                key={`${print.printId}-${print.color}`}
+                href={getPrintDetailHref(print)}
                 className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-border/80 bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:max-w-[260px]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-white">
-                  <Image
+                  <PrintAssetImage
                     src={print.image}
                     alt={print.alt}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  {linkedGarmentCount > 0 && (
-                    <span className="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-semibold text-primary-foreground shadow-sm">
-                      {linkedGarmentCount} {linkedGarmentCount === 1 ? 'garment' : 'garments'}
-                    </span>
-                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <div className="flex min-w-0 items-start justify-between gap-2">

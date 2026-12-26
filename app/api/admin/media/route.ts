@@ -70,7 +70,7 @@ export async function POST(req: Request) {
           replaceId,
         )
         if (old.url.startsWith('/uploads/')) {
-          const oldFile = path.join(process.cwd(), 'public', old.url)
+          const oldFile = path.join(process.cwd(), 'public', 'uploads', path.basename(old.url))
           if (fs.existsSync(oldFile)) fs.unlinkSync(oldFile)
         }
         logActivity({
@@ -161,7 +161,7 @@ export async function DELETE(req: Request) {
 
   db.prepare('DELETE FROM media_assets WHERE id = ?').run(id)
   if (asset.url.startsWith('/uploads/')) {
-    const filePath = path.join(process.cwd(), 'public', asset.url)
+    const filePath = path.join(process.cwd(), 'public', 'uploads', path.basename(asset.url))
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath)
   }
 

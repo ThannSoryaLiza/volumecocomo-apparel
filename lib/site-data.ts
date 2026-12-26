@@ -1,6 +1,6 @@
 export const company = {
-  name: 'VulomeCocomo Apparel Inc.',
-  shortName: 'VulomeCocomo',
+  name: 'VolumeCocomo Apparel Inc.',
+  shortName: 'VolumeCocomo',
   location: '4160 Bandini Bldv., Vernon, CA 90058, USA',
   email: 'info@volumecocomom.com',
   phone: '(323) 881-1830',
@@ -21,7 +21,7 @@ export const navLinks = [
 ]
 
 export type SizeGroup = {
-  name: 'Missy' | 'Petit' | 'Plus'
+  name: 'Missy' | 'Petite' | 'Plus'
   label: string
   range: string
   height: string
@@ -38,8 +38,8 @@ export const sizeGroups: SizeGroup[] = [
       'Our core fit block, graded for the average-height customer with balanced proportions through bust, waist and hip. Missy patterns are the base from which our Petit and Plus blocks are engineered.',
   },
   {
-    name: 'Petit',
-    label: 'Petit',
+    name: 'Petite',
+    label: 'Petite',
     range: 'PP – PXL',
     height: 'Under 5\'4"',
     description:
@@ -291,8 +291,13 @@ export const processSteps = [
     text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
   },
   {
-    title: 'Inspection & Shipping',
-    image: '/images/cap-floor-l1.webp',
+    title: 'Inspection & Packing',
+    image: '/images/shipping.jpg',
     text: 'AQL 2.5 final inspection, metal detection, packing to your retail standards and on-time FOB or CIF shipment from Sihanoukville or Phnom Penh port.',
   },
+  {
+    title: 'Logistic & Shipping',
+    image: '/images/cap-shipping.webp',
+    text: 'On-time FOB or CIF shipment from Sihanoukvile or Phnom Penh port, complete with export customs clearance and container tracking.'
+  }
 ]

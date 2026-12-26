@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { PrintAssetImage } from '@/components/print-asset-image'
 import { useRef } from 'react'
 import { Expand, X } from 'lucide-react'
 
@@ -22,7 +22,7 @@ export function PrintImageViewer({ src, alt, printId }: PrintImageViewerProps) {
           aria-label={`View full-size image for print ${printId}`}
           className="group relative block size-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         >
-          <Image
+          <PrintAssetImage
             src={src}
             alt={alt}
             fill
@@ -49,7 +49,7 @@ export function PrintImageViewer({ src, alt, printId }: PrintImageViewerProps) {
       >
         <div className="relative h-full w-full max-w-7xl">
           <div className="relative size-full">
-            <Image src={src} alt={alt} fill sizes="100vw" className="object-contain" />
+            <PrintAssetImage src={src} alt={alt} fill sizes="100vw" className="object-contain" />
           </div>
           <button
             type="button"

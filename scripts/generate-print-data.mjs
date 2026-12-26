@@ -37,6 +37,8 @@ if (!existsSync(workbookPath)) {
       if (!matchingFile) {
         const currentImageMatch = block.match(/"image":\s+"([^"]+)"/)
         if (currentImageMatch?.[1].startsWith('/images/')) {
+          const currentAssetPath = join(projectRoot, 'public', decodeURIComponent(currentImageMatch[1].slice(1)))
+          if (existsSync(currentAssetPath)) return block
           updatedCount += 1
           return block.replace(/("image":\s+")[^"]*(")/, '$1/placeholder.jpg$2')
         }

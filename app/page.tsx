@@ -10,7 +10,7 @@ import { CtaBand } from '@/components/cta-band'
 const highlights = [
   { value: '1,500+', label: 'Skilled team members' },
   { value: '28', label: 'Dedicated sewing lines' },
-  { value: '1.8M', label: 'Garments per year' },
+  { value: '7M', label: 'Garments per year' },
   { value: '98%', label: 'On-time delivery rate' },
 ]
 
@@ -174,7 +174,7 @@ export default function HomePage() {
               From tech pack to loaded container, under one roof.
             </h2>
           </div>
-          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step, index) => (
               <li
                 key={step.title}
