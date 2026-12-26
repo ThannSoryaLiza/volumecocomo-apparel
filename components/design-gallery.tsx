@@ -222,11 +222,11 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
                 </div>
                 <figcaption className="flex flex-col gap-1 px-1 pt-3">
                   {product.name && (
-                    <p className="font-display text-sm font-medium leading-snug text-foreground sm:text-base">
+                    <p className="font-display text-[10px] font-bold leading-snug text-foreground sm:text-sm">
                       {product.name}
                     </p>
                   )}
-                  <div className="flex flex-col gap-0.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  <div className="flex flex-col gap-0.5 text-[8px] font-bold leading-relaxed text-muted-foreground sm:text-[10px]">
                     <p className="break-words">
                       Style: {product.style} / {product.id}
                     </p>
