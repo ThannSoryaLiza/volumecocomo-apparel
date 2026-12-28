@@ -122,8 +122,8 @@ export default async function ShowroomPage() {
     <>
       <PageHero
         eyebrow="Showroom & partners"
-        title="See the collection. Meet the people behind it."
-        description="Our Phnom Penh showroom presents the full range of tops, dresses, shirts and skirts we develop and manufacture. It is where partnerships begin, and where long-term brand relationships continue to grow season after season."
+        title="Experience our collections. Connect with our manufacturing team."
+        description="Our Phnom Penh showroom showcases our women's apparel capabilities across tops, dresses, shirts and skirts. Explore garment samples, fabric options, construction details and product development possibilities while working directly with our team to turn design concepts into production-ready collections."
         image="/images/showroom2.jpg"
         imageAlt="VulomeCocomo showroom with rails of women’s tops, dresses, shirts and skirts"
       />

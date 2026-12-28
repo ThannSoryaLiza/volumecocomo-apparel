@@ -21304,6 +21304,14 @@ export const initialMediaAssets = [
     "sizeBytes": 237272
   },
   {
+    "filename": "dress-photo-placeholder.svg",
+    "url": "/images/dress-photo-placeholder.svg",
+    "folder": "factory",
+    "altText": "dress photo placeholder",
+    "mimeType": "image/svg+xml",
+    "sizeBytes": 601
+  },
+  {
     "filename": "Dress.webp",
     "url": "/images/Dress.webp",
     "folder": "factory",
@@ -21768,12 +21776,12 @@ export const initialMediaAssets = [
     "sizeBytes": 187602
   },
   {
-    "filename": "size.webp",
-    "url": "/images/size.webp",
+    "filename": "size1.webp",
+    "url": "/images/size1.webp",
     "folder": "factory",
-    "altText": "size",
+    "altText": "size1",
     "mimeType": "image/webp",
-    "sizeBytes": 113824
+    "sizeBytes": 183228
   },
   {
     "filename": "Skirt.webp",

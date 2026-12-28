@@ -12,16 +12,15 @@ export const metadata: Metadata = {
 
 const modes = [
   { icon: Ship, title: 'Sea freight', text: 'FCL and LCL shipments from Sihanoukville Autonomous Port and Phnom Penh Autonomous Port, with weekly sailings to major global hubs.' },
-  { icon: Truck, title: 'Land & sea-air', text: 'Cross-border trucking to regional hubs and sea-air combinations through Singapore or Bangkok to balance speed and cost.' },
+  { icon: Truck, title: 'Land & sea', text: 'Cross-border trucking to regional hubs and sea combinations through Singapore or Bangkok to balance speed and cost.' },
 ]
 
 const transit = [
   { destination: 'Los Angeles, USA', sea: '18 – 22 days', air: '2 – 3 days' },
-  { destination: 'New York, USA', sea: '30 – 35 days', air: '3 – 4 days' },
-  { destination: 'Rotterdam, Netherlands', sea: '26 – 30 days', air: '2 – 3 days' },
-  { destination: 'Felixstowe, UK', sea: '28 – 32 days', air: '2 – 3 days' },
-  { destination: 'Sydney, Australia', sea: '16 – 20 days', air: '2 days' },
-  { destination: 'Tokyo, Japan', sea: '10 – 14 days', air: '1 – 2 days' },
+  { destination: 'China', sea: '30 – 35 days', air: '3 – 4 days' },
+  { destination: 'Vietnam', sea: '26 – 30 days', air: '2 – 3 days' },
+  { destination: 'Sihanouk', sea: '28 – 32 days', air: '2 – 3 days' },
+  { destination: 'Phnom Penh', sea: '16 – 20 days', air: '2 days' },
 ]
 
 const services = [
@@ -143,7 +142,7 @@ export default function LogisticsPage() {
             </ul>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/cap-floor-l1.webp" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/shipping.jpg" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

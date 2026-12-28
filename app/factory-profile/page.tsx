@@ -43,19 +43,19 @@ const milestones = [
 const values = [
   {
     title: 'Precision',
-    text: 'We measure, check and measure again. Consistent fit across every unit and every size group is the standard our reputation is built on.',
+    text: 'We follow approved tech packs, measurement specifications, grading standards and quality control procedures to ensure consistent fit, construction accuracy and product quality across every production run.',
   },
   {
-    title: 'Partnership',
-    text: 'We think like an extension of your product team, sharing ideas to improve cost, construction and timelines rather than simply following orders.',
+    title: 'Manufacturing Partnership',
+    text: 'We collaborate with clients on fabric selection, garment construction, sample development, production efficiency and cost optimization to meet design requirements and delivery targets.',
   },
   {
-    title: 'Respect',
-    text: 'Our people are our capability. Safe workplaces, fair pay, training and clear paths to advancement are non-negotiable.',
+    title: 'People & Development',
+    text: 'We invest in workforce training, technical skills development, workplace safety and professional growth to build a skilled, responsible and sustainable manufacturing team.',
   },
   {
-    title: 'Transparency',
-    text: 'Clear communication, honest timelines and open-book audits. You always know where your order is and how it is being made.',
+    title: 'Production Transparency',
+    text: 'We maintain clear communication, production progress monitoring, quality inspection records and compliance documentation throughout every stage of the manufacturing process.',
   },
 ]
 
@@ -69,29 +69,29 @@ const facilityStats = [
 ]
 
 const equipment = [
-  'Gerber AccuMark CAD pattern and marker making',
-  'Automated multi-ply fabric cutting system',
-  'Fabric inspection and relaxing machines',
-  'Juki and Brother single-needle lockstitch machines',
-  'Overlock, coverstitch and flatlock machines',
+  'Gerber AccuMark CAD systems for pattern engineering and marker optimization',
+  'Automated multi-ply spreading and cutting systems',
+  '4-point fabric inspection and tension-free relaxing machines',
+  'Juki and Brother single-needle lockstitch production machines',
+  'Industrial overlock, coverstitch and flatlock seamers',
   'Programmable buttonhole, button-attach and bartack units',
-  'Smocking, shirring and elastic attachment machines',
-  'Steam tunnel finishing and vacuum pressing tables',
-  'Needle-detection and metal-detection conveyors',
+  'Dedicated smocking, shirring, and elastic-metering machines',
+  'Steam tunnel finishers and heated vacuum pressing tables',
+  'Conveyorized needle-detection and metal-detection units',
 ]
 
 const serviceModels = [
   {
     title: 'Full package (FOB)',
-    text: 'We source and manage all fabrics and trims, develop samples, produce, inspect and ship. You approve; we handle the rest.',
+    text: 'We manage fabric and trim sourcing, sampling, production, quality inspection, and export shipping.',
   },
   {
     title: 'Cut, make & trim (CMT)',
-    text: 'You supply fabric and trims, while we handle cutting, sewing, finishing and packing to your specifications.',
+    text: 'You supply fabrics and trims; we handle cutting, sewing, finishing, and packing to your specifications.',
   },
   {
     title: 'Private label development',
-    text: 'Starting from mood boards or reference garments, our design team builds a cohesive collection with tech packs ready for production.',
+    text: 'From mood boards and reference garments to technical packs, samples, and production-ready collections.',
   },
 ]
 
@@ -124,11 +124,11 @@ export default function FactoryProfilePage() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
         <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Our story" title="Rooted in craft. Built to last" />
+          <SectionHeading eyebrow="Our story" title="Vertical execution. Engineered for scale" />
           <p className="leading-relaxed text-muted-foreground">
-                Volumecocomo Apparel (Cambodia) Inc. is a full-service garment manufacturer, wholesaler, and exporter headquartered in Trapeang Thloeung Village, Sangkat Choamchao, Khan Pou Senchey, Phnom Penh. Operating a vertically integrated supply chain, the company manages end-to-end production—from design research, product development, and fabric sourcing to manufacturing and quality control—supported by fully staffed offices in New York, Los Angeles, China, Korea, and Cambodia.
+                Volumecocomo Apparel (Cambodia) Inc. is a full service garment manufacturer, wholesaler and exporter headquartered in Trapeang Thloeung Village, Sangkat Choamchao, Khan Pou Senchey, Phnom Penh. Operating a vertically integrated supply chain, we control every stage from design research, tech pack development and material sourcing to bulk production and quality assurance supported by dedicated offices in New York, Los Angeles, China, Korea and Cambodia.
           </p>
-          <p className="leading-relaxed text-muted-foreground">Built for large-volume, quick-turn production and replenishment cycles, the company primarily exports via sea freight to international fashion brands through Los Angeles and Long Beach, California. Its core product lines span women's, men's, and children's apparel, featuring knitted garments such as ladies' tops, dresses, jumpsuits, tees, pullovers, and cardigans, alongside woven corporate wear, cotton and synthetic dresses, and custom readymade clothing.</p>
+          <p className="leading-relaxed text-muted-foreground">Structured for high volume, rapid turnaround production and ongoing replenishment programs, we export primarily via ocean freight to global fashion retailers through the ports of Los Angeles and Long Beach, California. Our core production covers women's, men's, and children's categories spanning knit programs (tops, dresses, jumpsuits, tees, pullovers and cardigans) alongside woven corporate wear, cotton and synthetic dresses and custom ready to wear lines. </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="group relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg">
@@ -147,8 +147,8 @@ export default function FactoryProfilePage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
           <SectionHeading
             eyebrow="Production capabilities"
-            title="From first pattern to final carton."
-            description="Every order follows a documented process with clear approval points, keeping your team informed from development through shipment."
+            title="Controlled milestones. Zero guesswork from CAD to cargo."
+            description="Every program runs on a documented critical path with formal sign off gates at each stage giving your team full visibility over approvals, inline quality checks and delivery readiness from initial development through final shipment."
           />
           <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step, index) => (
@@ -175,9 +175,9 @@ export default function FactoryProfilePage() {
 
       <section className="mx-auto flex max-w-7xl flex-col gap-12 px-5 py-24 lg:px-8">
         <SectionHeading
-          eyebrow="Machinery & technology"
-          title="Well-equipped for precision and consistency."
-          description="Our in-house technical team maintains equipment on a preventive schedule to reduce downtime and protect delivery dates."
+          eyebrow="MACHINERY & TECHNOLOGY"
+          title="Maintained for uptime. Calibrated for spec accuracy."
+          description="Our dedicated in-house engineering team executes scheduled preventive maintenance across all cutting, sewing, and finishing machinery minimizing unplanned downtime, keeping stitch and measurement tolerances locked in and safeguarding ex factory delivery dates."
           align="center"
         />
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
@@ -227,8 +227,8 @@ export default function FactoryProfilePage() {
 
       <section className="bg-secondary py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
-          <SectionHeading eyebrow="Mission & values" title="What guides every garment we make." align="center"
-            description="Our mission is to be the most reliable women’s wear manufacturing partner in Southeast Asia, delivering exceptional fit for every body while creating meaningful careers in Cambodia." />
+          <SectionHeading eyebrow="Mission & values" title="Engineering quality, consistency and trust into every garment." align="center"
+            description="Our mission is to be a trusted women's apparel manufacturing partner in Southeast Asia, delivering precision garment construction, consistent product quality and production reliability while developing skilled manufacturing talent in Cambodia." />
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((value) => (
               <li key={value.title} className="group flex flex-col gap-3 rounded-lg bg-card p-7 transition duration-200 ease-out hover:-translate-y-1 hover:shadow-lg">

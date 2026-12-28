@@ -120,8 +120,8 @@ export default function CompliancePage() {
     <>
       <PageHero
         eyebrow="Quality & compliance"
-        title="Quality is measured at every step, not just at the end."
-        description="Our quality system is designed to prevent defects rather than find them. Combined with audited, responsible production, it gives our partners confidence in every shipment."
+        title="Quality control integrated throughout every stage of production."
+        description="Our quality management process focuses on defect prevention through material inspection, in-line production checks and final garment inspection. Combined with responsible manufacturing practices, workplace safety standards and compliance monitoring, we maintain consistent product quality and production accountability from raw materials to final shipment."
         image="/images/compliance-hero.webp"
         imageAlt="Quality team inspecting and measuring garments on mannequins"
       />

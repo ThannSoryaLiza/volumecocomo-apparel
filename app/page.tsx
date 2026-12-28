@@ -20,23 +20,23 @@ const highlights = [
 const reasons = [
   {
     title: 'U.S. Design & Distribution, Direct Factory Execution',
-    text: 'Work directly with our New York showroom and Los Angeles headquarters while leveraging our owned Phnom Penh manufacturing facility giving you seamless communication, faster approvals and single-source accountability without middleman markups.',
+    text: 'Coordinate directly with our New York showroom and Los Angeles headquarters alongside our owned Phnom Penh facility streamlining tech pack communication, accelerating sample approvals and ensuring single-source accountability without intermediary markups.',
   },
   {
     title: '30 Years of Proven Retail Reliability',
-    text: 'Backed by three decades of apparel heritage since 1996 and over 1,400 containers shipped to major U.S. retail buyers, we understand strict compliance, retail ready packaging and on-time delivery windows.',
+    text: 'Backed by three decades of manufacturing heritage since 1996 and over 1,400 containers shipped to major U.S. retail accounts, we execute to strict compliance standards, retail-ready packing specs and firm delivery windows.',
   },
   {
     title: 'Specialized Women\'s Wear Expertise',
-    text: 'From polyester/spandex knit tops and dresses to structured woven styles across Missy, Petite and Plus size groups, our lines and in-house pattern makers are built specifically for women\'s fashion programs.',
+    text: ' From polyester/spandex knit tops and dresses to structured woven programs across Missy, Petite and Plus size architectures, our dedicated lines and in-house pattern makers are built exclusively for women\'s apparel production. ',
   },
   {
     title: 'End-to-End In-House Control',
-    text: 'With over 200 skilled team members in Phnom Penh managing pattern making, sample development, material purchasing, automated cutting, sewing and AQL 2.5 quality control under one system, we protect consistency from first sample to final shipment.',
+    text: 'Over 200 specialists in Phnom Penh manage CAD pattern making, sampling, material sourcing, automated cutting, sewing and AQL 2.5 inspection under one unified workflow maintaining spec consistency from first prototype to final shipment.',
   },
   {
     title: 'Strategic Cambodia Sourcing & Flexible Logistics',
-    text: 'Benefit from Cambodia\'s competitive manufacturing landscape, experienced garment workforce, and multi-port export routing via Sihanoukville, Phnom Penh or Vietnam directly to California.',
+    text: 'Leverage Cambodia\'s competitive manufacturing base, skilled garment workforce and multi-port export routing through Sihanoukville, Phnom Penh, or Vietnam for direct ocean freight to California. ',
   }
 ]
 
@@ -84,11 +84,10 @@ export default async function HomePage() {
             Women’s wear manufacturer · Phnom Penh, Cambodia
           </p>
           <h1 className="rise max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-balance md:text-7xl [animation-delay:100ms]">
-            Every size, sewn with the same precision.
+            Engineered fit. Uniform precision across every size.
           </h1>
           <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
-            VolumeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
-            and graded across Missy, Petite and Plus size groups from first sample to final shipment.
+            VolumeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for global brands and retailers built on dedicated fit blocks with precision pattern grading across Missy, Petite and Plus ranges, from first prototype to final shipment.
           </p>
           <div className="rise flex flex-col gap-3 sm:flex-row [animation-delay:300ms]">
             <Link
@@ -126,14 +125,10 @@ export default async function HomePage() {
             title="A Cambodian factory built for international women’s wear programs."
           />
           <p className="leading-relaxed text-muted-foreground">
-            Backed by 30 years of apparel heritage since 1996, Cocovol Apparel (Cambodia) Inc. connects skilled local craftsmanship in 
-            Phnom Penh with global retail demand. Working side by side with our Los Angeles headquarters at VolumeCocomo Apparel Inc.
-            We bridge U.S. fashion development with scalable, high precision garment manufacturing.
+          Backed by 30 years of garment manufacturing heritage since 1996, Cocovol Apparel (Cambodia) Inc. aligns skilled Phnom Penh production with international retail specifications. Operating directly with our Los Angeles headquarters at VolumeCocomo Apparel Inc. We link U.S. product development to precision-controlled, high-volume apparel production.
           </p>
           <p className="leading-relaxed text-muted-foreground">
-            Powered by over 200 dedicated team members and unified in house operations including pattern making, sample development, 
-            material sourcing and export logistics we turn seasonal concepts into dependable, full-scale knit and woven programs built on speed, 
-            consistency and trust.
+          Supported by over 200 team members and integrated in-house workflows including CAD pattern engineering, pre-production sampling, fabric and trim sourcing, inline quality control and export logistics, we execute seasonal tech packs into standardized knit and woven programs built for spec accuracy, consistent grading and on-time shipment. 
           </p>
           <Link href="/factory-profile" className="inline-flex items-center gap-2 font-semibold text-primary hover:gap-3 transition-all">
             Read our story <ArrowRight className="size-4" aria-hidden="true" />
@@ -159,7 +154,7 @@ export default async function HomePage() {
             <SectionHeading
               eyebrow="What we make"
               title="Four categories. Developed in depth."
-              description="Each category runs on dedicated lines with specialist operators, so your styles benefit from experience built over hundreds of programs."
+              description=" Each category is assigned to dedicated production lines staffed by category specific operators, ensuring consistent construction and line efficiency validated across hundreds of bulk programs"
             />
             <Link href="/products" className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary">
               All products <ArrowRight className="size-4" aria-hidden="true" />

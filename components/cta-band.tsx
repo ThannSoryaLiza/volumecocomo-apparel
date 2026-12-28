@@ -15,16 +15,14 @@ export function CtaBand() {
         />
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-16 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
           <div className="flex max-w-2xl flex-col gap-4">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Start a program</p>
+            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Start with program</p>
             <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-balance sm:text-2xl lg:text-3xl">
-              Send us your tech pack. We will return a
+              Send your tech pack.
               <br className="hidden lg:block" />
-              {' '}costed sample plan within three working days.
+              {' '}Get a cost sample plan in three working days. 
             </h2>
             <p className="leading-relaxed text-primary-foreground/80">
-              Share your tech pack, reference sample or target price. We’ll respond with transparent
-              costing, fabric and trim options, and a tailored timeline—with direct support from our
-              New York, Los Angeles and Phnom Penh teams.
+              Provide your spec sheet, physical reference, or target price. We return a transparent cost breakdown, vetted fabric and trim alternatives and a tailored critical path backed by direct coordination across New York, Los Angeles and Phnom Penh. 
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">

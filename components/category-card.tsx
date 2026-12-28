@@ -46,8 +46,7 @@ export function CategoryCard({
             <div className="mt-2 border-t pt-3 text-xs leading-relaxed text-muted-foreground">
               <p><span className="font-semibold text-foreground">Style:</span> <span className="font-mono">{productStyle}</span></p>
               <p><span className="font-semibold text-foreground">Product ID:</span> <span className="font-mono">{productId}</span></p>
-              {registerNo && <p><span className="font-semibold text-foreground">Register no.:</span> <span className="font-mono">{registerNo}</span></p>}
-              {printId && <p><span className="font-semibold text-foreground">Print no.:</span> <span className="font-mono">{printId}</span></p>}
+              {registerNo && <p><span className="font-semibold text-foreground">ID:</span> <span className="font-mono">{registerNo}</span></p>}
               </div>
         )}
       </div>

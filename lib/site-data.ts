@@ -1,7 +1,7 @@
 export const company = {
   name: 'VolumeCocomo Apparel Inc.',
   shortName: 'VolumeCocomo',
-  location: '4160 Bandini Bldv., Vernon, CA 90058, USA',
+  location: '4160 Bandini Blvd., Vernon, CA 90058, USA',
   email: 'info@volumecocomom.com',
   phone: '(323) 881-1830',
   emails: ['info@volumecocomom.com'],
@@ -35,7 +35,7 @@ export const sizeGroups: SizeGroup[] = [
     range: 'XS – XXXL',
     height: '5\'4" – 5\'8"',
     description:
-      'Our core fit block, graded for the average-height customer with balanced proportions through bust, waist and hip. Missy patterns are the base from which our Petite and Plus blocks are engineered.',
+      'Our primary base block, engineered for standard height proportions with balanced grading through the bust, waist and hip. Serves as the foundational spec architecture from which our Petit and Plus patterns are developed.',
   },
   {
     name: 'Petite',
@@ -43,7 +43,7 @@ export const sizeGroups: SizeGroup[] = [
     range: 'PP – PXL',
     height: 'Under 5\'4"',
     description:
-      'Re-proportioned, not just shortened. Shoulder width, armhole depth, rise, sleeve length and hem are all re-balanced so the garment fits a shorter frame exactly as the designer intended.',
+      'Built on recalculated vertical and horizontal tolerances rather than a shortened hem. Shoulder slope, armhole depth, waistline placement, sleeve length, and rise are individually recalibrated to preserve garment balance on a shorter frame.',
   },
   {
     name: 'Plus',
@@ -51,7 +51,7 @@ export const sizeGroups: SizeGroup[] = [
     range: '0X – 7X',
     height: 'All heights',
     description:
-      'Developed on dedicated plus-size fit forms and live fit models. We adjust bust and hip ease, upper-arm volume, and closure placement to deliver comfort and a confident silhouette.',
+      'Constructed on dedicated plus size fit forms and validated on live fit models. Bust and hip ease, bicep clearance and closure placement are specifically re-engineered for mobility, drape and consistent silhouette integrity across extended sizes. ',
   },
 ]
 
@@ -273,22 +273,22 @@ export const processSteps = [
   {
     title: 'Design & Development',
     image: '/images/cap-design.webp',
-    text: 'We review your tech pack, reference samples or sketches, recommend fabrics and trims, and create first patterns using CAD pattern systems for every size group.',
+    text: 'We audit your tech packs, reference garments or flat sketches advising on fabrications, trims and construction methods,before drafting initial base patterns on CAD systems across every size group.',
   },
   {
     title: 'Sampling & Fit',
     image: '/images/cutting.webp',
-    text: 'Proto, fit, size-set and pre-production samples are produced in our in-house sample room and fit on live Missy, Petite and Plus models.',
+    text: 'Prototype, fit, size-set and pre-production (PP) samples are sewn in our dedicated in-house sample room and evaluated on live Missy, Petite and Plus fit models to lock in specs prior to bulk approval.',
   },
   {
     title: 'Fabric & Cutting',
     image: '/images/cutting3.webp',
-    text: 'Fabrics are inspected on the four-point system, relaxed, and cut using computerized markers and automated cutting for precision and yield.',
+    text: ' Incoming piece goods undergo 4 point inspection and controlled relaxation before computerized marker planning and automated cutting maximizing fabric utilization, grainline accuracy and cut-panel consistency.',
   },
   {
     title: 'Sewing & Finishing',
     image: '/images/cap-sewing.webp',
-    text: 'Dedicated lines by category, with inline QC at critical operations, followed by trimming, pressing and final finishing.',
+    text: ' Dedicated production lines organized by garment category with inline quality checkpoints at critical sewing operations followed by controlled thread trimming, steam pressing and garment finishing to spec.',
   },
   {
     title: 'Inspection & Packing',
@@ -298,6 +298,6 @@ export const processSteps = [
   {
     title: 'Logistic & Shipping',
     image: '/images/cap-shipping.webp',
-    text: 'On-time FOB or CIF shipment from Sihanoukvile or Phnom Penh port, complete with export customs clearance and container tracking.'
+    text: 'Scheduled FOB or CIF ocean dispatch through Sihanoukville or Phnom Penh port, managed with full export customs clearance, shipping documentation and live container tracking.'
   }
 ]
