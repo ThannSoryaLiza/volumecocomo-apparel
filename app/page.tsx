@@ -6,6 +6,9 @@ import { SectionHeading } from '@/components/page-hero'
 import { CategoryCard } from '@/components/category-card'
 import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
+import { productCatalogCategories } from '@/lib/product-catalog'
+import { getActualDresses } from '@/lib/actual-dresses'
+import { printDesigns } from '@/lib/print-data'
 
 const highlights = [
   { value: '1,500+', label: 'Skilled team members' },
@@ -37,7 +40,33 @@ const reasons = [
   }
 ]
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic'
+
+export default async function HomePage() {
+  const actualDresses = await getActualDresses().catch((error) => {
+    console.error('Could not load homepage dress images:', error)
+    return []
+  })
+  const topSample = productCatalogCategories.find((category) => category.slug === 'tops')?.products.find((product) => product.frontImage)
+  const dressSample = actualDresses.find((dress) => dress.local_image)
+  const registeredPrints = new Set(printDesigns.map((print) => print.printId.trim().toUpperCase()))
+  const categorySamples: Record<string, { image?: string; style?: string; id?: string; registerNo?: string; printId?: string }> = {
+    tops: topSample ? {
+      image: topSample.frontImage,
+      style: topSample.style,
+      id: topSample.id,
+      registerNo: topSample.registerNo,
+      printId: topSample.printIds?.find((printId) => registeredPrints.has(printId.trim().toUpperCase())),
+    } : {},
+    dresses: dressSample ? {
+      image: dressSample.local_image ?? undefined,
+      style: dressSample.style,
+      id: dressSample.cutno,
+      registerNo: dressSample.RegisterNo ?? undefined,
+      printId: dressSample.printno && registeredPrints.has(dressSample.printno.trim().toUpperCase()) ? dressSample.printno.trim() : undefined,
+    } : {},
+  }
+
   return (
     <>
       <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
@@ -58,7 +87,7 @@ export default function HomePage() {
             Every size, sewn with the same precision.
           </h1>
           <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
-            VolumenCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
+            VolumeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for international brands and retailers, engineered
             and graded across Missy, Petite and Plus size groups from first sample to final shipment.
           </p>
           <div className="rise flex flex-col gap-3 sm:flex-row [animation-delay:300ms]">
@@ -141,7 +170,11 @@ export default function HomePage() {
               <CategoryCard
                 key={category.slug}
                 category={category}
-                image={category.slug === 'dresses' ? '/images/dress5.webp' : category.image}
+                image={categorySamples[category.slug]?.image}
+                productStyle={categorySamples[category.slug]?.style}
+                productId={categorySamples[category.slug]?.id}
+                registerNo={categorySamples[category.slug]?.registerNo}
+                printId={categorySamples[category.slug]?.printId}
               />
             ))}
           </div>
@@ -154,10 +187,10 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Size groups"
               title="Three fit blocks, one consistent standard."
-              description="Every category we produce is available in Missy, Petit and Plus. Each group is developed on its own block, not simply scaled up or down."
+              description="Every category we produce is available in Missy, Petite and Plus. Each group is developed on its own block, not simply scaled up or down."
             />
             <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
-              <Image src="/images/size.webp" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+              <Image src="/images/size1.webp" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
             </div>
           </div>
           <div className="flex flex-col justify-end lg:col-span-3">

@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
             <div>
               <p className="font-display text-lg font-bold tracking-tight text-foreground">VolumeCocomo</p>
               <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                VolumenCocomo Apparel Inc. · Admin Portal
+                VolumeCocomo Apparel Inc. · Admin Portal
               </p>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function AdminLoginPage() {
         </p>
       </div>
       <div className="py-4 text-center text-xs text-muted-foreground">
-        VolumenCocomo Apparel Inc. · Phnom Penh Special Economic Zone, Cambodia
+        VolumeCocomo Apparel Inc. · Phnom Penh Special Economic Zone, Cambodia
       </div>
     </div>
   )

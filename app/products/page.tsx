@@ -9,19 +9,80 @@ import { SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
 import { DesignGallery } from '@/components/design-gallery'
+import { getActualDresses } from '@/lib/actual-dresses'
+import type { ProductCatalogCategory, ProductItem } from '@/lib/product-catalog'
 
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'Women’s tops, dresses, shirts and skirts manufactured in Cambodia, each available in Missy, Petit and Plus size groups.',
+    'Women’s tops, dresses, shirts and skirts manufactured in Cambodia, each available in Missy, Petite and Plus size groups.',
 }
 
-export default function ProductsPage() {
+export const dynamic = 'force-dynamic'
+
+const dressCopyByColor: Record<string, { name: string; description: string }> = {
+  'BPNK-BLTHCRM': {
+    name: 'Pink & Neutral Dress',
+    description: 'Pink and neutral tones create a versatile color story for this dress style.',
+  },
+  'NAVY-LILTE': {
+    name: 'Navy & Lilac Dress',
+    description: 'A deep navy base with lilac accents gives this style a composed, easy-to-coordinate look.',
+  },
+  'CREAM-FUSRUS': {
+    name: 'Cream, Fuchsia & Rust Dress',
+    description: 'Cream balances vivid fuchsia and warm rust tones for a confident color story.',
+  },
+  'WHITE-BLACK': {
+    name: 'Black & White Dress',
+    description: 'A crisp black and white palette keeps this style clean and versatile.',
+  },
+  'BLACK-SVILLA': {
+    name: 'Black Contrast Dress',
+    description: 'A dark palette with a contrasting accent gives this dress style a refined finish.',
+  },
+}
+
+export default async function ProductsPage() {
+  let dressLoadError = false
+  const actualDresses = await getActualDresses().catch((error) => {
+    console.error('Could not load dress products from DevDB:', error)
+    dressLoadError = true
+    return []
+  })
+  const dressProducts: ProductItem[] = actualDresses.flatMap((dress) => {
+    if (!dress.printno) return []
+    const id = [dress.cutno, dress.style, dress.color].map((value) => value.trim()).join('-')
+    const copy = dressCopyByColor[dress.color.trim().toUpperCase()] ?? {
+      name: `${dress.category.trim() || 'Dress'} ${dress.cutno.trim()}`,
+      description: `An original dress style in ${dress.color.trim()}, shown with its matching model views.`,
+    }
+    return [{
+      id,
+      name: copy.name,
+      description: copy.description,
+      style: dress.style.trim(),
+      color: dress.color.trim(),
+      printNo: dress.printno.trim(),
+      printIds: [dress.printno.trim()],
+      registerNo: dress.RegisterNo?.trim() || undefined,
+      category: 'Dress',
+      categorySlug: 'dresses',
+      frontImage: dress.local_image ?? '/images/dress-photo-placeholder.svg',
+      views: dress.local_images.length
+        ? dress.local_images
+        : [{ label: 'Front', src: '/images/dress-photo-placeholder.svg' }],
+    }]
+  })
+  dressProducts.sort((a, b) => Number(b.frontImage !== '/images/dress-photo-placeholder.svg') - Number(a.frontImage !== '/images/dress-photo-placeholder.svg'))
+  const galleryCategories: ProductCatalogCategory[] = productCatalogCategories.map((category) =>
+    category.slug === 'dresses' ? { ...category, products: [...category.products, ...dressProducts] } : category,
+  )
   const sampleCount = products.filter(
     (product) => product.style && product.color && product.registerNo && product.printIds?.length,
   ).length
   const catalogPrintIds = new Set(
-    products.flatMap((product) => product.printIds ?? []).map((printId) => printId.trim().toUpperCase()),
+    galleryCategories.flatMap((category) => category.products.flatMap((product) => product.printIds ?? [])).map((printId) => printId.trim().toUpperCase()),
   )
   const registeredPrintIds = [
     ...new Set(
@@ -46,7 +107,7 @@ export default function ProductsPage() {
               <span className="block text-accent">every collection.</span>
             </h1>
             <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/80 text-pretty [animation-delay:200ms]">
-              Discover tops, shirts, dresses and skirts for Missy, Petit and Plus—developed with considered design,
+              Discover tops, shirts, dresses and skirts for Missy, Petite and Plus—developed with considered design,
               dependable construction and fit expertise from sample through production.
             </p>
 
@@ -120,7 +181,12 @@ export default function ProductsPage() {
         <div className="stitch-border" aria-hidden="true" />
       </section>
 
-      <DesignGallery categories={productCatalogCategories} registeredPrintIds={registeredPrintIds} />
+      {dressLoadError && (
+        <p role="alert" className="mx-auto max-w-7xl px-5 pt-8 text-sm text-destructive lg:px-8">
+          Dress data could not connect to DevDB. Check the SQL Server or VPN connection, then refresh this page.
+        </p>
+      )}
+      <DesignGallery categories={galleryCategories} registeredPrintIds={registeredPrintIds} />
 
       <section className="bg-secondary py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">

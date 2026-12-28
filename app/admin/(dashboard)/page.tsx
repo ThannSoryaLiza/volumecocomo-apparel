@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
         <div>
           <h2 className="font-display text-lg font-bold text-foreground">Operations Overview</h2>
           <p className="text-sm text-muted-foreground">
-            Manage VolumenCocomo Apparel Inc. content, catalog, shipments, and buyer inquiries.
+            Manage VolumeCocomo Apparel Inc. content, catalog, shipments, and buyer inquiries.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">

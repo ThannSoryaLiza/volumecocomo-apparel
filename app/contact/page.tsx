@@ -7,7 +7,7 @@ import { InquiryForm } from '@/components/inquiry-form'
 
 export const metadata: Metadata = {
   title: 'Contact & Request a Quote',
-  description: 'Contact VolumenCocomo Apparel Inc. to request a quote for women’s tops, dresses, shirts and skirts made in Cambodia.',
+  description: 'Contact VolumeCocomo Apparel Inc. to request a quote for women’s tops, dresses, shirts and skirts made in Cambodia.',
 }
 
 const details = [

@@ -5,11 +5,11 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: {
-    default: 'VolumenCocomo Apparel Inc. | Women’s Garment Manufacturer in Cambodia',
-    template: '%s | VolumenCocomo Apparel Inc.',
+    default: 'VolumeCocomo Apparel Inc. | Women’s Garment Manufacturer in Cambodia',
+    template: '%s | VolumeCocomo Apparel Inc.',
   },
   description:
-    'VolumenCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petite and Plus sizes for international brands and retailers.',
+    'VolumeCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petite and Plus sizes for international brands and retailers.',
   generator: 'v0.app',
   icons: {
     icon: [{ url: '/images/logo.jpg', type: 'image/jpeg' }],

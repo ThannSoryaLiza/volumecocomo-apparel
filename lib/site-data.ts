@@ -35,7 +35,7 @@ export const sizeGroups: SizeGroup[] = [
     range: 'XS – XXXL',
     height: '5\'4" – 5\'8"',
     description:
-      'Our core fit block, graded for the average-height customer with balanced proportions through bust, waist and hip. Missy patterns are the base from which our Petit and Plus blocks are engineered.',
+      'Our core fit block, graded for the average-height customer with balanced proportions through bust, waist and hip. Missy patterns are the base from which our Petite and Plus blocks are engineered.',
   },
   {
     name: 'Petite',
@@ -74,7 +74,7 @@ export const categories: Category[] = [
   {
     slug: 'tops',
     name: 'Tops',
-    tagline: 'Blouses, knit tees, camisoles and layering pieces',
+    tagline: 'Knit tees, woven blouses, camisoles and layering styles developed for consistent fit grading and repeatable bulk production.',
     image: '/images/tops4.webp',
     detailImage: '/images/tops4.webp',
     summary:
@@ -108,7 +108,7 @@ export const categories: Category[] = [
   {
     slug: 'dresses',
     name: 'Dresses',
-    tagline: 'Day, occasion, maxi, midi and knit dresses',
+    tagline: 'Day, occasion, maxi, midi and knit constructions balanced for fit, drape and reliable size grading.',
     image: '/images/Dress.webp',
     detailImage: '/images/Dress.webp',
     summary:
@@ -145,14 +145,14 @@ export const categories: Category[] = [
   {
     slug: 'shirts',
     name: 'Shirts',
-    tagline: 'Button-downs, camp collars, oversized and tunic shirts',
+    tagline: 'Woven button-downs, camp collars, oversized and tunic styles with attention to collar, placket and seam consistency.',
     image: '/images/Shirt.webp',
     detailImage: '/images/Shirt.webp',
     summary:
       'Precisely tailored women’s woven shirts, where clean collars, straight plackets and intricate neckline trims define the quality.',
     description: [
       'A great shirt is judged in the details: a collar that rolls cleanly, a placket that lies flat, cuffs that close neatly and stripes or checks that match across every seam. Our shirt lines are equipped with automatic collar-turning, buttonhole and button-sewing machines, and operated by specialists who sew shirts every day, so the finish is consistent from the first piece to the ten-thousandth.',
-      'From classic button-down shirts and relaxed camp collar styles to embroidered peasant tunics and popover blouses, our Phnom Penh woven lines are built for consistency at scale. Each style is graded across dedicated Missy, Petit and Plus blocks, adjusting shoulder width, sleeve length, bust ease and button spacing per size group to prevent gaping and preserve the designer’s intended silhouette.',
+      'From classic button-down shirts and relaxed camp collar styles to embroidered peasant tunics and popover blouses, our Phnom Penh woven lines are built for consistency at scale. Each style is graded across dedicated Missy, Petite and Plus blocks, adjusting shoulder width, sleeve length, bust ease and button spacing per size group to prevent gaping and preserve the designer’s intended silhouette.',
     ],
     styles: [
       'Classic button-down and tailored shirts',
@@ -182,14 +182,14 @@ export const categories: Category[] = [
   {
     slug: 'skirts',
     name: 'Skirts',
-    tagline: 'Pleated, A-line, wrap, maxi and pencil skirts',
+    tagline: 'Pleated, A-line, wrap, maxi and pencil silhouettes balanced for waist fit, movement and hem consistency.',
     image: '/images/Skirt.webp',
     detailImage: '/images/Skirt.webp',
     summary:
       'Skirts engineered for fluid movement and clean drape, from crisp sunray pleats and tailored pencil silhouettes to tiered, pull-on maxis.',
     description: [
       'Skirts look simple, but the difference between an average skirt and a great one is in the waistband, the hem and the way the fabric hangs. Our team pays close attention to waistband construction, interfacing selection and hem finishing so that each skirt sits correctly on the body and keeps its shape after washing.',
-      'Operating out of our Phnom Penh facility with regional pleating specialists and in-house tiering, smocking and bias cutting capabilities, we produce both knit and woven skirts for major U.S. retail programs. Every silhouette is graded across dedicated Missy, Petit and Plus size blocks, calibrating sweep, hip ease and proportional hem lengths so a midi or maxi hits properly on every customer.',
+      'Operating out of our Phnom Penh facility with regional pleating specialists and in-house tiering, smocking and bias cutting capabilities, we produce both knit and woven skirts for major U.S. retail programs. Every silhouette is graded across dedicated Missy, Petite and Plus size blocks, calibrating sweep, hip ease and proportional hem lengths so a midi or maxi hits properly on every customer.',
     ],
     styles: [
       'Pleated midi and accordion skirts',

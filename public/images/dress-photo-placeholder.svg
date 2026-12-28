@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title">
+  <title id="title">Dress photo not matched</title>
+  <rect width="600" height="800" fill="#f4f1ed" />
+  <path d="M240 210c18 22 35 32 60 32s42-10 60-32l47 38 73 312H120l73-312 47-38Z" fill="#ded8d0" stroke="#8b8178" stroke-width="8" stroke-linejoin="round" />
+  <path d="m240 210 24 58h72l24-58M300 268v292" fill="none" stroke="#8b8178" stroke-width="8" />
+  <text x="300" y="660" text-anchor="middle" fill="#645c55" font-family="Arial, sans-serif" font-size="27">No matching local photo</text>
+</svg>

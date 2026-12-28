@@ -88,7 +88,7 @@ export default function AdminMediaPage() {
         <div>
           <h2 className="font-display text-xl font-bold">Media Library</h2>
           <p className="text-sm text-muted-foreground">
-            Upload, organize, replace, and manage images used across VolumenCocomo Apparel Inc.
+            Upload, organize, replace, and manage images used across VolumeCocomo Apparel Inc.
           </p>
         </div>
 

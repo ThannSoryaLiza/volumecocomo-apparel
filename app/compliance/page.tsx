@@ -8,7 +8,7 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Compliance',
   description:
-    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VolumenCocomo Apparel.',
+    'Inline and final AQL inspection, measurement control for Missy, Petite and Plus sizes, and responsible, audited production at VolumeCocomo Apparel.',
 }
 
 const checkpoints: Checkpoint[] = [

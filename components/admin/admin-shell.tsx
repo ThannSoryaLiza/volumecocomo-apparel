@@ -198,7 +198,7 @@ export function AdminShell({ user, children }: { user: AdminUser; children: Reac
             </button>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                VolumenCocomo Apparel Inc.
+                VolumeCocomo Apparel Inc.
               </p>
               <h1 className="font-display text-base font-bold text-foreground sm:text-lg">
                 {activeItem?.label || 'Admin Dashboard'}

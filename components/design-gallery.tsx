@@ -20,6 +20,68 @@ function hasCompleteProductDetails(product: ProductItem) {
   )
 }
 
+function ProductCard({
+  product,
+  category,
+  matchingPrintIds,
+  onSelect,
+}: {
+  product: ProductItem
+  category: ProductCatalogCategory
+  matchingPrintIds: string[]
+  onSelect: (product: ProductItem) => void
+}) {
+  const displayId = product.category === 'Dress' ? product.id.split('-')[0] : product.id
+
+  return (
+    <figure className="group min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-xl border bg-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+        <button
+          type="button"
+          onClick={() => onSelect(product)}
+          aria-label={`View garment ${product.id}${product.name ? ` ${product.name}` : ''} details and all views`}
+          className="absolute inset-0 size-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <Image
+            src={product.frontImage}
+            alt={`${category.singular} garment ${product.id}${product.name ? ` - ${product.name}` : ''} front view`}
+            fill
+            sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 48vw"
+            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          <span className="absolute left-2.5 top-2.5 rounded-full border bg-background/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground">
+            {product.views.length} views
+          </span>
+          <span className="absolute bottom-3 right-3 flex size-8 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 shadow transition-all group-hover:translate-y-0 group-hover:opacity-100">
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+        </button>
+      </div>
+      <figcaption className="flex flex-col gap-1 px-1 pt-3">
+        {product.name && (
+          <p className="font-display text-[10px] font-bold leading-snug text-foreground sm:text-sm">
+            {product.name}
+          </p>
+        )}
+        <div className="flex flex-col gap-0.5 text-[8px] font-bold leading-relaxed text-muted-foreground sm:text-[10px]">
+          <p className="break-words">Style: {product.style} / {displayId}</p>
+          <p className="break-words">COLOR: {product.color}</p>
+          <p className="mt-1.5 break-words">ID : {product.registerNo}</p>
+        </div>
+        {matchingPrintIds.map((printId) => (
+          <Link
+            key={printId}
+            href={`/print/${encodeURIComponent(printId)}`}
+            className="mt-2 inline-flex w-fit items-center gap-1 rounded-md border border-primary/20 bg-primary/5 px-2 py-1.5 text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
+          >
+            View registered print <ArrowUpRight className="size-3" aria-hidden="true" />
+          </Link>
+        ))}
+      </figcaption>
+    </figure>
+  )
+}
+
 function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalogCategory; registeredPrintIds: string[] }) {
   const registeredPrintIdMap = new Map(
     registeredPrintIds.map((printId) => [printId.trim().toUpperCase(), printId.trim()]),
@@ -191,61 +253,7 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
           className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
         >
           {visibleProducts.map((product) => {
-            const matchingPrintIds = getRegisteredPrintIds(product)
-
-            return (
-              <figure
-                key={product.id}
-                className="group min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]"
-              >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-xl border bg-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                  <button
-                    type="button"
-                    onClick={() => openProduct(product)}
-                    aria-label={`View garment ${product.id}${product.name ? ` ${product.name}` : ''} details and all views`}
-                    className="absolute inset-0 size-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  >
-                    <Image
-                      src={product.frontImage}
-                      alt={`${category.singular} garment ${product.id}${product.name ? ` - ${product.name}` : ''} front view`}
-                      fill
-                      sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 48vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                    <span className="absolute left-2.5 top-2.5 rounded-full border bg-background/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground">
-                      {product.views.length} views
-                    </span>
-                    <span className="absolute bottom-3 right-3 flex size-8 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 shadow transition-all group-hover:translate-y-0 group-hover:opacity-100">
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                </div>
-                <figcaption className="flex flex-col gap-1 px-1 pt-3">
-                  {product.name && (
-                    <p className="font-display text-[10px] font-bold leading-snug text-foreground sm:text-sm">
-                      {product.name}
-                    </p>
-                  )}
-                  <div className="flex flex-col gap-0.5 text-[8px] font-bold leading-relaxed text-muted-foreground sm:text-[10px]">
-                    <p className="break-words">
-                      Style: {product.style} / {product.id}
-                    </p>
-                    <p className="break-words">COLOR: {product.color}</p>
-                    <p className="mt-1.5 break-words">ID : {product.registerNo}</p>
-                  </div>
-
-                  {matchingPrintIds.map((printId) => (
-                    <Link
-                      key={printId}
-                      href={`/print/${encodeURIComponent(printId)}`}
-                      className="mt-2 inline-flex w-fit items-center gap-1 rounded-md border border-primary/20 bg-primary/5 px-2 py-1.5 text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
-                    >
-                      View registered print <ArrowUpRight className="size-3" aria-hidden="true" />
-                    </Link>
-                  ))}
-                </figcaption>
-              </figure>
-            )
+            return <ProductCard key={product.id} product={product} category={category} matchingPrintIds={getRegisteredPrintIds(product)} onSelect={openProduct} />
           })}
         </div>
       )}
@@ -390,7 +398,7 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
 
               <div className="mt-auto flex flex-col gap-3 border-t pt-4">
                 <div className="flex flex-wrap gap-1.5">
-                  {['Missy', 'Petit', 'Plus'].map((size) => (
+                  {['Missy', 'Petite', 'Plus'].map((size) => (
                     <span
                       key={size}
                       className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-foreground"
@@ -415,9 +423,7 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
 }
 
 export function DesignGallery({ categories, registeredPrintIds = [] }: DesignGalleryProps) {
-  const visibleCategories = categories.filter((category) =>
-    category.products.some(hasCompleteProductDetails),
-  )
+  const visibleCategories = categories
   const styleCount = visibleCategories.reduce(
     (count, category) => count + category.products.filter(hasCompleteProductDetails).length,
     0,

@@ -291,7 +291,7 @@ function seedInitialData(db: DatabaseSync) {
       {
         slug: '/',
         title: 'Home',
-        meta_description: 'VolumenCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petite and Plus sizes.',
+        meta_description: 'VolumeCocomo Apparel Inc. is a Cambodian garment factory producing women’s tops, dresses, shirts and skirts in Missy, Petite and Plus sizes.',
         hero_eyebrow: 'Phnom Penh Special Economic Zone · Cambodia',
         hero_title: 'Women’s garment manufacturing, engineered for fit.',
         hero_description: 'Producing tops, dresses, shirts, and skirts in Missy, Petite, and Plus sizes for international brands and retailers.',
@@ -371,7 +371,7 @@ function seedInitialData(db: DatabaseSync) {
       {
         slug: '/contact',
         title: 'Contact',
-        meta_description: 'Contact VolumenCocomo Apparel Inc. in Phnom Penh SEZ to request a manufacturing quote or showroom visit.',
+        meta_description: 'Contact VolumeCocomo Apparel Inc. in Phnom Penh SEZ to request a manufacturing quote or showroom visit.',
         hero_eyebrow: 'Contact',
         hero_title: 'Start a production conversation.',
         hero_description: 'Reach our merchandising team in Phnom Penh for quotes, MOQs, and sampling timelines.',
@@ -418,7 +418,7 @@ function seedInitialData(db: DatabaseSync) {
     insertSection.run(
       'factory_profile',
       JSON.stringify({
-        companyName: 'VolumenCocomo Apparel Inc.',
+        companyName: 'VolumeCocomo Apparel Inc.',
         location: company.location,
         email: company.email,
         phone: company.phone,
@@ -478,7 +478,7 @@ function seedInitialData(db: DatabaseSync) {
     insertSection.run(
       'general_settings',
       JSON.stringify({
-        siteName: 'VolumenCocomo Apparel Inc.',
+        siteName: 'VolumeCocomo Apparel Inc.',
         publicUrl: '/',
         supportEmail: company.email,
         supportPhone: company.phone,
