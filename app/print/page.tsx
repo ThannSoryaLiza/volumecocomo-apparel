@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowDown } from 'lucide-react'
 import { printDesigns } from '@/lib/print-data'
-import { getGarmentCountByPrintId } from '@/lib/product-catalog'
+import { getMergedGarmentCountByPrintId } from '@/lib/garment-catalog'
 import { PrintGallery } from '@/components/print-gallery'
 
 export const metadata: Metadata = {
@@ -10,8 +10,10 @@ export const metadata: Metadata = {
   description: 'Explore a selection of textile prints and patterns from the VolumeCocomo design archive.',
 }
 
-export default function PrintPage() {
-  const garmentCountsByPrintId = getGarmentCountByPrintId()
+export const dynamic = 'force-dynamic'
+
+export default async function PrintPage() {
+  const garmentCountsByPrintId = await getMergedGarmentCountByPrintId()
   const orderedPrints = [...printDesigns].sort((a, b) => {
     const countA = garmentCountsByPrintId[a.printId.trim().toUpperCase()] ?? 0
     const countB = garmentCountsByPrintId[b.printId.trim().toUpperCase()] ?? 0

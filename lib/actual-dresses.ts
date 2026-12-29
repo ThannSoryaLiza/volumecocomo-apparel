@@ -10,7 +10,7 @@ export type ActualDress = {
   category: string
   RegisterNo: string | null
   local_image: string | null
-  local_images: Array<{ label: 'Front' | 'Back' | 'Side 1' | 'Side 2'; src: string }>
+  local_images: Array<{ label: 'Front View' | 'Back View' | 'Right Side View' | 'Left Side View'; src: string }>
   data_source?: 'DevDB' | 'Local fallback'
 }
 
@@ -38,9 +38,10 @@ SELECT
   SUM(a.total_balance_amt) AS total_balance_amt,
   '\\\\filedisk\\egs\\ACTUALP\\' + RTRIM(a.style) + '_' + RTRIM(a.color) + '.jpg' AS img,
   CASE
-    WHEN d.garment_category LIKE '%dress%' THEN 'DRESS'
-    WHEN d.garment_category LIKE '%top%' THEN 'TOP'
-    WHEN d.garment_category LIKE '%skirt%' THEN 'SKIRT'
+    WHEN LOWER(d.garment_category) LIKE '%dress%' THEN 'DRESS'
+    WHEN LOWER(d.garment_category) LIKE '%shirt%' THEN 'SHIRT'
+    WHEN LOWER(d.garment_category) LIKE '%top%' THEN 'TOP'
+    WHEN LOWER(d.garment_category) LIKE '%skirt%' THEN 'SKIRT'
     ELSE ''
   END AS category,
   p.RegisterNo
@@ -49,7 +50,12 @@ LEFT JOIN order_dashboard_temp2 d ON d.cutno = a.cutno
 LEFT JOIN v_print_pattern_register_no p
   ON p.style = CASE WHEN LEN(RTRIM(dbo.f_fabricprint(a.style))) = 4
     THEN RTRIM(dbo.f_fabricprint(a.style)) END
-WHERE d.garment_category LIKE '%dress%'
+WHERE (
+    LOWER(d.garment_category) LIKE '%dress%'
+    OR LOWER(d.garment_category) LIKE '%shirt%'
+    OR LOWER(d.garment_category) LIKE '%top%'
+    OR LOWER(d.garment_category) LIKE '%skirt%'
+  )
   AND a.customer NOT IN ('UCATONET', 'UBELKKR', 'UBEALLSOAG')
   AND ISNULL(p.style, '') <> ''
 GROUP BY a.cutno, a.customer, a.buyer, a.contractor, a.style, a.color,
@@ -106,7 +112,7 @@ function getPool() {
 
 function imagesFor(row: Pick<ActualDress, 'cutno' | 'style' | 'color'>, files: Set<string>) {
   const cut = row.cutno.trim()
-  const labels = ['Front', 'Back', 'Side 1', 'Side 2'] as const
+  const labels = ['Front View', 'Back View', 'Right Side View', 'Left Side View'] as const
   const numbered = labels.flatMap((label, index) => {
     const candidates = ['webp', 'jpg', 'jpeg'].map((extension) => `${cut}-${index + 1}.${extension}`)
     const found = candidates.find((file) => files.has(file.toLowerCase()))
@@ -119,10 +125,10 @@ function imagesFor(row: Pick<ActualDress, 'cutno' | 'style' | 'color'>, files: S
     `${row.style.trim()}_${row.color.trim()}.jpg`, `${row.style.trim()}_${row.color.trim()}.webp`,
   ]
   const found = candidates.find((file) => files.has(file.toLowerCase()))
-  return found ? [{ label: 'Front' as const, src: `/products/${encodeURIComponent(found)}` }] : []
+  return found ? [{ label: 'Front View' as const, src: `/products/${encodeURIComponent(found)}` }] : []
 }
 
-export async function getActualDresses() {
+export async function getActualGarments() {
   const directory = path.join(process.cwd(), 'public', 'products')
   const files = new Set(fs.existsSync(directory) ? fs.readdirSync(directory).map((file) => file.toLowerCase()) : [])
   const withLocalImages = (row: Omit<ActualDress, 'local_image' | 'local_images' | 'data_source'>) => {
@@ -145,7 +151,12 @@ export async function getActualDresses() {
       data_source: 'DevDB' as const,
     }))
   } catch (error) {
-    console.warn('DevDB unavailable; using the dress rows supplied for the local catalog.', error)
+    console.warn('DevDB unavailable; using the garment rows supplied for the local catalog.', error)
     return useLocalRows()
   }
+}
+
+export async function getActualDresses() {
+  const garments = await getActualGarments()
+  return garments.filter((row) => row.category.trim().toUpperCase() === 'DRESS')
 }

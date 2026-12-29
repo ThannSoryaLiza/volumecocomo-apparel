@@ -4,7 +4,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import type { ProductCatalogCategory, ProductItem } from '@/lib/product-catalog'
+import {
+  getFashionProductUrl,
+  getGarmentEcommerceId,
+  type ProductCatalogCategory,
+  type ProductItem,
+} from '@/lib/product-catalog'
 
 type DesignGalleryProps = {
   categories: ProductCatalogCategory[]
@@ -34,7 +39,7 @@ function ProductCard({
   const displayId = product.category === 'Dress' ? product.id.split('-')[0] : product.id
 
   return (
-    <figure className="group min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]">
+    <figure className="group flex min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start flex-col sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]">
       <div className="relative aspect-[3/4] overflow-hidden rounded-xl border bg-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         <button
           type="button"
@@ -57,26 +62,30 @@ function ProductCard({
           </span>
         </button>
       </div>
-      <figcaption className="flex flex-col gap-1 px-1 pt-3">
+      <figcaption className="flex flex-1 flex-col gap-1 px-1 pt-3">
         {product.name && (
-          <p className="font-display text-[10px] font-bold leading-snug text-foreground sm:text-sm">
+          <p className="line-clamp-2 min-h-[2.75em] font-display text-[10px] font-bold leading-snug text-foreground sm:text-sm">
             {product.name}
           </p>
         )}
         <div className="flex flex-col gap-0.5 text-[8px] font-bold leading-relaxed text-muted-foreground sm:text-[10px]">
-          <p className="break-words">Style: {product.style} / {displayId}</p>
-          <p className="break-words">COLOR: {product.color}</p>
-          <p className="mt-1.5 break-words">ID : {product.registerNo}</p>
+          <p className="truncate">Style: {product.style} / {displayId}</p>
+          <p className="truncate">COLOR: {product.color}</p>
+          <p className="mt-1.5 truncate">ID : {product.registerNo}</p>
         </div>
-        {matchingPrintIds.map((printId) => (
-          <Link
-            key={printId}
-            href={`/print/${encodeURIComponent(printId)}`}
-            className="mt-2 inline-flex w-fit items-center gap-1 rounded-md border border-primary/20 bg-primary/5 px-2 py-1.5 text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
-          >
-            View registered print <ArrowUpRight className="size-3" aria-hidden="true" />
-          </Link>
-        ))}
+        {matchingPrintIds.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+            {matchingPrintIds.map((printId) => (
+              <Link
+                key={printId}
+                href={`/print/${encodeURIComponent(printId)}`}
+                className="inline-flex w-fit items-center gap-1 rounded-md border border-primary/20 bg-primary/5 px-2 py-1.5 text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
+              >
+                View Print <ArrowUpRight className="size-3" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        )}
       </figcaption>
     </figure>
   )
@@ -129,6 +138,20 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
   }, [selectedProduct])
 
   useEffect(() => {
+    if (!selectedProduct) return
+
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+    }
+  }, [selectedProduct])
+
+  useEffect(() => {
     const syncDialogWithPath = () => {
       const productId = window.location.pathname.match(/^\/products\/([^/]+)$/)?.[1]
       const product = productId
@@ -167,11 +190,24 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
   }
 
   const activeView = selectedProduct?.views[activeViewIndex] ?? selectedProduct?.views[0]
-  const getRegisteredPrintIds = (product: ProductItem) =>
-    product.printIds?.flatMap((printId) => {
-      const registeredPrintId = registeredPrintIdMap.get(printId.trim().toUpperCase())
-      return registeredPrintId ? [registeredPrintId] : []
-    }) ?? []
+  const getRegisteredPrintIds = (product: ProductItem) => {
+    const candidates = [
+      ...(product.printIds ?? []),
+      ...(product.printNo ? [product.printNo] : []),
+      ...(product.style ? [product.style] : []),
+    ]
+    const seen = new Set<string>()
+    const matched: string[] = []
+    for (const candidate of candidates) {
+      const key = candidate.trim().toUpperCase()
+      const registeredPrintId = registeredPrintIdMap.get(key)
+      if (registeredPrintId && !seen.has(registeredPrintId)) {
+        seen.add(registeredPrintId)
+        matched.push(registeredPrintId)
+      }
+    }
+    return matched
+  }
 
   const showPrevView = () => {
     if (!selectedProduct) return
@@ -274,10 +310,10 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
             event.currentTarget.close()
           }
         }}
-        className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-transparent p-4 open:flex open:items-center open:justify-center backdrop:bg-foreground/85 backdrop:backdrop-blur-sm"
+        className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none overscroll-contain bg-transparent p-3 sm:p-4 open:flex open:items-center open:justify-center backdrop:bg-foreground/85 backdrop:backdrop-blur-sm"
       >
         {selectedProduct && activeView && (
-          <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-2xl md:grid md:grid-cols-[1.15fr_0.85fr]">
+          <div className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-y-auto overscroll-contain rounded-2xl bg-card text-card-foreground shadow-2xl md:grid md:grid-cols-[1.15fr_0.85fr] md:overflow-hidden">
             <button
               type="button"
               onClick={() => imageDialogRef.current?.close()}
@@ -287,8 +323,8 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
               <X className="size-4" aria-hidden="true" />
             </button>
 
-            <div className="relative flex flex-col bg-muted">
-              <div className="relative aspect-[3/4] max-h-[55vh] w-full md:max-h-[75vh]">
+            <div className="relative flex shrink-0 items-center justify-center bg-muted md:h-full md:min-h-0">
+              <div className="relative aspect-[3/4] max-h-[56dvh] w-full md:aspect-auto md:h-full md:max-h-none">
                 <Image
                   src={activeView.src}
                   alt={`Garment ${selectedProduct.id}${selectedProduct.name ? ` - ${selectedProduct.name}` : ''} - ${activeView.label} view`}
@@ -322,7 +358,7 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
               </div>
             </div>
 
-            <div className="flex flex-col gap-5 overflow-y-auto p-6">
+            <div className="flex flex-col gap-5 p-6 md:max-h-[92dvh] md:overflow-y-auto">
               <div className="flex flex-col gap-1.5 pr-8">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary">
                   {selectedProduct.category}
@@ -352,7 +388,7 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
                     href={`/print/${encodeURIComponent(printId)}`}
                     className="inline-flex w-fit items-center gap-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
                   >
-                    View registered print <ArrowUpRight className="size-4" aria-hidden="true" />
+                    View Print <ArrowUpRight className="size-4" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
@@ -387,7 +423,7 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
                             className="object-cover object-top"
                           />
                         </div>
-                        <span className="pb-0.5 text-center text-[11px] font-medium text-foreground">
+                        <span className="pb-0.5 text-center text-[10px] font-medium leading-tight text-foreground sm:text-[11px]">
                           {view.label}
                         </span>
                       </button>
@@ -407,11 +443,19 @@ function GalleryRow({ category, registeredPrintIds }: { category: ProductCatalog
                     </span>
                   ))}
                 </div>
+                <a
+                  href={getFashionProductUrl(getGarmentEcommerceId(selectedProduct))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+                >
+                  Shop on e-commerce <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
                 <Link
                   href="/contact"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                 >
-                  Inquire about ID {selectedProduct.id} <ArrowUpRight className="size-4" aria-hidden="true" />
+                  Inquire about ID {getGarmentEcommerceId(selectedProduct)} <ArrowUpRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>

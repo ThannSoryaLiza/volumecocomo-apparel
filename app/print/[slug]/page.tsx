@@ -4,17 +4,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { getPrintDesign, getPrintDetailHref, printDesigns } from '@/lib/print-data'
-import { getGarmentsByPrintId } from '@/lib/product-catalog'
+import { getMatchingGarmentsForPrint } from '@/lib/garment-catalog'
+import { getFashionProductUrl, getGarmentEcommerceId } from '@/lib/product-catalog'
 import { PrintImageViewer } from '@/components/print-image-viewer'
 import { PrintAssetImage } from '@/components/print-asset-image'
 
-const FASHION_SHOP_URL = 'https://vulomecocomo-fashion.vercel.app/'
-
-function getFashionProductUrl(productId: string) {
-  const url = new URL(FASHION_SHOP_URL)
-  url.searchParams.set('product', productId)
-  return url.toString()
-}
+export const dynamic = 'force-dynamic'
 
 type PrintDetailPageProps = {
   params: Promise<{ slug: string }>
@@ -37,7 +32,7 @@ export default async function PrintDetailPage({ params, searchParams }: PrintDet
   const print = getPrintDesign(slug, Array.isArray(color) ? color[0] : color)
   if (!print) notFound()
 
-  const matchingGarments = getGarmentsByPrintId(print.printId)
+  const matchingGarments = await getMatchingGarmentsForPrint(print.printId)
 
   const relatedPrints = printDesigns
     .filter((item) => item.printId !== print.printId && item.image !== '/placeholder.jpg')
@@ -140,36 +135,46 @@ export default async function PrintDetailPage({ params, searchParams }: PrintDet
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {matchingGarments.map((garment) => (
-                  <a
-                    key={garment.id}
-                    id={`garment-${garment.id}`}
-                    href={getFashionProductUrl(garment.id)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${garment.name ?? garment.category} ${garment.id} on the VolumeCocomo Fashion shop (opens in a new tab)`}
-                    className="group overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <div className="relative aspect-[3/4] bg-muted">
-                      <Image
-                        src={garment.frontImage}
-                        alt={`Garment ${garment.id} - ${garment.name ?? garment.category} front view`}
-                        fill
-                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 48vw"
-                        className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="px-3 py-2.5">
-                      <p className="truncate text-xs font-semibold text-foreground">Garment ID: {garment.id}</p>
-                      <p className="mt-1 truncate text-xs text-muted-foreground">
-                        {garment.name ? garment.name : garment.category}
-                      </p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                        Shop this garment <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </a>
-                ))}
+                {matchingGarments.map((garment) => {
+                  const displayId = getGarmentEcommerceId(garment)
+                  return (
+                    <a
+                      key={garment.id}
+                      id={`garment-${garment.id}`}
+                      href={getFashionProductUrl(displayId)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${garment.name ?? garment.category} ${displayId} on the VolumeCocomo Fashion shop (opens in a new tab)`}
+                      className="group overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <div className="relative aspect-[3/4] bg-muted">
+                        <Image
+                          src={garment.frontImage}
+                          alt={`Garment ${displayId} - ${garment.name ?? garment.category} front view`}
+                          fill
+                          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 48vw"
+                          className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="px-3 py-2.5">
+                        <p className="truncate text-xs font-semibold text-foreground">
+                          Garment ID: {displayId}
+                        </p>
+                        {garment.style && (
+                          <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                            Style: {garment.style}
+                          </p>
+                        )}
+                        <p className="mt-1 truncate text-xs text-muted-foreground">
+                          {garment.name ? garment.name : garment.category} · {garment.category}
+                        </p>
+                        <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                          Shop this garment <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                        </span>
+                      </div>
+                    </a>
+                  )
+                })}
               </div>
             </div>
           )}

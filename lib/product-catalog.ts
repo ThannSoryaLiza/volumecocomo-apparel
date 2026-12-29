@@ -3,7 +3,7 @@ export type ProductCategoryName = 'Shirt' | 'Tops' | 'Dress' | 'Skirts'
 export type ProductCategorySlug = 'shirts' | 'tops' | 'dresses' | 'skirts'
 
 export type ProductView = {
-  label: 'Front' | 'Back' | 'Side 1' | 'Side 2'
+  label: 'Front View' | 'Back View' | 'Right Side View' | 'Left Side View'
   src: string
 }
 
@@ -65,12 +65,12 @@ function buildProduct(
   const backFile = options?.swapFrontBack ? `${prefix}-1.webp` : `${prefix}-2.webp`
 
   const views: ProductView[] = options?.singleImage
-    ? [{ label: 'Front', src: options.singleImage }]
+    ? [{ label: 'Front View', src: options.singleImage }]
     : [
-        { label: 'Front', src: `/products/${frontFile}` },
-        { label: 'Back', src: `/products/${backFile}` },
-        { label: 'Side 1', src: `/products/${prefix}-3.webp` },
-        { label: 'Side 2', src: `/products/${prefix}-4.webp` },
+        { label: 'Front View', src: `/products/${frontFile}` },
+        { label: 'Back View', src: `/products/${backFile}` },
+        { label: 'Right Side View', src: `/products/${prefix}-3.webp` },
+        { label: 'Left Side View', src: `/products/${prefix}-4.webp` },
       ]
 
   return {
@@ -162,6 +162,18 @@ export function getGarmentsByPrintId(printId: string): ProductItem[] {
   return products.filter((item) =>
     item.printIds?.some((id) => id.trim().toUpperCase() === normalized),
   )
+}
+
+export const FASHION_SHOP_URL = 'https://vulomecocomo-fashion.vercel.app/'
+
+export function getGarmentEcommerceId(product: Pick<ProductItem, 'id' | 'category'>): string {
+  return product.category === 'Dress' ? product.id.split('-')[0].trim() : product.id.trim()
+}
+
+export function getFashionProductUrl(productId: string): string {
+  const url = new URL(FASHION_SHOP_URL)
+  url.searchParams.set('product', productId.trim())
+  return url.toString()
 }
 
 /** Return a plain object mapping normalized (trimmed, uppercase) Print ID -> linked garment count. */

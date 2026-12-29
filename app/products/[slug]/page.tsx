@@ -2,15 +2,23 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { categories, getCategory } from '@/lib/site-data'
-import { getProductById, getProductCatalogCategory, products, type ProductItem } from '@/lib/product-catalog'
+import {
+  getFashionProductUrl,
+  getGarmentEcommerceId,
+  products,
+  type ProductItem,
+} from '@/lib/product-catalog'
+import { getGarmentPrintStyleIds, getMergedCatalog, getMergedProductById } from '@/lib/garment-catalog'
 import { printDesigns } from '@/lib/print-data'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { SizeGroups } from '@/components/size-groups'
 import { CategoryCard } from '@/components/category-card'
 import { CtaBand } from '@/components/cta-band'
 import { DesignGallery } from '@/components/design-gallery'
+
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return [
@@ -25,7 +33,7 @@ function getProductDescription(product: ProductItem) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const product = getProductById(slug)
+  const product = await getMergedProductById(slug)
   if (product) {
     return {
       title: `Garment ${product.id}`,
@@ -42,9 +50,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 function ProductDetailPage({ product }: { product: ProductItem }) {
-  const matchingPrintId = product.printIds?.find((printId) =>
-    printDesigns.some((print) => print.printId.trim().toUpperCase() === printId.trim().toUpperCase()),
+  const styleCandidates = new Set(getGarmentPrintStyleIds(product))
+  const matchingPrint = printDesigns.find((print) =>
+    styleCandidates.has(print.printId.trim().toUpperCase()),
   )
+  const matchingPrintId = matchingPrint?.printId
 
   return (
     <div className="min-h-screen bg-secondary/40">
@@ -98,14 +108,24 @@ function ProductDetailPage({ product }: { product: ProductItem }) {
               <p className="mt-1.5 text-sm leading-relaxed text-foreground">{product.description}</p>
             </div>
           )}
-          {matchingPrintId && (
-            <Link
-              href={`/print/${encodeURIComponent(matchingPrintId)}`}
-              className="inline-flex w-fit items-center rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10"
+          <div className="flex flex-wrap gap-3">
+            {matchingPrintId && (
+              <Link
+                href={`/print/${encodeURIComponent(matchingPrintId)}`}
+                className="inline-flex w-fit items-center gap-1.5 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10"
+              >
+                View Print <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
+            <a
+              href={getFashionProductUrl(getGarmentEcommerceId(product))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              View registered print
-            </Link>
-          )}
+              Shop on e-commerce <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </aside>
       </section>
     </div>
@@ -114,14 +134,20 @@ function ProductDetailPage({ product }: { product: ProductItem }) {
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const product = getProductById(slug)
+  const product = await getMergedProductById(slug)
   if (product) return <ProductDetailPage product={product} />
 
   const category = getCategory(slug)
   if (!category) notFound()
 
   const others = categories.filter((c) => c.slug !== category.slug)
-  const productGallery = getProductCatalogCategory(category.slug)
+  const { categories: mergedCategories } = await getMergedCatalog()
+  const productGallery = mergedCategories.find((item) => item.slug === category.slug)
+  const registeredPrintIds = [
+    ...new Set(
+      printDesigns.map((print) => print.printId.trim()),
+    ),
+  ]
 
   return (
     <>
@@ -162,7 +188,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         </aside>
       </section>
 
-      {productGallery && <DesignGallery categories={[productGallery]} />}
+      {productGallery && <DesignGallery categories={[productGallery]} registeredPrintIds={registeredPrintIds} />}
 
       <section className="mx-auto flex max-w-7xl flex-col gap-12 px-5 py-24 lg:px-8">
         <SectionHeading
