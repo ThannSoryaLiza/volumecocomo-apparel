@@ -180,88 +180,126 @@ export default function FactoryProfilePage() {
           description="Our dedicated in-house engineering team executes scheduled preventive maintenance across all cutting, sewing, and finishing machinery minimizing unplanned downtime, keeping stitch and measurement tolerances locked in and safeguarding ex factory delivery dates."
           align="center"
         />
-        <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <div className="relative min-h-72 overflow-hidden rounded-xl">
+        <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="group relative min-h-72 overflow-hidden rounded-xl border border-border shadow-md sm:min-h-88">
             <img
               src="/images/cap-sewing.webp"
               alt="Industrial sewing lines inside the VolumeCocomo factory"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {equipment.map((item, index) => (
-              <li key={item} className="flex min-h-20 items-start gap-3 rounded-lg border bg-card p-4">
+              <li
+                key={item}
+                className={`flex min-h-20 items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md ${
+                  index === equipment.length - 1 && equipment.length % 2 === 1 ? 'sm:col-span-2' : ''
+                }`}
+              >
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary font-display text-xs font-bold text-primary">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="text-sm leading-relaxed">{item}</span>
+                <span className="text-sm leading-relaxed text-foreground/90">{item}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="bg-secondary py-24">
+      <section className="bg-secondary py-20 sm:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
           <SectionHeading eyebrow="Service models" title="Flexible ways to work together." align="center" />
           <ul className="grid gap-5 md:grid-cols-3">
             {serviceModels.map((service, index) => (
-              <li key={service.title} className="flex flex-col gap-5 rounded-xl border bg-card p-7 shadow-sm">
-                <span className="font-display text-sm font-bold tracking-widest text-accent">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+              <li
+                key={service.title}
+                className="group flex flex-col gap-4 rounded-xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-sm font-bold tracking-widest text-accent">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="h-0.5 w-8 bg-accent/60 transition-all duration-300 group-hover:w-12 group-hover:bg-accent" aria-hidden="true" />
+                </div>
                 <h3 className="font-display text-xl font-bold">{service.title}</h3>
                 <p className="leading-relaxed text-muted-foreground">{service.text}</p>
               </li>
             ))}
           </ul>
-          <div className="relative aspect-[21/9] overflow-hidden rounded-xl">
+          <div className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-border shadow-md sm:aspect-[21/9]">
             <img
               src="/images/fitting1.jpg"
               alt="Garment finishing, inspection tables, and production carts on the factory floor"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
         </div>
       </section>
 
-      <section className="bg-secondary py-24">
+      <section className="py-20 sm:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
-          <SectionHeading eyebrow="Mission & values" title="Engineering quality, consistency and trust into every garment." align="center"
-            description="Our mission is to be a trusted women's apparel manufacturing partner in Southeast Asia, delivering precision garment construction, consistent product quality and production reliability while developing skilled manufacturing talent in Cambodia." />
+          <SectionHeading
+            eyebrow="Mission & values"
+            title="Engineering quality, consistency and trust into every garment."
+            align="center"
+            description="Our mission is to be a trusted women's apparel manufacturing partner in Southeast Asia, delivering precision garment construction, consistent product quality and production reliability while developing skilled manufacturing talent in Cambodia."
+          />
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((value) => (
-              <li key={value.title} className="group flex flex-col gap-3 rounded-lg bg-card p-7 transition duration-200 ease-out hover:-translate-y-1 hover:shadow-lg">
-                <span className="h-1 w-10 bg-accent" aria-hidden="true" />
-                <h3 className="font-display text-xl font-bold transition-colors group-hover:text-accent">{value.title}</h3>
-                <p className="leading-relaxed text-muted-foreground transition-colors group-hover:text-foreground">{value.text}</p>
+              <li
+                key={value.title}
+                className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg"
+              >
+                <span className="h-1 w-10 bg-accent transition-all duration-300 group-hover:w-14" aria-hidden="true" />
+                <h3 className="font-display text-xl font-bold transition-colors group-hover:text-primary">{value.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-foreground sm:text-base">{value.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <SectionHeading eyebrow="Our journey" title="Milestones along the way." />
-        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {milestones.map((m) => (
-            <li
-              key={m.year}
-              className="flex flex-col items-start gap-5 rounded-xl border border-border bg-card p-7 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md sm:p-8"
-            >
-              <p className="rounded-full bg-secondary px-3.5 py-1.5 font-display text-sm font-bold tracking-wider text-primary">
-                {m.year}
-              </p>
-              <p className="text-base leading-7 text-muted-foreground">{m.text}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="bg-secondary py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <SectionHeading eyebrow="Our journey" title="Milestones along the way." />
+          <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {milestones.map((m, index) => {
+              const isLatest = index === milestones.length - 1
+              return (
+                <li
+                  key={m.year}
+                  className={
+                    isLatest
+                      ? 'flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/20 bg-primary p-7 text-primary-foreground shadow-md md:col-span-2 sm:p-8 lg:col-span-3 lg:flex-row lg:items-center lg:gap-10'
+                      : 'flex flex-col items-start gap-4 rounded-xl border border-border bg-card p-7 shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:border-primary/25 hover:shadow-md sm:p-8'
+                  }
+                >
+                  <p
+                    className={
+                      isLatest
+                        ? 'shrink-0 rounded-full bg-accent px-4 py-1.5 font-display text-sm font-bold tracking-wider text-accent-foreground'
+                        : 'rounded-full bg-secondary px-3.5 py-1.5 font-display text-sm font-bold tracking-wider text-primary'
+                    }
+                  >
+                    {m.year}
+                  </p>
+                  <p className={isLatest ? 'text-base leading-7 text-primary-foreground/90' : 'text-base leading-7 text-muted-foreground'}>
+                    {m.text}
+                  </p>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
       </section>
 
       <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="flex flex-col gap-6">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Our people</p>
+            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+              <span className="mr-3 inline-block h-0.5 w-8 bg-accent align-middle" aria-hidden="true" />
+              Our people
+            </p>
             <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
               More than 1500 skilled team members, most of whom have grown their careers with us.
             </h2>
@@ -275,7 +313,7 @@ export default function FactoryProfilePage() {
               stable, supported team produces better garments.
             </p>
           </div>
-          <div className="group relative aspect-[4/3] overflow-hidden rounded-lg">
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-primary-foreground/10 shadow-xl">
             <img src="/images/story2.jpg" alt="Operators working on organized sewing lines" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>

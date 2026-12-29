@@ -170,8 +170,8 @@ export default async function ShowroomPage() {
           </p>
         </div>
       </section>
-      <section className="overflow-hidden bg-white pb-8 pt-10 sm:pb-10 sm:pt-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:gap-10 lg:px-8">
+      <section className="overflow-hidden border-y border-border bg-secondary/50 py-14 sm:py-16">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 lg:px-8">
           <SectionHeading
             eyebrow="Our partners"
             title="Trusted by leading North American and global retailers"
@@ -191,17 +191,17 @@ export default async function ShowroomPage() {
             </svg>
             <ul
               aria-label="Partner cards"
-              className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
+              className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
             >
               {partnerCards.map((partner, index) => {
                 const logoScale = partnerLogoScale[partner.key] ?? 1
                 const visual = partner.logoSrc ? (
-                  <span className="relative block h-full w-full max-w-[170px]">
+                  <span className="relative block h-full w-full max-w-[140px]">
                     <Image
                       src={partner.logoSrc}
                       alt={`${partner.name} logo`}
                       fill
-                      sizes="(min-width: 1024px) 170px, 40vw"
+                      sizes="(min-width: 1024px) 140px, 36vw"
                       className="object-contain transition-transform duration-300 ease-out motion-reduce:transition-none"
                       unoptimized
                       style={{
@@ -211,14 +211,14 @@ export default async function ShowroomPage() {
                     />
                   </span>
                 ) : (
-                  <span className="text-sm font-semibold tracking-wide text-primary">{partner.name}</span>
+                  <span className="text-xs font-semibold tracking-wide text-primary sm:text-sm">{partner.name}</span>
                 )
 
                 return (
                   <li
                     key={partner.key}
-                    className="group rise flex min-h-[116px] flex-col items-center justify-center rounded-xl border border-border/70 bg-white p-2 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                    style={{ animationDelay: `${index * 70}ms` }}
+                    className="group rise flex h-20 items-center justify-center overflow-hidden rounded-lg border border-border/80 bg-white px-4 py-2.5 text-center shadow-xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md sm:h-24 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    style={{ animationDelay: `${index * 50}ms` }}
                   >
                     {partner.logoSrc && partner.websiteUrl ? (
                       <a
@@ -226,24 +226,13 @@ export default async function ShowroomPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Visit ${partner.name} official website`}
-                        className="flex h-[76px] w-full items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        className="flex h-full w-full items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                       >
                         {visual}
                       </a>
                     ) : (
-                      <div className="flex h-[76px] w-full items-center justify-center">{visual}</div>
+                      <div className="flex h-full w-full items-center justify-center">{visual}</div>
                     )}
-                  {/* <h3 className="mt-4 flex min-h-10 items-center justify-center text-xs font-semibold tracking-wide">
-                    {partner.name}
-                  </h3>
-                  <a
-                    href={partner.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto pt-3 text-sm font-semibold text-primary hover:underline"
-                  >
-                    Official website
-                  </a> */}
                   </li>
                 )
               })}

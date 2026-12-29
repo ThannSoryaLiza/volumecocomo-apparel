@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { categories, sizeGroups } from '@/lib/site-data'
 
 const fieldClass =
-  'w-full rounded-md border bg-card px-4 py-3 text-base outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20'
+  'w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none transition-all focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/15'
 
 type FormErrors = {
   name?: string
@@ -74,8 +74,10 @@ export function InquiryForm() {
 
   if (submitted) {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 rounded-lg border bg-card p-10">
-        <CheckCircle2 className="size-10 text-primary" aria-hidden="true" />
+      <div role="status" className="flex flex-col items-start gap-4 rounded-xl border border-border bg-card p-8 shadow-sm sm:p-10">
+        <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <CheckCircle2 className="size-7" aria-hidden="true" />
+        </span>
         <h2 className="font-display text-2xl font-bold">Thank you for your inquiry.</h2>
         <p className="leading-relaxed text-muted-foreground">
           This is a demonstration site, so your message was not sent. In the production version, our merchandising team would
@@ -99,9 +101,10 @@ export function InquiryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-lg border bg-card p-8 md:p-10"
+      className="flex flex-col gap-6 rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8 md:p-10"
     >
       <div className="flex flex-col gap-2">
+        <span className="h-1 w-12 bg-accent" aria-hidden="true" />
         <h2 className="font-display text-2xl font-bold">Request a quote</h2>
         <p className="text-sm text-muted-foreground">Fields marked * are required.</p>
       </div>
@@ -154,10 +157,13 @@ export function InquiryForm() {
       </div>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-sm font-medium">Product categories</legend>
-        <div className="flex flex-wrap gap-3">
+        <legend className="mb-2 text-sm font-medium">Product categories</legend>
+        <div className="flex flex-wrap gap-2.5">
           {categories.map((c) => (
-            <label key={c.slug} className="flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground">
+            <label
+              key={c.slug}
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium transition-all hover:border-primary/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:shadow-xs"
+            >
               <input type="checkbox" name="categories" value={c.slug} className="sr-only" />
               {c.name}
             </label>
@@ -166,10 +172,13 @@ export function InquiryForm() {
       </fieldset>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-sm font-medium">Size groups</legend>
-        <div className="flex flex-wrap gap-3">
+        <legend className="mb-2 text-sm font-medium">Size groups</legend>
+        <div className="flex flex-wrap gap-2.5">
           {sizeGroups.map((g) => (
-            <label key={g.name} className="flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground">
+            <label
+              key={g.name}
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium transition-all hover:border-primary/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:shadow-xs"
+            >
               <input type="checkbox" name="sizes" value={g.name} className="sr-only" />
               {g.label}
             </label>
@@ -207,9 +216,9 @@ export function InquiryForm() {
 
       <button
         type="submit"
-        className="w-full rounded-md bg-primary px-6 py-4 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 md:w-fit"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow md:w-fit"
       >
-        Submit inquiry
+        Submit inquiry <ArrowRight className="size-4" aria-hidden="true" />
       </button>
     </form>
   )

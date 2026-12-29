@@ -74,7 +74,7 @@ export const categories: Category[] = [
   {
     slug: 'tops',
     name: 'Tops',
-    tagline: 'Knit tees, woven blouses, camisoles and layering styles developed for consistent fit grading and repeatable bulk production.',
+    tagline: 'Knit tees, woven blouses, camisoles and layering styles built for consistent fit and bulk grading.',
     image: '/images/tops4.webp',
     detailImage: '/images/tops4.webp',
     summary:
@@ -145,7 +145,7 @@ export const categories: Category[] = [
   {
     slug: 'shirts',
     name: 'Shirts',
-    tagline: 'Woven button-downs, camp collars, oversized and tunic styles with attention to collar, placket and seam consistency.',
+    tagline: 'Woven button-downs, camp collars and tunics crafted for clean collars, plackets and seam lines.',
     image: '/images/Shirt.webp',
     detailImage: '/images/Shirt.webp',
     summary:
@@ -182,7 +182,7 @@ export const categories: Category[] = [
   {
     slug: 'skirts',
     name: 'Skirts',
-    tagline: 'Pleated, A-line, wrap, maxi and pencil silhouettes balanced for waist fit, movement and hem consistency.',
+    tagline: 'Pleated, A-line, wrap, maxi and pencil silhouettes balanced for waist fit, drape and hem control.',
     image: '/images/Skirt.webp',
     detailImage: '/images/Skirt.webp',
     summary:
@@ -297,7 +297,7 @@ export const processSteps = [
   },
   {
     title: 'Logistic & Shipping',
-    image: '/images/cap-shipping.webp',
+    image: '/images/logistic1.jpg',
     text: 'Scheduled FOB or CIF ocean dispatch through Sihanoukville or Phnom Penh port, managed with full export customs clearance, shipping documentation and live container tracking.'
   }
 ]

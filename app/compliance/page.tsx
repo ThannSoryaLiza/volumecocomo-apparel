@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { Globe2, Leaf, ScanSearch, ShieldCheck, Users, Video } from 'lucide-react'
 import { CertificationCard } from '@/components/certification-card'
 import { CheckpointCard, type Checkpoint } from '@/components/checkpoint-card'
 import { PageHero, SectionHeading } from '@/components/page-hero'
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 
 const checkpoints: Checkpoint[] = [
   {
-    stage: 'PATTERN /SAMPLING /FITTING',
-    text: 'Pattern Making 28 Pattern Makers. Sample Making Capable of producing 1000 styles per month. Fitting - Full range of fit models are available from Plus, Missy, Petite, Juniors and Girls 7-16.',
+    stage: ' PATTERN MAKING, SAMPLING & FITTING',
+    text: 'Our technical development team includes 28 pattern makers, supported by sample-making facilities capable of developing up to 1,000 styles per month. Fit development covers Missy, Petite and Plus ensuring accurate garment proportions and size specifications.',
     photos: [
       {
         title: 'Pattern making',
@@ -34,8 +35,8 @@ const checkpoints: Checkpoint[] = [
     ],
   },
   {
-    stage: 'SEWING',
-    text: 'Sewing - Direct Sewing Facilities over 800,000 pieces per month.',
+    stage: 'SEWING & ASSEMBLY',
+    text: 'Our direct sewing facilities have a production capacity of over 800,000 pieces per month, supported by industrial sewing operations and garment assembly processes for knit and woven apparel.',
     photos: [
       {
         title: 'Sewing',
@@ -55,8 +56,8 @@ const checkpoints: Checkpoint[] = [
     ],
   },
   {
-    stage: 'CUTTING',
-    text: 'Cutting - Capable of producing 800,000 to 1,000,000 pieces per month.',
+    stage: 'FABRIC CUTTING',
+    text: 'Our cutting facilities process approximately 800,000–1,000,000 pieces per month, supporting bulk production through fabric spreading, marker planning, precision cutting and bundle preparation.',
     photos: [
       {
         title: 'Cutting',
@@ -75,8 +76,8 @@ const checkpoints: Checkpoint[] = [
     ],
   },
   {
-    stage: 'SUBLIMATION / SILKSCREEN',
-    text: 'Sublimation / Silkscreen - 20 sublimation machines with a capacity of 160,000 pieces per month and full range of silkscreen capabilities.',
+    stage: 'SUBLIMATION & SILK SCREEN PRINTING',
+    text: 'Our printing facilities operate 20 sublimation machines with a combined capacity of up to 160,000 pieces per month, alongside silk screen printing capabilities for customized garment graphics and decorative applications.',
     photos: [
       {
         title: 'Silkscreen',
@@ -103,10 +104,10 @@ const checkpoints: Checkpoint[] = [
 ]
 
 const compliance = [
-  { title: 'Social compliance', text: 'Regular independent social audits, fair wage policies, freedom of association and zero tolerance for child or forced labor.' },
-  { title: 'Health & safety', text: 'Fire-safety systems, clearly marked exits, regular drills, on-site clinic and trained first-aid teams on every floor.' },
-  { title: 'Environment', text: 'Rooftop solar, LED lighting, fabric waste recycling programs and responsible chemical management.' },
-  { title: 'Product safety', text: 'Needle and metal detection, restricted-substance testing and labeling that meets destination-market regulations.' },
+  { icon: Users, title: 'Social compliance', text: 'Regular independent social audits, fair wage policies, freedom of association and zero tolerance for child or forced labor.' },
+  { icon: ShieldCheck, title: 'Health & safety', text: 'Fire-safety systems, clearly marked exits, regular drills, on-site clinic and trained first-aid teams on every floor.' },
+  { icon: Leaf, title: 'Environment', text: 'Rooftop solar, LED lighting, fabric waste recycling programs and responsible chemical management.' },
+  { icon: ScanSearch, title: 'Product safety', text: 'Needle and metal detection, restricted-substance testing and labeling that meets destination-market regulations.' },
 ]
 
 const certifications = [
@@ -152,7 +153,7 @@ export default function CompliancePage() {
         </ol>
       </section>
 
-      <section className="bg-secondary py-24">
+      <section className="bg-secondary py-20 sm:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
           <SectionHeading
             eyebrow="Responsible production"
@@ -161,11 +162,19 @@ export default function CompliancePage() {
             align="center"
           />
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {compliance.map((c) => (
-              <li key={c.title} className="flex flex-col gap-3 rounded-lg bg-card p-7">
-                <span className="h-1 w-10 bg-accent" aria-hidden="true" />
-                <h3 className="font-display text-xl font-bold">{c.title}</h3>
-                <p className="leading-relaxed text-muted-foreground">{c.text}</p>
+            {compliance.map(({ icon: Icon, title, text }) => (
+              <li
+                key={title}
+                className="group flex flex-col gap-4 rounded-xl border border-border bg-card p-7 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex size-11 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="h-0.5 w-8 bg-accent/60 transition-all duration-300 group-hover:w-12 group-hover:bg-accent" aria-hidden="true" />
+                </div>
+                <h3 className="font-display text-xl font-bold">{title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{text}</p>
               </li>
             ))}
           </ul>
@@ -174,44 +183,82 @@ export default function CompliancePage() {
 
       <section
         id="global-winfashion-profile"
-        className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8"
+        className="border-b border-border"
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-lg ">
-          <Image
-            src="/images/Global.webp"
-            alt="Illustration of a globe connected to computer screens showing apparel design and order information"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-contain"
-          />
-        </div>
-        <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Global operations" title="Global Winfashion Profile" />
-          <ul className="flex flex-col gap-5">
-            <li className="flex items-start gap-3">
-              <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <p className="leading-relaxed text-muted-foreground">
-                Our advanced integrated operating system provides real-time visibility and control over every stage of the manufacturing process, from initial design and product development to final shipment. Through connected technology, we maintain direct communication between our New York, Los Angeles, and Cambodia production facilities, ensuring efficient order tracking, smooth coordination, and greater transparency throughout the entire process.
-              </p>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <p className="leading-relaxed text-muted-foreground">
-                Our global communication network and linked operating systems enable seamless collaboration across all locations. By combining digital technology, video conferencing, and real-time information sharing, our teams can make faster decisions, improve production efficiency, and maintain consistent quality while delivering reliable service and competitive costs to our customers worldwide.
-              </p>
-            </li>
-          </ul>
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="lg:col-span-5">
+            <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-card shadow-md sm:aspect-[4/5]">
+              <Image
+                src="/images/Global.webp"
+                alt="Illustration of a globe connected to computer screens showing apparel design and order information"
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-contain p-5 sm:p-8"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            <SectionHeading
+              eyebrow="Global operations"
+              title="Connected operations. Integrated manufacturing. Worldwide coordination."
+              description="Connected workflows across our Los Angeles and Cambodia teams keep product development, production monitoring, and final shipment aligned."
+            />
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                    <Globe2 className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="h-0.5 w-8 bg-accent/60 transition-all group-hover:w-12 group-hover:bg-accent" aria-hidden="true" />
+                </div>
+                <h3 className="font-display text-lg font-bold">End-to-end visibility</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Integrated operating systems track every stage of the apparel manufacturing lifecycle from product development and order processing to production monitoring and final shipment streamlining workflows and order tracking.
+                </p>
+              </div>
+
+              <div className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                    <Video className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="h-0.5 w-8 bg-accent/60 transition-all group-hover:w-12 group-hover:bg-accent" aria-hidden="true" />
+                </div>
+                <h3 className="font-display text-lg font-bold">Centralized collaboration</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Through digital information sharing, video conferencing, and centralized coordination, our teams align on production planning, technical requirements, quality standards, and delivery schedules for faster decision-making.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6 text-sm">
+              <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                Connected hubs
+              </span>
+              <ul className="flex flex-wrap items-center gap-2.5">
+                <li className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-xs sm:text-sm">
+                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  Los Angeles
+                </li>
+                <li className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-xs sm:text-sm">
+                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  Cambodia
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-          <SectionHeading eyebrow="Certifications" title="Independently audited, openly shared." align="center" />
+          <SectionHeading eyebrow="Certifications & Compliance"  title="Verified standards. Transparent accountability." align="center" />
           <p className="text-lg font-medium leading-relaxed">
-            VolumeCocomo prides itself on our multi-agency certification and compliance programs to insure standards
-            of quality and service that our customers expect.
+            We are committed to maintaining recognized industry standards through independent audits, compliance assessments and continuous improvement programs. Our certification and audit documentation supports transparency in manufacturing practices, workplace conditions, product quality and operational responsibility.
           </p>
-          <p className="text-sm text-muted-foreground">Certification names shown are sample placeholders for this demonstration site.</p>
+          <p className="text-sm text-muted-foreground">We welcome customers and business partners to review applicable certifications, audit reports and compliance documentation.</p>
         </div>
         <ul aria-label="Certifications" className="mx-auto mt-12 grid w-full max-w-5xl gap-6 sm:grid-cols-3">
           {certifications.map((certification) => (

@@ -15,21 +15,23 @@ export function SiteHeader() {
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-18 max-w-[88rem] items-center justify-between gap-6 px-5 lg:px-8">
-        <Link href="/" className="shrink-0" aria-label="VolumeCocomo Apparel home">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between gap-6 px-4 sm:h-18 sm:px-5 lg:px-8">
+        <Link href="/" className="shrink-0 transition-opacity hover:opacity-90" aria-label="VolumeCocomo Apparel home">
           <Logo />
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-5">
+          <ul className="flex items-center gap-6">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   className={cn(
                     'whitespace-nowrap text-sm font-medium transition-colors hover:text-primary',
-                    isActive(link.href) ? 'text-primary underline decoration-accent decoration-2 underline-offset-8' : 'text-muted-foreground',
+                    isActive(link.href)
+                      ? 'text-primary underline decoration-accent decoration-2 underline-offset-8'
+                      : 'text-muted-foreground',
                   )}
                   aria-current={isActive(link.href) ? 'page' : undefined}
                 >
@@ -44,13 +46,13 @@ export function SiteHeader() {
           <Link
             href="/contact"
             aria-current={isActive('/contact') ? 'page' : undefined}
-            className="hidden whitespace-nowrap rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow sm:inline-flex"
           >
             Contact
           </Link>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-md border xl:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-secondary xl:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -62,8 +64,12 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t bg-background xl:hidden">
-          <ul className="mx-auto flex max-w-7xl flex-col px-5 py-3">
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background/95 backdrop-blur-md xl:hidden"
+        >
+          <ul className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-5">
             {navLinks.map((link) => {
               const isExternal = link.href.startsWith('http')
 
@@ -76,15 +82,25 @@ export function SiteHeader() {
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     aria-current={isActive(link.href) ? 'page' : undefined}
                     className={cn(
-                      'block border-b py-3 text-base font-medium',
-                      isActive(link.href) ? 'text-primary' : 'text-muted-foreground',
+                      'flex items-center justify-between border-b border-border/70 py-3.5 text-base font-medium transition-colors',
+                      isActive(link.href) ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {isActive(link.href) && <span className="size-2 rounded-full bg-accent" aria-hidden="true" />}
                   </Link>
                 </li>
               )
             })}
+            <li className="pt-4 pb-2 sm:hidden">
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center justify-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Contact & Request a Quote
+              </Link>
+            </li>
           </ul>
         </nav>
       )}

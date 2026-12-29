@@ -19,7 +19,7 @@ export function CategoryCard({
   printId?: string
 }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-all hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Link href={`/products#product-${category.slug}`} className="flex flex-1 flex-col">
       {image && <div className="relative aspect-[3/4] overflow-hidden bg-muted">
         <Image
@@ -41,9 +41,9 @@ export function CategoryCard({
             aria-hidden="true"
           />
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">{category.tagline}</p>
+        <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{category.tagline}</p>
         {productStyle && productId && (
-            <div className="mt-2 border-t pt-3 text-xs leading-relaxed text-muted-foreground">
+            <div className="mt-auto border-t pt-3 text-xs leading-relaxed text-muted-foreground">
               <p><span className="font-semibold text-foreground">Style:</span> <span className="font-mono">{productStyle}</span></p>
               <p><span className="font-semibold text-foreground">Product ID:</span> <span className="font-mono">{productId}</span></p>
               {registerNo && <p><span className="font-semibold text-foreground">ID:</span> <span className="font-mono">{registerNo}</span></p>}

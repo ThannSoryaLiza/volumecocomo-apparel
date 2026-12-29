@@ -4,7 +4,7 @@ import { PrintAssetImage } from '@/components/print-asset-image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search } from 'lucide-react'
-import { getPrintDetailHref, type PrintDesign } from '@/lib/print-data'
+import { getPrintDetailHref, sortPrintCategories, type PrintDesign } from '@/lib/print-data'
 
 const PAGE_SIZE = 100
 
@@ -15,9 +15,15 @@ export function PrintGallery({ prints }: { prints: PrintDesign[] }) {
   const [printSearch, setPrintSearch] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [showScrollTop, setShowScrollTop] = useState(false)
-  const printsWithImages = useMemo(() => prints.filter((print) => print.image !== '/placeholder.jpg'), [prints])
+  const printsWithImages = useMemo(
+    () =>
+      prints
+        .filter((print) => print.image !== '/placeholder.jpg')
+        .map((print) => ({ ...print, category: print.category.trim() || 'Other' })),
+    [prints],
+  )
   const printCategories = useMemo(
-    () => ['All Prints', ...Array.from(new Set(printsWithImages.map((print) => print.category))).sort((a, b) => a.localeCompare(b))],
+    () => ['All Prints', ...sortPrintCategories(printsWithImages.map((print) => print.category))],
     [printsWithImages],
   )
   const categoryCounts = useMemo(() => {

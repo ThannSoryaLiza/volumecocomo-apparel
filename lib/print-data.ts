@@ -13,15 +13,25 @@ export type PrintDesign = {
 
 const printImageBaseUrl = process.env.NEXT_PUBLIC_PRINT_IMAGE_BASE_URL?.trim().replace(/\/+$/, '')
 
+const EMPTY_CATEGORY_VALUES = new Set(['null', 'uncategorized', 'none', 'n/a', 'na', '-', 'unknown'])
+
 function formatCategoryName(category: string): string {
   const normalized = category.trim().replace(/\s+/g, ' ')
-  if (!normalized || normalized.toLowerCase() === 'null' || normalized.toLowerCase() === 'uncategorized') {
+  if (!normalized || EMPTY_CATEGORY_VALUES.has(normalized.toLowerCase())) {
     return 'Other'
   }
 
   return normalized
     .toLowerCase()
     .replace(/(^|[\s&/-])([a-z])/g, (_match, separator: string, letter: string) => `${separator}${letter.toUpperCase()}`)
+}
+
+export function sortPrintCategories(categories: Iterable<string>): string[] {
+  return Array.from(new Set(categories)).sort((a, b) => {
+    if (a === 'Other') return 1
+    if (b === 'Other') return -1
+    return a.localeCompare(b)
+  })
 }
 
 export const printDesigns: PrintDesign[] = generatedPrintDesigns.map((print) => ({
@@ -38,7 +48,7 @@ export const printDesigns: PrintDesign[] = generatedPrintDesigns.map((print) => 
 
 export const printCategories = [
   'All Prints',
-  ...Array.from(new Set(printDesigns.map((print) => print.category))).sort((a, b) => a.localeCompare(b)),
+  ...sortPrintCategories(printDesigns.map((print) => print.category)),
 ]
 
 export function getPrintDesign(printId: string, color?: string): PrintDesign | undefined {

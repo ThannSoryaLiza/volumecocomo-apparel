@@ -67,7 +67,7 @@ export default function LogisticsPage() {
           </dl>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-          <Image src="/images/logistic.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/logistic1.jpg" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -91,28 +91,47 @@ export default function LogisticsPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-5 lg:gap-16 lg:px-8">
-        <div className="flex flex-col gap-6 lg:col-span-2">
+      <section className="mx-auto grid max-w-7xl items-start gap-12 px-5 py-20 sm:py-24 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        <div className="flex flex-col gap-6 lg:col-span-5">
           <SectionHeading
             eyebrow="Transit times"
             title="Indicative door-to-port timelines."
-            description="Typical port-to-port transit from Cambodia. Actual times depend on carrier, routing and season we confirm exact schedules when booking."
+            description="Typical port-to-port transit from Cambodia. Actual times depend on carrier, routing and season; we confirm exact schedules when booking."
           />
+          <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground shadow-sm">
+            <Ship className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+            <p className="leading-relaxed">
+              Weekly FCL and LCL departures from Sihanoukville and Phnom Penh ports, with pre-booked space for peak retail windows.
+            </p>
+          </div>
         </div>
-        <div className="overflow-x-auto rounded-lg border lg:col-span-3">
-          <table className="w-full min-w-[480px] text-left text-sm">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm lg:col-span-7">
+          <table className="w-full text-left text-sm">
             <caption className="sr-only">Indicative transit times from Cambodia</caption>
             <thead className="bg-primary text-primary-foreground">
               <tr>
-                <th scope="col" className="px-5 py-4 font-display font-semibold">Destination</th>
-                <th scope="col" className="px-5 py-4 font-display font-semibold">Sea freight</th>
+                <th scope="col" className="px-5 py-4 font-display text-xs font-semibold uppercase tracking-wider sm:px-6">
+                  Destination
+                </th>
+                <th scope="col" className="px-5 py-4 text-right font-display text-xs font-semibold uppercase tracking-wider sm:px-6">
+                  Sea freight
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-border">
               {transit.map((row) => (
-                <tr key={row.destination} className="border-t bg-card">
-                  <th scope="row" className="px-5 py-4 font-medium">{row.destination}</th>
-                  <td className="px-5 py-4 text-muted-foreground">{row.sea}</td>
+                <tr key={row.destination} className="transition-colors even:bg-secondary/25 hover:bg-secondary/50">
+                  <th scope="row" className="px-5 py-4 font-medium text-foreground sm:px-6">
+                    <span className="inline-flex items-center gap-2.5">
+                      <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      {row.destination}
+                    </span>
+                  </th>
+                  <td className="px-5 py-4 text-right sm:px-6">
+                    <span className="inline-block rounded-md bg-secondary px-2.5 py-1 font-mono text-xs font-semibold text-foreground sm:text-sm">
+                      {row.sea}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -121,28 +140,44 @@ export default function LogisticsPage() {
       </section>
 
       <section className="bg-primary py-24 text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="flex flex-col gap-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="flex flex-col gap-8 lg:col-span-6">
             <div className="flex flex-col gap-4">
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">Shipping services</p>
+              <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+                <span className="mr-3 inline-block h-0.5 w-8 bg-accent align-middle" aria-hidden="true" />
+                Shipping services
+              </p>
               <h2 className="font-display text-3xl font-bold leading-tight text-balance md:text-4xl">
                 Packed, documented and booked by our own team.
               </h2>
             </div>
-            <ul className="flex flex-col gap-6">
+            <ul className="flex flex-col gap-4">
               {services.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-4">
-                  <Icon className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
+                <li
+                  key={title}
+                  className="flex items-start gap-4 rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 p-5"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
                   <div>
                     <h3 className="font-display text-lg font-bold">{title}</h3>
-                    <p className="mt-1 leading-relaxed text-primary-foreground/80">{text}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-primary-foreground/80">{text}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <Image src="/images/shipping.jpg" alt="Packing team folding and bagging finished garments" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 shadow-xl lg:aspect-square">
+              <Image
+                src="/images/shipping.jpg"
+                alt="Packing team folding and bagging finished garments"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>

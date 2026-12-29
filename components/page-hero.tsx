@@ -11,14 +11,20 @@ type PageHeroProps = {
 export function PageHero({ eyebrow, title, description, image, imageAlt }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="-z-10 object-cover opacity-35" />
-      <div className="absolute inset-0 -z-10 bg-primary/55" aria-hidden="true" />
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-24 md:py-32 lg:px-8">
-        <p className="rise font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">{eyebrow}</p>
-        <h1 className="rise max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-balance md:text-6xl [animation-delay:100ms]">
+      <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/85 to-primary/50"
+        aria-hidden="true"
+      />
+      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-18 sm:gap-6 sm:py-24 md:py-28 lg:px-8">
+        <p className="rise inline-flex w-fit items-center gap-2.5 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3.5 py-1 font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent backdrop-blur-sm">
+          <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+          {eyebrow}
+        </p>
+        <h1 className="rise max-w-3xl font-display text-3xl font-bold leading-[1.08] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl [animation-delay:100ms]">
           {title}
         </h1>
-        <p className="rise max-w-2xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
+        <p className="rise max-w-2xl text-base leading-relaxed text-primary-foreground/85 text-pretty sm:text-lg [animation-delay:200ms]">
           {description}
         </p>
       </div>

@@ -64,7 +64,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans selection:bg-accent/30 selection:text-foreground;
   }
 }
 

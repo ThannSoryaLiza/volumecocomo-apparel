@@ -78,27 +78,28 @@ export default async function HomePage() {
           sizes="100vw"
           className="-z-10 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/80 to-primary/20" aria-hidden="true" />
-        <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col justify-center gap-8 px-5 py-24 lg:px-8">
-          <p className="rise font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/85 to-primary/35" aria-hidden="true" />
+        <div className="mx-auto flex min-h-[75vh] max-w-7xl flex-col justify-center gap-6 px-5 py-20 sm:gap-8 sm:py-24 lg:min-h-[82vh] lg:px-8">
+          <p className="rise inline-flex w-fit items-center gap-2.5 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent backdrop-blur-sm sm:text-sm">
+            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
             Women’s wear manufacturer · Phnom Penh, Cambodia
           </p>
-          <h1 className="rise max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-balance md:text-7xl [animation-delay:100ms]">
+          <h1 className="rise max-w-4xl font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl [animation-delay:100ms]">
             Engineered fit. Uniform precision across every size.
           </h1>
-          <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/85 text-pretty [animation-delay:200ms]">
+          <p className="rise max-w-xl text-base leading-relaxed text-primary-foreground/85 text-pretty sm:text-lg [animation-delay:200ms]">
             VolumeCocomo Apparel Inc. produces tops, dresses, shirts and skirts for global brands and retailers built on dedicated fit blocks with precision pattern grading across Missy, Petite and Plus ranges, from first prototype to final shipment.
           </p>
           <div className="rise flex flex-col gap-3 sm:flex-row [animation-delay:300ms]">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-4 font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition-all hover:-translate-y-0.5 hover:bg-accent/90"
             >
               Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href="/products"
-              className="inline-flex items-center justify-center rounded-md border border-primary-foreground/40 px-7 py-4 font-semibold hover:bg-primary-foreground/10"
+              className="inline-flex items-center justify-center rounded-md border border-primary-foreground/35 bg-primary-foreground/5 px-7 py-4 font-semibold backdrop-blur-sm transition-colors hover:bg-primary-foreground/15"
             >
               Explore Products
             </Link>
@@ -108,17 +109,17 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="Factory at a glance" className="border-b bg-card">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 lg:grid-cols-4 lg:px-8">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border lg:grid-cols-4">
           {highlights.map((item) => (
-            <div key={item.label} className="flex flex-col gap-1 border-l py-8 pl-6 first:border-l-0 [&:nth-child(3)]:border-l-0 lg:[&:nth-child(3)]:border-l">
-              <dt className="order-2 text-sm text-muted-foreground">{item.label}</dt>
-              <dd className="order-1 font-display text-3xl font-bold tracking-tight text-primary md:text-4xl">{item.value}</dd>
+            <div key={item.label} className="flex flex-col gap-1 bg-card px-5 py-7 sm:px-6 sm:py-8 lg:px-8">
+              <dt className="order-2 text-xs text-muted-foreground sm:text-sm">{item.label}</dt>
+              <dd className="order-1 font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl md:text-4xl">{item.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div className="flex flex-col gap-6">
           <SectionHeading
             eyebrow="Who we are"
@@ -130,20 +131,20 @@ export default async function HomePage() {
           <p className="leading-relaxed text-muted-foreground">
           Supported by over 200 team members and integrated in-house workflows including CAD pattern engineering, pre-production sampling, fabric and trim sourcing, inline quality control and export logistics, we execute seasonal tech packs into standardized knit and woven programs built for spec accuracy, consistent grading and on-time shipment. 
           </p>
-          <Link href="/factory-profile" className="inline-flex items-center gap-2 font-semibold text-primary hover:gap-3 transition-all">
+          <Link href="/factory-profile" className="inline-flex w-fit items-center gap-2 font-semibold text-primary transition-all hover:gap-3">
             Read our story <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="grid grid-cols-5 grid-rows-5 gap-4">
-          <div className="relative col-span-3 row-span-5 overflow-hidden rounded-lg">
-            <Image src="/images/cap-sewing.webp" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
+        <div className="grid min-h-[340px] grid-cols-5 grid-rows-5 gap-3 sm:min-h-[420px] sm:gap-4 lg:min-h-[460px]">
+          <div className="group relative col-span-3 row-span-5 overflow-hidden rounded-xl shadow-md">
+            <Image src="/images/cap-sewing.webp" alt="Seamstress guiding floral fabric through a sewing machine" fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
-          <div className="relative col-span-2 row-span-3 overflow-hidden rounded-lg">
-            <Image src="/images/factory.jpg" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+          <div className="group relative col-span-2 row-span-3 overflow-hidden rounded-xl shadow-md">
+            <Image src="/images/factory.jpg" alt="Exterior of the VolumenCocomo Apparel factory building" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
-          <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-lg bg-accent p-5 text-accent-foreground">
-            <p className="font-display text-3xl font-bold">Since 1996 </p>
-            <p className="text-sm">First Factory in Los Angeles</p>
+          <div className="col-span-2 row-span-2 flex flex-col justify-center rounded-xl bg-accent p-4 text-accent-foreground shadow-md sm:p-5">
+            <p className="font-display text-2xl font-bold sm:text-3xl">Since 1996</p>
+            <p className="text-xs font-medium sm:text-sm">First Factory in Los Angeles</p>
           </div>
         </div>
       </section>
@@ -202,46 +203,52 @@ export default async function HomePage() {
               From tech pack to loaded container, under one roof.
             </h2>
           </div>
-          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step, index) => (
               <li
                 key={step.title}
                 style={{ animationDelay: `${index * 100}ms` }}
-                className="rise group flex flex-col gap-4 rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-accent/70 hover:bg-primary-foreground/10 hover:shadow-lg motion-reduce:transition-none"
+                className="rise group flex flex-col overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary-foreground/[0.04] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-accent/60 hover:bg-primary-foreground/[0.08] hover:shadow-lg motion-reduce:transition-none"
               >
-                <div className="relative aspect-square overflow-hidden rounded-lg">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-foreground/5">
                   <Image
                     src={step.image}
-                    alt=""
+                    alt={step.title}
                     fill
-                    sizes="(min-width: 1024px) 20vw, 50vw"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                   />
+                  <span className="absolute left-3 top-3 rounded-full bg-primary/85 px-2.5 py-1 font-display text-[11px] font-semibold uppercase tracking-widest text-accent backdrop-blur-sm">
+                    Step {String(index + 1).padStart(2, '0')}
+                  </span>
                 </div>
-                <p className="font-display text-xs font-semibold uppercase tracking-widest text-accent">Step {index + 1}</p>
-                <h4 className="font-display text-lg font-bold">{step.title}</h4>
-                <p className="text-sm leading-relaxed text-primary-foreground/75">{step.text}</p>
+                <div className="flex flex-1 flex-col gap-2 p-5">
+                  <h3 className="font-display text-base font-bold tracking-tight text-primary-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-primary-foreground/75">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
-        <div className="relative min-h-96 overflow-hidden rounded-lg">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="relative min-h-72 overflow-hidden rounded-xl shadow-md sm:min-h-96">
           <Image src="/images/showroom1.jpg" alt="The VolumenCocomo Apparel production team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-8">
           <SectionHeading eyebrow="Why partner with us" title="The advantages of producing with VolumeCocomo in Cambodia." />
-          <ul className="flex flex-col gap-6">
+          <ul className="flex flex-col gap-3">
             {reasons.map((reason) => (
-              <li key={reason.title} className="flex gap-4">
-                <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+              <li key={reason.title} className="flex gap-4 rounded-xl border border-transparent p-4 transition-colors hover:border-border hover:bg-card">
+                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-sm">
                   <Check className="size-4" aria-hidden="true" />
                 </span>
                 <div className="flex flex-col gap-1">
                   <h3 className="font-display text-lg font-bold">{reason.title}</h3>
-                  <p className="leading-relaxed text-muted-foreground">{reason.text}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{reason.text}</p>
                 </div>
               </li>
             ))}
