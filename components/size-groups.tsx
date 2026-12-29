@@ -41,7 +41,7 @@ export function SizeGroups({ compact = false }: { compact?: boolean }) {
               <h3 className="font-display text-2xl font-bold tracking-tight transition-colors duration-300 group-hover:text-primary">
                 {group.label}
               </h3>
-              <span className="rounded-sm bg-primary px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-widest text-primary-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+              <span className="shrink-0 whitespace-nowrap rounded-sm bg-primary px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-widest text-primary-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
                 Size group
               </span>
             </div>

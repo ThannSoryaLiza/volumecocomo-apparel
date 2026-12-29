@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { CalendarCheck, Handshake, Video } from 'lucide-react'
+import { ArrowUpRight, CalendarCheck, Handshake, Video } from 'lucide-react'
 import { PageHero, SectionHeading } from '@/components/page-hero'
 import { CtaBand } from '@/components/cta-band'
 import { getPartnerCards } from '@/lib/partner-data'
@@ -278,16 +278,28 @@ export default async function ShowroomPage() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <h2 className="text-center font-display text-2xl font-bold uppercase tracking-[0.16em] md:text-3xl">
-              TEXTILE &amp; PRINT ARCHIVE
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+              <h2 className="font-display text-xl font-bold uppercase tracking-[0.16em] sm:text-2xl md:text-3xl">
+                TEXTILE &amp; PRINT ARCHIVE
+              </h2>
+              <Link
+                href="/print"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-card px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primary shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:text-sm"
+              >
+                View All
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
               {printDesigns.slice(0, 4).map((print) => (
                 <Link
                   key={`${print.printId}-${print.color}`}
                   href={getPrintDetailHref(print)}
                   aria-label={`View print ${print.printId} details`}
-                  className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-muted"
+                  className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
                 >
                   <Image
                     src={print.image}
@@ -296,15 +308,15 @@ export default async function ShowroomPage() {
                     sizes="(min-width: 768px) 25vw, 50vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  <span className="absolute bottom-2.5 left-2.5 rounded-full border border-border/80 bg-background/90 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-foreground shadow-xs backdrop-blur-xs">
+                    {print.printId}
+                  </span>
+                  <span className="absolute bottom-2.5 right-2.5 flex size-7 translate-y-1.5 items-center justify-center rounded-full bg-background/95 text-foreground opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </span>
                 </Link>
               ))}
             </div>
-            <Link
-              href="/print"
-              className="inline-flex self-center items-center justify-center rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              View All
-            </Link>
           </div>
         </div>
       </section>

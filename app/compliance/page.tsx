@@ -111,9 +111,30 @@ const compliance = [
 ]
 
 const certifications = [
-  { image: '/images/ILO.webp', alt: 'ILO qualified certified facility logo' },
-  { image: '/images/global-cert.webp', alt: 'Global Winfashion network certified facility logo' },
-  { image: '/images/c-tpat.webp', alt: 'Certified member logo' },
+  {
+    image: '/images/ILO.webp',
+    alt: 'ILO qualified certified facility logo',
+    badge: 'Labor Standards',
+    title: 'ILO Qualified Facility',
+    subtitle: 'Certified Facility #99999',
+    summary: 'Independent workplace assessments supporting fair labor practices, safe working conditions, and transparent compliance.',
+  },
+  {
+    image: '/images/global-cert.webp',
+    alt: 'Global Winfashion network certified facility logo',
+    badge: 'Network Certified',
+    title: 'Global Winfashion',
+    subtitle: 'Authorized Network Facility',
+    summary: 'Connected quality, production visibility, and multi-hub operational coordination across Los Angeles and Cambodia.',
+  },
+  {
+    image: '/images/c-tpat.webp',
+    alt: 'Certified member logo',
+    badge: 'Supply Chain Security',
+    title: 'C-TPAT Certified Member',
+    subtitle: 'Member #25722971',
+    summary: 'Verified customs-trade partnership standards protecting cargo integrity and secure international export logistics.',
+  },
 ]
 
 export default function CompliancePage() {
@@ -252,19 +273,23 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-          <SectionHeading eyebrow="Certifications & Compliance"  title="Verified standards. Transparent accountability." align="center" />
-          <p className="text-lg font-medium leading-relaxed">
-            We are committed to maintaining recognized industry standards through independent audits, compliance assessments and continuous improvement programs. Our certification and audit documentation supports transparency in manufacturing practices, workplace conditions, product quality and operational responsibility.
-          </p>
-          <p className="text-sm text-muted-foreground">We welcome customers and business partners to review applicable certifications, audit reports and compliance documentation.</p>
+      <section className="bg-secondary/35 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+            <SectionHeading eyebrow="Certifications & Compliance" title="Verified standards. Transparent accountability." align="center" />
+            <p className="text-base font-medium leading-relaxed text-foreground/90 sm:text-lg">
+              We are committed to maintaining recognized industry standards through independent audits, compliance assessments and continuous improvement programs. Our certification and audit documentation supports transparency in manufacturing practices, workplace conditions, product quality and operational responsibility.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              We welcome customers and business partners to review applicable certifications, audit reports and compliance documentation.
+            </p>
+          </div>
+          <ul aria-label="Certifications" className="mx-auto mt-12 grid w-full max-w-6xl gap-6 sm:grid-cols-3">
+            {certifications.map((certification) => (
+              <CertificationCard key={certification.image} {...certification} />
+            ))}
+          </ul>
         </div>
-        <ul aria-label="Certifications" className="mx-auto mt-12 grid w-full max-w-5xl gap-6 sm:grid-cols-3">
-          {certifications.map((certification) => (
-            <CertificationCard key={certification.image} {...certification} />
-          ))}
-        </ul>
       </section>
 
       <CtaBand />

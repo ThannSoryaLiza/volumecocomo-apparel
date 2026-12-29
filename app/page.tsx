@@ -177,22 +177,28 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="flex flex-col gap-6 lg:col-span-2">
+      <section className="mx-auto flex max-w-7xl flex-col gap-12 px-5 py-24 lg:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
             <SectionHeading
               eyebrow="Size groups"
               title="Three fit blocks, one consistent standard."
               description="Every category we produce is available in Missy, Petite and Plus. Each group is developed on its own block, not simply scaled up or down."
             />
-            <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
-              <Image src="/images/size1.webp" alt="Three models wearing garments in Petite, Missy and Plus sizes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+          </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+              <Image
+                src="/images/size1.webp"
+                alt="Three models wearing garments in Petite, Missy and Plus sizes"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-contain p-2"
+              />
             </div>
           </div>
-          <div className="flex flex-col justify-end lg:col-span-3">
-            <SizeGroups />
-          </div>
         </div>
+        <SizeGroups />
       </section>
 
       <section className="bg-primary py-24 text-primary-foreground">
