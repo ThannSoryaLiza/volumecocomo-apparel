@@ -43,6 +43,7 @@ const CATEGORY_MAP: Record<string, { category: ProductCategoryName; categorySlug
 }
 
 const PLACEHOLDER_IMAGE = '/images/dress-photo-placeholder.svg'
+const HIDDEN_PRODUCT_IDS = new Set(['106415-3AJC813J93421H-NAVY-LILTE'])
 
 function mapDbGarmentToProduct(row: ActualDress): ProductItem | null {
   const printNo = row.printno?.trim()
@@ -150,8 +151,12 @@ export async function getMergedCatalog(): Promise<{
     }
   })
 
-  const products = categories.flatMap((category) => category.products)
-  return { categories, products, dbLoadError }
+  const visibleCategories = categories.map((category) => ({
+    ...category,
+    products: category.products.filter((product) => !HIDDEN_PRODUCT_IDS.has(product.id)),
+  }))
+  const products = visibleCategories.flatMap((category) => category.products)
+  return { categories: visibleCategories, products, dbLoadError }
 }
 
 export async function getMergedProductById(id: string): Promise<ProductItem | undefined> {

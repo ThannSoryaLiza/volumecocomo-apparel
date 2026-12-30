@@ -166,8 +166,8 @@ export function getGarmentsByPrintId(printId: string): ProductItem[] {
 
 export const FASHION_SHOP_URL = 'https://vulomecocomo-fashion.vercel.app/'
 
-export function getGarmentEcommerceId(product: Pick<ProductItem, 'id' | 'category'>): string {
-  return product.category === 'Dress' ? product.id.split('-')[0].trim() : product.id.trim()
+export function getGarmentEcommerceId(product: Pick<ProductItem, 'id'>): string {
+  return product.id.split('-')[0].trim()
 }
 
 export function getFashionProductUrl(productId: string): string {
