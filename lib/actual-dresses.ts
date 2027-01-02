@@ -38,16 +38,15 @@ SELECT
   SUM(a.total_balance) AS total_balance,
   SUM(a.total_balance_amt) AS total_balance_amt,
   '\\\\filedisk\\egs\\ACTUALP\\' + RTRIM(a.style) + '_' + RTRIM(a.color) + '.jpg' AS img,
-  'SHIRT' AS category,
+  'PANTS' AS category,
   p.RegisterNo
 FROM v_actual_garment a WITH (NOLOCK)
 LEFT JOIN order_dashboard_temp2 d ON d.cutno = a.cutno
 LEFT JOIN v_print_pattern_register_no p
   ON p.style = CASE WHEN LEN(RTRIM(dbo.f_fabricprint(a.style))) = 4
     THEN RTRIM(dbo.f_fabricprint(a.style)) END
-WHERE LOWER(d.garment_category) LIKE '%shirt%'
+WHERE LOWER(d.garment_category) LIKE '%pants%'
   AND a.customer NOT IN ('UCATONET', 'UBELKKR', 'UBEALLSOAG')
-  AND LEN(RTRIM(dbo.f_fabricprint(a.style))) = 4
 GROUP BY a.cutno, a.customer, a.buyer, a.contractor, a.style, a.color,
   d.garment_category, p.RegisterNo
 `
@@ -67,6 +66,40 @@ const suppliedDressRows: Omit<ActualDress, 'local_image' | 'local_images' | 'dat
   { cutno: '108533', style: '3DY35E693420H', color: 'WHITE-BLACK', printno: '35E6', category: 'DRESS', RegisterNo: '00-0000-1528694' },
   { cutno: '108796', style: '9AJC11Y293421H', color: 'BLACK-SVILLA', printno: '11Y2', category: 'DRESS', RegisterNo: '00-0000-1559026' },
 ]
+
+function loadSuppliedPants(): Omit<ActualDress, 'local_image' | 'local_images' | 'data_source'>[] {
+  const filePath = path.join(process.cwd(), 'pants.txt')
+  const rows: Omit<ActualDress, 'local_image' | 'local_images' | 'data_source'>[] = []
+  if (fs.existsSync(filePath)) {
+    const [header, ...lines] = fs.readFileSync(filePath, 'utf8').split(/\r?\n/).filter(Boolean)
+    const columns = header.split('\t')
+    for (const line of lines) {
+      const values = line.split('\t')
+      const row = Object.fromEntries(columns.map((column, index) => [column, values[index]?.trim() ?? '']))
+      if (row.category?.toUpperCase() !== 'PANTS') continue
+      rows.push({
+        cutno: row.cutno,
+        style: row.style,
+        color: row.color,
+        printno: row.printno && row.printno.toUpperCase() !== 'NULL' ? row.printno : null,
+        category: 'PANTS',
+        RegisterNo: row.RegisterNo && row.RegisterNo.toUpperCase() !== 'NULL' ? row.RegisterNo : null,
+      })
+    }
+  }
+
+  for (const [cutno, style] of [
+    ['106387', '106387'],
+    ['3DY8A3294793L', '3DY8A3294793L'],
+    ['3WBA95326', '3WBA95326'],
+    ['6WBA94825U', '6WBA94825U'],
+  ]) {
+    if (!rows.some((row) => row.cutno === cutno)) {
+      rows.push({ cutno, style, color: '', printno: null, category: 'PANTS', RegisterNo: null })
+    }
+  }
+  return rows
+}
 
 function getPool() {
   if (!poolPromise) {
@@ -152,6 +185,13 @@ export async function getActualGarments() {
       ...withLocalImages(row),
       data_source: 'Local fallback' as const,
     }))
+  const suppliedPants = loadSuppliedPants()
+    .filter((row) => imagesFor(row, files).length > 0)
+    .map((row) => ({
+      ...withLocalImages(row),
+      data_source: 'Local fallback' as const,
+    }))
+  const suppliedPantCutnos = new Set(suppliedPants.map((row) => row.cutno))
   const server = process.env.DB_SERVER?.trim() ?? ''
   const privateServer = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(server)
   if (process.env.VERCEL === '1' && privateServer) return useLocalRows()
@@ -164,10 +204,14 @@ export async function getActualGarments() {
       data_source: 'DevDB' as const,
     }))
     const dbCutnos = new Set(dbRows.map((row) => row.cutno))
-    return [...dbRows, ...suppliedShirts.filter((row) => !dbCutnos.has(row.cutno))]
+    return [
+      ...dbRows,
+      ...suppliedPants.filter((row) => !dbCutnos.has(row.cutno)),
+      ...suppliedShirts.filter((row) => !dbCutnos.has(row.cutno) && !suppliedPantCutnos.has(row.cutno)),
+    ]
   } catch (error) {
     console.warn('DevDB unavailable; using the garment rows supplied for the local catalog.', error)
-    return [...useLocalRows(), ...suppliedShirts]
+    return [...useLocalRows(), ...suppliedPants, ...suppliedShirts.filter((row) => !suppliedPantCutnos.has(row.cutno))]
   }
 }
 

@@ -38,8 +38,8 @@ const CATEGORY_MAP: Record<string, { category: ProductCategoryName; categorySlug
   SHIRTS: { category: 'Shirt', categorySlug: 'shirts', label: 'Shirt' },
   DRESS: { category: 'Dress', categorySlug: 'dresses', label: 'Dress' },
   DRESSES: { category: 'Dress', categorySlug: 'dresses', label: 'Dress' },
-  SKIRT: { category: 'Skirts', categorySlug: 'skirts', label: 'Skirt' },
-  SKIRTS: { category: 'Skirts', categorySlug: 'skirts', label: 'Skirt' },
+  PANT: { category: 'Pants', categorySlug: 'pants', label: 'Pant' },
+  PANTS: { category: 'Pants', categorySlug: 'pants', label: 'Pant' },
 }
 
 const PLACEHOLDER_IMAGE = '/images/dress-photo-placeholder.svg'
