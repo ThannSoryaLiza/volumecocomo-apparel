@@ -20,8 +20,12 @@ function hasCompleteProductDetails(product: ProductItem) {
   return Boolean(
     product.id.trim() &&
       product.style?.trim() &&
-      product.color?.trim() &&
-      product.printIds?.some((printId) => printId.trim()),
+      (product.category === 'Dress'
+        ? product.views.some((view) => view.src !== '/images/dress-photo-placeholder.svg')
+        : product.color?.trim()) &&
+      (product.category === 'Dress' ||
+        product.category === 'Shirt' ||
+        product.printIds?.some((printId) => printId.trim())),
   )
 }
 
@@ -69,8 +73,8 @@ function ProductCard({
           </p>
         )}
         <div className="flex flex-col gap-0.5 text-[8px] font-bold leading-relaxed text-muted-foreground sm:text-[10px]">
-          <p className="truncate">Style: {product.style} / {displayId}</p>
-          <p className="truncate">COLOR: {product.color}</p>
+          <p className="truncate">Style: {product.style ?? 'N/A'} / {displayId}</p>
+          <p className="truncate">COLOR: {product.color ?? 'N/A'}</p>
           <p className="mt-1.5 truncate">ID : {product.registerNo}</p>
         </div>
         {matchingPrintIds.length > 0 && (

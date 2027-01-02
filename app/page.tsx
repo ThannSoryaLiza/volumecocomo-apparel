@@ -1,19 +1,19 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
-import { categories, processSteps } from '@/lib/site-data'
+import { categories } from '@/lib/site-data'
 import { SectionHeading } from '@/components/page-hero'
 import { CategoryCard } from '@/components/category-card'
 import { SizeGroups } from '@/components/size-groups'
 import { CtaBand } from '@/components/cta-band'
 import { productCatalogCategories } from '@/lib/product-catalog'
-import { getActualDresses } from '@/lib/actual-dresses'
+import { getActualGarments } from '@/lib/actual-dresses'
 import { printDesigns } from '@/lib/print-data'
 
 const highlights = [
   { value: '1,500+', label: 'Skilled team members' },
-  { value: '28', label: 'Dedicated sewing lines' },
-  { value: '7M', label: 'Garments per year' },
+  { value: '28+', label: 'Dedicated sewing lines' },
+  { value: '7M+', label: 'Garments per year' },
   { value: '98%', label: 'On-time delivery rate' },
 ]
 
@@ -43,12 +43,13 @@ const reasons = [
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const actualDresses = await getActualDresses().catch((error) => {
-    console.error('Could not load homepage dress images:', error)
+  const actualGarments = await getActualGarments().catch((error) => {
+    console.error('Could not load homepage garment images:', error)
     return []
   })
   const topSample = productCatalogCategories.find((category) => category.slug === 'tops')?.products.find((product) => product.frontImage)
-  const dressSample = actualDresses.find((dress) => dress.local_image)
+  const dressSample = actualGarments.find((garment) => garment.category === 'DRESS' && garment.local_image)
+  const shirtSample = actualGarments.find((garment) => garment.category === 'SHIRT' && garment.local_image)
   const registeredPrints = new Set(printDesigns.map((print) => print.printId.trim().toUpperCase()))
   const categorySamples: Record<string, { image?: string; style?: string; id?: string; registerNo?: string; printId?: string }> = {
     tops: topSample ? {
@@ -64,6 +65,13 @@ export default async function HomePage() {
       id: dressSample.cutno,
       registerNo: dressSample.RegisterNo ?? undefined,
       printId: dressSample.printno && registeredPrints.has(dressSample.printno.trim().toUpperCase()) ? dressSample.printno.trim() : undefined,
+    } : {},
+    shirts: shirtSample ? {
+      image: shirtSample.local_image ?? undefined,
+      style: shirtSample.style,
+      id: shirtSample.cutno,
+      registerNo: shirtSample.RegisterNo ?? undefined,
+      printId: shirtSample.printno && registeredPrints.has(shirtSample.printno.trim().toUpperCase()) ? shirtSample.printno.trim() : undefined,
     } : {},
   }
 
@@ -199,45 +207,6 @@ export default async function HomePage() {
           </div>
         </div>
         <SizeGroups />
-      </section>
-
-      <section className="bg-primary py-24 text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 lg:px-8">
-          <div className="flex max-w-3xl flex-col gap-4">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-accent">How we work</p>
-            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl">
-              From tech pack to loaded container, under one roof.
-            </h2>
-          </div>
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {processSteps.map((step, index) => (
-              <li
-                key={step.title}
-                style={{ animationDelay: `${index * 100}ms` }}
-                className="rise group flex flex-col overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary-foreground/[0.04] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-accent/60 hover:bg-primary-foreground/[0.08] hover:shadow-lg motion-reduce:transition-none"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-foreground/5">
-                  <Image
-                    src={step.image}
-                    alt={step.title}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-primary/85 px-2.5 py-1 font-display text-[11px] font-semibold uppercase tracking-widest text-accent backdrop-blur-sm">
-                    Step {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col gap-2 p-5">
-                  <h3 className="font-display text-base font-bold tracking-tight text-primary-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-primary-foreground/75">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">

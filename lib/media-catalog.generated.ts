@@ -11400,6 +11400,14 @@ export const initialMediaAssets = [
     "sizeBytes": 64204
   },
   {
+    "filename": "328H.jpg",
+    "url": "/images/328H.jpg",
+    "folder": "factory",
+    "altText": "328H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 976760
+  },
+  {
     "filename": "328K_BLK-IVORY.JPG",
     "url": "/images/328K_BLK-IVORY.JPG",
     "folder": "factory",
@@ -11462,6 +11470,14 @@ export const initialMediaAssets = [
     "altText": "32Y1 KGREEN BPINK",
     "mimeType": "image/jpeg",
     "sizeBytes": 450348
+  },
+  {
+    "filename": "331H.jpg",
+    "url": "/images/331H.jpg",
+    "folder": "factory",
+    "altText": "331H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 694880
   },
   {
     "filename": "331L_BLK-GREY.JPG",
@@ -11624,6 +11640,14 @@ export const initialMediaAssets = [
     "sizeBytes": 106624
   },
   {
+    "filename": "342H.jpg",
+    "url": "/images/342H.jpg",
+    "folder": "factory",
+    "altText": "342H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1682386
+  },
+  {
     "filename": "343O_MAGENTA-BO.JPG",
     "url": "/images/343O_MAGENTA-BO.JPG",
     "folder": "factory",
@@ -11712,6 +11736,14 @@ export const initialMediaAssets = [
     "sizeBytes": 57380
   },
   {
+    "filename": "348H.jpg",
+    "url": "/images/348H.jpg",
+    "folder": "factory",
+    "altText": "348H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 127401
+  },
+  {
     "filename": "348L_BLUE-BLK.JPG",
     "url": "/images/348L_BLUE-BLK.JPG",
     "folder": "factory",
@@ -11726,6 +11758,14 @@ export const initialMediaAssets = [
     "altText": "34Z3 NAVY FUSCOR",
     "mimeType": "image/jpeg",
     "sizeBytes": 442685
+  },
+  {
+    "filename": "350H.jpg",
+    "url": "/images/350H.jpg",
+    "folder": "factory",
+    "altText": "350H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 2030565
   },
   {
     "filename": "350K_BLK-BLUE.JPG",
@@ -11758,6 +11798,14 @@ export const initialMediaAssets = [
     "altText": "350O BURNOUT WHT",
     "mimeType": "image/jpeg",
     "sizeBytes": 136603
+  },
+  {
+    "filename": "351B.jpg",
+    "url": "/images/351B.jpg",
+    "folder": "factory",
+    "altText": "351B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 508996
   },
   {
     "filename": "351L_BLK-SILVER.JPG",
@@ -12184,6 +12232,14 @@ export const initialMediaAssets = [
     "sizeBytes": 348136
   },
   {
+    "filename": "380H.jpg",
+    "url": "/images/380H.jpg",
+    "folder": "factory",
+    "altText": "380H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 600765
+  },
+  {
     "filename": "380I_BLK-PINK.JPG",
     "url": "/images/380I_BLK-PINK.JPG",
     "folder": "factory",
@@ -12248,6 +12304,14 @@ export const initialMediaAssets = [
     "sizeBytes": 66799
   },
   {
+    "filename": "383H.jpg",
+    "url": "/images/383H.jpg",
+    "folder": "factory",
+    "altText": "383H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 478014
+  },
+  {
     "filename": "383I_BLUE-PINK.JPG",
     "url": "/images/383I_BLUE-PINK.JPG",
     "folder": "factory",
@@ -12304,6 +12368,14 @@ export const initialMediaAssets = [
     "sizeBytes": 72553
   },
   {
+    "filename": "387H.jpg",
+    "url": "/images/387H.jpg",
+    "folder": "factory",
+    "altText": "387H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 2074181
+  },
+  {
     "filename": "387I_BLK-PINK.JPG",
     "url": "/images/387I_BLK-PINK.JPG",
     "folder": "factory",
@@ -12334,6 +12406,14 @@ export const initialMediaAssets = [
     "altText": "388I BLK YELLOW",
     "mimeType": "image/jpeg",
     "sizeBytes": 92409
+  },
+  {
+    "filename": "389H.jpg",
+    "url": "/images/389H.jpg",
+    "folder": "factory",
+    "altText": "389H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 402638
   },
   {
     "filename": "389I_LAVENDR-PINK.JPG",
@@ -12382,6 +12462,14 @@ export const initialMediaAssets = [
     "altText": "38Z8 WHITE BLURED",
     "mimeType": "image/jpeg",
     "sizeBytes": 801509
+  },
+  {
+    "filename": "390H.jpg",
+    "url": "/images/390H.jpg",
+    "folder": "factory",
+    "altText": "390H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1321276
   },
   {
     "filename": "390I_BLK-GREEN.JPG",
@@ -12712,6 +12800,14 @@ export const initialMediaAssets = [
     "sizeBytes": 102903
   },
   {
+    "filename": "405H.jpg",
+    "url": "/images/405H.jpg",
+    "folder": "factory",
+    "altText": "405H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 254834
+  },
+  {
     "filename": "405L_BLK-SILVER.JPG",
     "url": "/images/405L_BLK-SILVER.JPG",
     "folder": "factory",
@@ -12726,6 +12822,14 @@ export const initialMediaAssets = [
     "altText": "405W CORAL GOLD",
     "mimeType": "image/jpeg",
     "sizeBytes": 98143
+  },
+  {
+    "filename": "406H.jpg",
+    "url": "/images/406H.jpg",
+    "folder": "factory",
+    "altText": "406H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 208337
   },
   {
     "filename": "406J_BERRY.JPG",
@@ -12758,6 +12862,14 @@ export const initialMediaAssets = [
     "altText": "40X4 BLACK BRNIVO",
     "mimeType": "image/jpeg",
     "sizeBytes": 817622
+  },
+  {
+    "filename": "411H.jpg",
+    "url": "/images/411H.jpg",
+    "folder": "factory",
+    "altText": "411H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1846511
   },
   {
     "filename": "411K_BLK-PINK.JPG",
@@ -12800,6 +12912,14 @@ export const initialMediaAssets = [
     "sizeBytes": 158265
   },
   {
+    "filename": "413H.jpg",
+    "url": "/images/413H.jpg",
+    "folder": "factory",
+    "altText": "413H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1350316
+  },
+  {
     "filename": "413L_BLK-YELLOW.JPG",
     "url": "/images/413L_BLK-YELLOW.JPG",
     "folder": "factory",
@@ -12840,6 +12960,14 @@ export const initialMediaAssets = [
     "sizeBytes": 110212
   },
   {
+    "filename": "416H.jpg",
+    "url": "/images/416H.jpg",
+    "folder": "factory",
+    "altText": "416H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1237580
+  },
+  {
     "filename": "416K_NAVY-PINK.JPG",
     "url": "/images/416K_NAVY-PINK.JPG",
     "folder": "factory",
@@ -12854,6 +12982,22 @@ export const initialMediaAssets = [
     "altText": "416O BLACK",
     "mimeType": "image/jpeg",
     "sizeBytes": 76391
+  },
+  {
+    "filename": "418B.jpg",
+    "url": "/images/418B.jpg",
+    "folder": "factory",
+    "altText": "418B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 458276
+  },
+  {
+    "filename": "418H.jpg",
+    "url": "/images/418H.jpg",
+    "folder": "factory",
+    "altText": "418H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 858744
   },
   {
     "filename": "418M_AQUA-BROWN.JPG",
@@ -12878,6 +13022,14 @@ export const initialMediaAssets = [
     "altText": "418N BLUE PURPLE",
     "mimeType": "image/jpeg",
     "sizeBytes": 140030
+  },
+  {
+    "filename": "419H.jpg",
+    "url": "/images/419H.jpg",
+    "folder": "factory",
+    "altText": "419H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 2112636
   },
   {
     "filename": "419J_IVORY-FUCSHI.JPG",
@@ -12952,6 +13104,14 @@ export const initialMediaAssets = [
     "sizeBytes": 112235
   },
   {
+    "filename": "421C.jpg",
+    "url": "/images/421C.jpg",
+    "folder": "factory",
+    "altText": "421C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 702454
+  },
+  {
     "filename": "421K_BLK-GREY.JPG",
     "url": "/images/421K_BLK-GREY.JPG",
     "folder": "factory",
@@ -13000,6 +13160,14 @@ export const initialMediaAssets = [
     "sizeBytes": 186424
   },
   {
+    "filename": "422H.jpg",
+    "url": "/images/422H.jpg",
+    "folder": "factory",
+    "altText": "422H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1794327
+  },
+  {
     "filename": "422K_BLUE-SAGE.JPG",
     "url": "/images/422K_BLUE-SAGE.JPG",
     "folder": "factory",
@@ -13038,6 +13206,22 @@ export const initialMediaAssets = [
     "altText": "422O WHITE",
     "mimeType": "image/jpeg",
     "sizeBytes": 163157
+  },
+  {
+    "filename": "424C.jpg",
+    "url": "/images/424C.jpg",
+    "folder": "factory",
+    "altText": "424C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 250657
+  },
+  {
+    "filename": "424H.jpg",
+    "url": "/images/424H.jpg",
+    "folder": "factory",
+    "altText": "424H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 143285
   },
   {
     "filename": "424K_WHITE.JPG",
@@ -13112,6 +13296,14 @@ export const initialMediaAssets = [
     "sizeBytes": 207279
   },
   {
+    "filename": "426B.jpg",
+    "url": "/images/426B.jpg",
+    "folder": "factory",
+    "altText": "426B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 405226
+  },
+  {
     "filename": "426G_AMARNTPU-WHT.JPG",
     "url": "/images/426G_AMARNTPU-WHT.JPG",
     "folder": "factory",
@@ -13158,6 +13350,14 @@ export const initialMediaAssets = [
     "altText": "427K BLK GREY",
     "mimeType": "image/jpeg",
     "sizeBytes": 53846
+  },
+  {
+    "filename": "429H.jpg",
+    "url": "/images/429H.jpg",
+    "folder": "factory",
+    "altText": "429H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1473546
   },
   {
     "filename": "429K_BLK-SILVER.JPG",
@@ -13216,6 +13416,14 @@ export const initialMediaAssets = [
     "sizeBytes": 105094
   },
   {
+    "filename": "432H.jpg",
+    "url": "/images/432H.jpg",
+    "folder": "factory",
+    "altText": "432H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1709522
+  },
+  {
     "filename": "433O_BLACK.JPG",
     "url": "/images/433O_BLACK.JPG",
     "folder": "factory",
@@ -13270,6 +13478,14 @@ export const initialMediaAssets = [
     "altText": "438K PINK BLUE",
     "mimeType": "image/jpeg",
     "sizeBytes": 64790
+  },
+  {
+    "filename": "439H.jpg",
+    "url": "/images/439H.jpg",
+    "folder": "factory",
+    "altText": "439H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1060955
   },
   {
     "filename": "439K_PINK-PURPLE.JPG",
@@ -13392,6 +13608,22 @@ export const initialMediaAssets = [
     "sizeBytes": 60228
   },
   {
+    "filename": "446H.jpg",
+    "url": "/images/446H.jpg",
+    "folder": "factory",
+    "altText": "446H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1060564
+  },
+  {
+    "filename": "447H.jpg",
+    "url": "/images/447H.jpg",
+    "folder": "factory",
+    "altText": "447H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1291109
+  },
+  {
     "filename": "447I_BLK-PINK.JPG",
     "url": "/images/447I_BLK-PINK.JPG",
     "folder": "factory",
@@ -13438,6 +13670,14 @@ export const initialMediaAssets = [
     "altText": "448L BLK ORANGE",
     "mimeType": "image/jpeg",
     "sizeBytes": 141305
+  },
+  {
+    "filename": "449H.jpg",
+    "url": "/images/449H.jpg",
+    "folder": "factory",
+    "altText": "449H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 603008
   },
   {
     "filename": "449I_PINK-BLK.JPG",
@@ -13640,12 +13880,28 @@ export const initialMediaAssets = [
     "sizeBytes": 60005
   },
   {
+    "filename": "451C.jpg",
+    "url": "/images/451C.jpg",
+    "folder": "factory",
+    "altText": "451C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 359043
+  },
+  {
     "filename": "451I_BRN-PINK.JPG",
     "url": "/images/451I_BRN-PINK.JPG",
     "folder": "factory",
     "altText": "451I BRN PINK",
     "mimeType": "image/jpeg",
     "sizeBytes": 86028
+  },
+  {
+    "filename": "452H.jpg",
+    "url": "/images/452H.jpg",
+    "folder": "factory",
+    "altText": "452H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 359926
   },
   {
     "filename": "452M_BLACK-WHITE.JPG",
@@ -13662,6 +13918,14 @@ export const initialMediaAssets = [
     "altText": "452N NAVY WHT",
     "mimeType": "image/jpeg",
     "sizeBytes": 63072
+  },
+  {
+    "filename": "453H.jpg",
+    "url": "/images/453H.jpg",
+    "folder": "factory",
+    "altText": "453H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1036380
   },
   {
     "filename": "453K_PINK-CHAR.JPG",
@@ -13712,12 +13976,36 @@ export const initialMediaAssets = [
     "sizeBytes": 155650
   },
   {
+    "filename": "458B.jpg",
+    "url": "/images/458B.jpg",
+    "folder": "factory",
+    "altText": "458B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 277970
+  },
+  {
     "filename": "458K_ORAN-YELLOW.JPG",
     "url": "/images/458K_ORAN-YELLOW.JPG",
     "folder": "factory",
     "altText": "458K ORAN YELLOW",
     "mimeType": "image/jpeg",
     "sizeBytes": 107610
+  },
+  {
+    "filename": "459B.jpg",
+    "url": "/images/459B.jpg",
+    "folder": "factory",
+    "altText": "459B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 378376
+  },
+  {
+    "filename": "459H.jpg",
+    "url": "/images/459H.jpg",
+    "folder": "factory",
+    "altText": "459H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 656311
   },
   {
     "filename": "45N0_CORGLW-NICAP.JPG",
@@ -13776,12 +14064,52 @@ export const initialMediaAssets = [
     "sizeBytes": 28898
   },
   {
+    "filename": "460H.jpg",
+    "url": "/images/460H.jpg",
+    "folder": "factory",
+    "altText": "460H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 592341
+  },
+  {
+    "filename": "461H.jpg",
+    "url": "/images/461H.jpg",
+    "folder": "factory",
+    "altText": "461H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 975151
+  },
+  {
+    "filename": "462D.jpg",
+    "url": "/images/462D.jpg",
+    "folder": "factory",
+    "altText": "462D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 316577
+  },
+  {
     "filename": "462O_GRAY-WHITE.JPG",
     "url": "/images/462O_GRAY-WHITE.JPG",
     "folder": "factory",
     "altText": "462O GRAY WHITE",
     "mimeType": "image/jpeg",
     "sizeBytes": 99198
+  },
+  {
+    "filename": "463D.jpg",
+    "url": "/images/463D.jpg",
+    "folder": "factory",
+    "altText": "463D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 462194
+  },
+  {
+    "filename": "463H.jpg",
+    "url": "/images/463H.jpg",
+    "folder": "factory",
+    "altText": "463H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 431508
   },
   {
     "filename": "463M_GREY-BLK.JPG",
@@ -13798,6 +14126,14 @@ export const initialMediaAssets = [
     "altText": "463O BLK KHAKI",
     "mimeType": "image/jpeg",
     "sizeBytes": 432904
+  },
+  {
+    "filename": "464H.jpg",
+    "url": "/images/464H.jpg",
+    "folder": "factory",
+    "altText": "464H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 200206
   },
   {
     "filename": "465N_BLACK-WHITE.JPG",
@@ -13832,12 +14168,28 @@ export const initialMediaAssets = [
     "sizeBytes": 77660
   },
   {
+    "filename": "468H.jpg",
+    "url": "/images/468H.jpg",
+    "folder": "factory",
+    "altText": "468H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1332566
+  },
+  {
     "filename": "468L_PINK-BLK.JPG",
     "url": "/images/468L_PINK-BLK.JPG",
     "folder": "factory",
     "altText": "468L PINK BLK",
     "mimeType": "image/jpeg",
     "sizeBytes": 86880
+  },
+  {
+    "filename": "469H.jpg",
+    "url": "/images/469H.jpg",
+    "folder": "factory",
+    "altText": "469H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 390266
   },
   {
     "filename": "469L_BLK-WHT.JPG",
@@ -13968,6 +14320,14 @@ export const initialMediaAssets = [
     "sizeBytes": 59788
   },
   {
+    "filename": "471C.jpg",
+    "url": "/images/471C.jpg",
+    "folder": "factory",
+    "altText": "471C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 931049
+  },
+  {
     "filename": "472I_BLK-FUCHSIA.JPG",
     "url": "/images/472I_BLK-FUCHSIA.JPG",
     "folder": "factory",
@@ -14024,6 +14384,22 @@ export const initialMediaAssets = [
     "sizeBytes": 108493
   },
   {
+    "filename": "475A.jpg",
+    "url": "/images/475A.jpg",
+    "folder": "factory",
+    "altText": "475A",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 751547
+  },
+  {
+    "filename": "475H.jpg",
+    "url": "/images/475H.jpg",
+    "folder": "factory",
+    "altText": "475H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 485295
+  },
+  {
     "filename": "475I_RED-BLK.JPG",
     "url": "/images/475I_RED-BLK.JPG",
     "folder": "factory",
@@ -14072,6 +14448,14 @@ export const initialMediaAssets = [
     "sizeBytes": 156594
   },
   {
+    "filename": "477H.jpg",
+    "url": "/images/477H.jpg",
+    "folder": "factory",
+    "altText": "477H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 695573
+  },
+  {
     "filename": "477I_TAUPE-GREEN.JPG",
     "url": "/images/477I_TAUPE-GREEN.JPG",
     "folder": "factory",
@@ -14118,6 +14502,14 @@ export const initialMediaAssets = [
     "altText": "478N TURQ SILVER",
     "mimeType": "image/jpeg",
     "sizeBytes": 130315
+  },
+  {
+    "filename": "479H.jpg",
+    "url": "/images/479H.jpg",
+    "folder": "factory",
+    "altText": "479H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 917280
   },
   {
     "filename": "479I_BLK-RED.JPG",
@@ -14240,6 +14632,22 @@ export const initialMediaAssets = [
     "sizeBytes": 133448
   },
   {
+    "filename": "482A.jpg",
+    "url": "/images/482A.jpg",
+    "folder": "factory",
+    "altText": "482A",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 572161
+  },
+  {
+    "filename": "482C.jpg",
+    "url": "/images/482C.jpg",
+    "folder": "factory",
+    "altText": "482C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 356881
+  },
+  {
     "filename": "482I_NAVY-PINK.JPG",
     "url": "/images/482I_NAVY-PINK.JPG",
     "folder": "factory",
@@ -14310,6 +14718,14 @@ export const initialMediaAssets = [
     "altText": "488M BLK CREAM",
     "mimeType": "image/jpeg",
     "sizeBytes": 508774
+  },
+  {
+    "filename": "489H.jpg",
+    "url": "/images/489H.jpg",
+    "folder": "factory",
+    "altText": "489H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1474531
   },
   {
     "filename": "489I_FUCHSIA-PURP.JPG",
@@ -14384,6 +14800,14 @@ export const initialMediaAssets = [
     "sizeBytes": 563196
   },
   {
+    "filename": "490H.jpg",
+    "url": "/images/490H.jpg",
+    "folder": "factory",
+    "altText": "490H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 700149
+  },
+  {
     "filename": "490I_RED-PURPLE.JPG",
     "url": "/images/490I_RED-PURPLE.JPG",
     "folder": "factory",
@@ -14440,12 +14864,28 @@ export const initialMediaAssets = [
     "sizeBytes": 91277
   },
   {
+    "filename": "494A.jpg",
+    "url": "/images/494A.jpg",
+    "folder": "factory",
+    "altText": "494A",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 382042
+  },
+  {
     "filename": "494I_BLUE-GREEN.JPG",
     "url": "/images/494I_BLUE-GREEN.JPG",
     "folder": "factory",
     "altText": "494I BLUE GREEN",
     "mimeType": "image/jpeg",
     "sizeBytes": 59313
+  },
+  {
+    "filename": "495C.jpg",
+    "url": "/images/495C.jpg",
+    "folder": "factory",
+    "altText": "495C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 515543
   },
   {
     "filename": "495I_PURPLE-RED.JPG",
@@ -14478,6 +14918,14 @@ export const initialMediaAssets = [
     "altText": "497I BLK FUCHSIA",
     "mimeType": "image/jpeg",
     "sizeBytes": 64594
+  },
+  {
+    "filename": "498H.jpg",
+    "url": "/images/498H.jpg",
+    "folder": "factory",
+    "altText": "498H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1232822
   },
   {
     "filename": "498I_BLUE-YELLOW.JPG",
@@ -14640,6 +15088,14 @@ export const initialMediaAssets = [
     "sizeBytes": 112882
   },
   {
+    "filename": "502C.jpg",
+    "url": "/images/502C.jpg",
+    "folder": "factory",
+    "altText": "502C",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 429157
+  },
+  {
     "filename": "502I_PINK-BLK.JPG",
     "url": "/images/502I_PINK-BLK.JPG",
     "folder": "factory",
@@ -14768,6 +15224,14 @@ export const initialMediaAssets = [
     "sizeBytes": 557221
   },
   {
+    "filename": "511H.jpg",
+    "url": "/images/511H.jpg",
+    "folder": "factory",
+    "altText": "511H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 252738
+  },
+  {
     "filename": "511I_BLUE-YELLOW.JPG",
     "url": "/images/511I_BLUE-YELLOW.JPG",
     "folder": "factory",
@@ -14776,12 +15240,28 @@ export const initialMediaAssets = [
     "sizeBytes": 129805
   },
   {
+    "filename": "512H.jpg",
+    "url": "/images/512H.jpg",
+    "folder": "factory",
+    "altText": "512H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 215329
+  },
+  {
     "filename": "512I_PURPLE-BLUE.JPG",
     "url": "/images/512I_PURPLE-BLUE.JPG",
     "folder": "factory",
     "altText": "512I PURPLE BLUE",
     "mimeType": "image/jpeg",
     "sizeBytes": 141946
+  },
+  {
+    "filename": "513H.jpg",
+    "url": "/images/513H.jpg",
+    "folder": "factory",
+    "altText": "513H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 298739
   },
   {
     "filename": "513I_BLK-RED.JPG",
@@ -14816,6 +15296,14 @@ export const initialMediaAssets = [
     "sizeBytes": 116287
   },
   {
+    "filename": "515H.jpg",
+    "url": "/images/515H.jpg",
+    "folder": "factory",
+    "altText": "515H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1442248
+  },
+  {
     "filename": "516M_PINK-BLUE.JPG",
     "url": "/images/516M_PINK-BLUE.JPG",
     "folder": "factory",
@@ -14840,6 +15328,14 @@ export const initialMediaAssets = [
     "sizeBytes": 59772
   },
   {
+    "filename": "519D.jpg",
+    "url": "/images/519D.jpg",
+    "folder": "factory",
+    "altText": "519D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1294232
+  },
+  {
     "filename": "51X2_WHITE-SILBLU.JPG",
     "url": "/images/51X2_WHITE-SILBLU.JPG",
     "folder": "factory",
@@ -14854,6 +15350,14 @@ export const initialMediaAssets = [
     "altText": "51Z6 RED LOTUSJAV",
     "mimeType": "image/jpeg",
     "sizeBytes": 922856
+  },
+  {
+    "filename": "520H.jpg",
+    "url": "/images/520H.jpg",
+    "folder": "factory",
+    "altText": "520H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1035350
   },
   {
     "filename": "520L_BLACK-GOLD.JPG",
@@ -14902,6 +15406,14 @@ export const initialMediaAssets = [
     "altText": "523M PINK BLK",
     "mimeType": "image/jpeg",
     "sizeBytes": 178772
+  },
+  {
+    "filename": "524H.jpg",
+    "url": "/images/524H.jpg",
+    "folder": "factory",
+    "altText": "524H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1369440
   },
   {
     "filename": "524K_BLUE-FUCHSIA.JPG",
@@ -15048,6 +15560,14 @@ export const initialMediaAssets = [
     "sizeBytes": 131374
   },
   {
+    "filename": "531H.jpg",
+    "url": "/images/531H.jpg",
+    "folder": "factory",
+    "altText": "531H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 827190
+  },
+  {
     "filename": "531N_TURQ-GREEN.JPG",
     "url": "/images/531N_TURQ-GREEN.JPG",
     "folder": "factory",
@@ -15064,12 +15584,28 @@ export const initialMediaAssets = [
     "sizeBytes": 75717
   },
   {
+    "filename": "532D.jpg",
+    "url": "/images/532D.jpg",
+    "folder": "factory",
+    "altText": "532D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 389082
+  },
+  {
     "filename": "533L_BLK-WHT.JPG",
     "url": "/images/533L_BLK-WHT.JPG",
     "folder": "factory",
     "altText": "533L BLK WHT",
     "mimeType": "image/jpeg",
     "sizeBytes": 60891
+  },
+  {
+    "filename": "534H.jpg",
+    "url": "/images/534H.jpg",
+    "folder": "factory",
+    "altText": "534H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 681163
   },
   {
     "filename": "534N_IVORY-BLK.JPG",
@@ -15080,6 +15616,14 @@ export const initialMediaAssets = [
     "sizeBytes": 332384
   },
   {
+    "filename": "535H.jpg",
+    "url": "/images/535H.jpg",
+    "folder": "factory",
+    "altText": "535H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 704072
+  },
+  {
     "filename": "535L_GREY-BLK.JPG",
     "url": "/images/535L_GREY-BLK.JPG",
     "folder": "factory",
@@ -15088,12 +15632,28 @@ export const initialMediaAssets = [
     "sizeBytes": 58619
   },
   {
+    "filename": "537H.jpg",
+    "url": "/images/537H.jpg",
+    "folder": "factory",
+    "altText": "537H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1158014
+  },
+  {
     "filename": "537L_RED-BROWN.JPG",
     "url": "/images/537L_RED-BROWN.JPG",
     "folder": "factory",
     "altText": "537L RED BROWN",
     "mimeType": "image/jpeg",
     "sizeBytes": 71392
+  },
+  {
+    "filename": "538H.jpg",
+    "url": "/images/538H.jpg",
+    "folder": "factory",
+    "altText": "538H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 782667
   },
   {
     "filename": "538M_BLACK-FLOCK.JPG",
@@ -15120,6 +15680,14 @@ export const initialMediaAssets = [
     "sizeBytes": 103016
   },
   {
+    "filename": "540H.jpg",
+    "url": "/images/540H.jpg",
+    "folder": "factory",
+    "altText": "540H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 992901
+  },
+  {
     "filename": "540N_DKBROWN-YELL.JPG",
     "url": "/images/540N_DKBROWN-YELL.JPG",
     "folder": "factory",
@@ -15144,12 +15712,28 @@ export const initialMediaAssets = [
     "sizeBytes": 175009
   },
   {
+    "filename": "542B.jpg",
+    "url": "/images/542B.jpg",
+    "folder": "factory",
+    "altText": "542B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 467422
+  },
+  {
     "filename": "542K_PINK-BLK.JPG",
     "url": "/images/542K_PINK-BLK.JPG",
     "folder": "factory",
     "altText": "542K PINK BLK",
     "mimeType": "image/jpeg",
     "sizeBytes": 65301
+  },
+  {
+    "filename": "543B.jpg",
+    "url": "/images/543B.jpg",
+    "folder": "factory",
+    "altText": "543B",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 706552
   },
   {
     "filename": "543I_BLK-WHT.JPG",
@@ -15208,6 +15792,14 @@ export const initialMediaAssets = [
     "sizeBytes": 115260
   },
   {
+    "filename": "547H.jpg",
+    "url": "/images/547H.jpg",
+    "folder": "factory",
+    "altText": "547H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 998416
+  },
+  {
     "filename": "547K_BLUE-GREEN.JPG",
     "url": "/images/547K_BLUE-GREEN.JPG",
     "folder": "factory",
@@ -15222,6 +15814,14 @@ export const initialMediaAssets = [
     "altText": "547M CHARCO GREY",
     "mimeType": "image/jpeg",
     "sizeBytes": 173094
+  },
+  {
+    "filename": "548H.jpg",
+    "url": "/images/548H.jpg",
+    "folder": "factory",
+    "altText": "548H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 822160
   },
   {
     "filename": "548K_WHITE.JPG",
@@ -15280,6 +15880,14 @@ export const initialMediaAssets = [
     "sizeBytes": 608749
   },
   {
+    "filename": "550H.jpg",
+    "url": "/images/550H.jpg",
+    "folder": "factory",
+    "altText": "550H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 731293
+  },
+  {
     "filename": "550K_BLK-CORAL.JPG",
     "url": "/images/550K_BLK-CORAL.JPG",
     "folder": "factory",
@@ -15304,6 +15912,14 @@ export const initialMediaAssets = [
     "sizeBytes": 61936
   },
   {
+    "filename": "552H.jpg",
+    "url": "/images/552H.jpg",
+    "folder": "factory",
+    "altText": "552H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1019543
+  },
+  {
     "filename": "552M_BLACK-RED.JPG",
     "url": "/images/552M_BLACK-RED.JPG",
     "folder": "factory",
@@ -15320,12 +15936,28 @@ export const initialMediaAssets = [
     "sizeBytes": 153398
   },
   {
+    "filename": "553H.jpg",
+    "url": "/images/553H.jpg",
+    "folder": "factory",
+    "altText": "553H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1522285
+  },
+  {
     "filename": "553O_BLK-DENIM.JPG",
     "url": "/images/553O_BLK-DENIM.JPG",
     "folder": "factory",
     "altText": "553O BLK DENIM",
     "mimeType": "image/jpeg",
     "sizeBytes": 82190
+  },
+  {
+    "filename": "554H.jpg",
+    "url": "/images/554H.jpg",
+    "folder": "factory",
+    "altText": "554H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 796346
   },
   {
     "filename": "554O_SILVER-RED.JPG",
@@ -15336,12 +15968,36 @@ export const initialMediaAssets = [
     "sizeBytes": 152274
   },
   {
+    "filename": "555A.jpg",
+    "url": "/images/555A.jpg",
+    "folder": "factory",
+    "altText": "555A",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 348087
+  },
+  {
     "filename": "557O_SILVER-GRAY.JPG",
     "url": "/images/557O_SILVER-GRAY.JPG",
     "folder": "factory",
     "altText": "557O SILVER GRAY",
     "mimeType": "image/jpeg",
     "sizeBytes": 183628
+  },
+  {
+    "filename": "558H.jpg",
+    "url": "/images/558H.jpg",
+    "folder": "factory",
+    "altText": "558H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1208688
+  },
+  {
+    "filename": "559H.jpg",
+    "url": "/images/559H.jpg",
+    "folder": "factory",
+    "altText": "559H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 369658
   },
   {
     "filename": "55Y2_AWHT-TOFEBLK.JPG",
@@ -15400,12 +16056,44 @@ export const initialMediaAssets = [
     "sizeBytes": 151716
   },
   {
+    "filename": "560D.jpg",
+    "url": "/images/560D.jpg",
+    "folder": "factory",
+    "altText": "560D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 482285
+  },
+  {
+    "filename": "561H.jpg",
+    "url": "/images/561H.jpg",
+    "folder": "factory",
+    "altText": "561H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1038518
+  },
+  {
     "filename": "561O_BLK-YELLOW.JPG",
     "url": "/images/561O_BLK-YELLOW.JPG",
     "folder": "factory",
     "altText": "561O BLK YELLOW",
     "mimeType": "image/jpeg",
     "sizeBytes": 110453
+  },
+  {
+    "filename": "562D.jpg",
+    "url": "/images/562D.jpg",
+    "folder": "factory",
+    "altText": "562D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 292098
+  },
+  {
+    "filename": "562H.jpg",
+    "url": "/images/562H.jpg",
+    "folder": "factory",
+    "altText": "562H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 75114
   },
   {
     "filename": "563O_BLK-SILVER.JPG",
@@ -15424,12 +16112,36 @@ export const initialMediaAssets = [
     "sizeBytes": 220154
   },
   {
+    "filename": "566D.jpg",
+    "url": "/images/566D.jpg",
+    "folder": "factory",
+    "altText": "566D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 392414
+  },
+  {
+    "filename": "568D.jpg",
+    "url": "/images/568D.jpg",
+    "folder": "factory",
+    "altText": "568D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 823452
+  },
+  {
     "filename": "568I_BROWN-TURQ.JPG",
     "url": "/images/568I_BROWN-TURQ.JPG",
     "folder": "factory",
     "altText": "568I BROWN TURQ",
     "mimeType": "image/jpeg",
     "sizeBytes": 119196
+  },
+  {
+    "filename": "569H.jpg",
+    "url": "/images/569H.jpg",
+    "folder": "factory",
+    "altText": "569H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 510606
   },
   {
     "filename": "569K_HEATHERCHARC.JPG",
@@ -15488,12 +16200,36 @@ export const initialMediaAssets = [
     "sizeBytes": 62418
   },
   {
+    "filename": "572D.jpg",
+    "url": "/images/572D.jpg",
+    "folder": "factory",
+    "altText": "572D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 119872
+  },
+  {
+    "filename": "573D.jpg",
+    "url": "/images/573D.jpg",
+    "folder": "factory",
+    "altText": "573D",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 195149
+  },
+  {
     "filename": "573K_WHT-CHARCOAL.JPG",
     "url": "/images/573K_WHT-CHARCOAL.JPG",
     "folder": "factory",
     "altText": "573K WHT CHARCOAL",
     "mimeType": "image/jpeg",
     "sizeBytes": 125613
+  },
+  {
+    "filename": "574H.jpg",
+    "url": "/images/574H.jpg",
+    "folder": "factory",
+    "altText": "574H",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 478562
   },
   {
     "filename": "575M_BLUE-PINK.JPG",
@@ -21309,7 +22045,7 @@ export const initialMediaAssets = [
     "folder": "factory",
     "altText": "dress photo placeholder",
     "mimeType": "image/svg+xml",
-    "sizeBytes": 601
+    "sizeBytes": 608
   },
   {
     "filename": "Dress.webp",
@@ -21318,46 +22054,6 @@ export const initialMediaAssets = [
     "altText": "Dress",
     "mimeType": "image/webp",
     "sizeBytes": 136116
-  },
-  {
-    "filename": "dress1.webp",
-    "url": "/images/dress1.webp",
-    "folder": "factory",
-    "altText": "dress1",
-    "mimeType": "image/webp",
-    "sizeBytes": 157762
-  },
-  {
-    "filename": "dress2.webp",
-    "url": "/images/dress2.webp",
-    "folder": "factory",
-    "altText": "dress2",
-    "mimeType": "image/webp",
-    "sizeBytes": 130346
-  },
-  {
-    "filename": "dress3.webp",
-    "url": "/images/dress3.webp",
-    "folder": "factory",
-    "altText": "dress3",
-    "mimeType": "image/webp",
-    "sizeBytes": 250914
-  },
-  {
-    "filename": "dress4.webp",
-    "url": "/images/dress4.webp",
-    "folder": "factory",
-    "altText": "dress4",
-    "mimeType": "image/webp",
-    "sizeBytes": 130756
-  },
-  {
-    "filename": "dress5.webp",
-    "url": "/images/dress5.webp",
-    "folder": "factory",
-    "altText": "dress5",
-    "mimeType": "image/webp",
-    "sizeBytes": 112452
   },
   {
     "filename": "ds.jpg",
@@ -21488,20 +22184,12 @@ export const initialMediaAssets = [
     "sizeBytes": 44114
   },
   {
-    "filename": "logistic.webp",
-    "url": "/images/logistic.webp",
+    "filename": "logistic.jpg",
+    "url": "/images/logistic.jpg",
     "folder": "factory",
     "altText": "logistic",
-    "mimeType": "image/webp",
-    "sizeBytes": 180264
-  },
-  {
-    "filename": "logistic1.webp",
-    "url": "/images/logistic1.webp",
-    "folder": "factory",
-    "altText": "logistic1",
-    "mimeType": "image/webp",
-    "sizeBytes": 213810
+    "mimeType": "image/jpeg",
+    "sizeBytes": 193517
   },
   {
     "filename": "logistics-port.png",
@@ -21510,14 +22198,6 @@ export const initialMediaAssets = [
     "altText": "logistics port",
     "mimeType": "image/png",
     "sizeBytes": 2436056
-  },
-  {
-    "filename": "logistics.webp",
-    "url": "/images/logistics.webp",
-    "folder": "logistics",
-    "altText": "logistics",
-    "mimeType": "image/webp",
-    "sizeBytes": 51838
   },
   {
     "filename": "logo.jpg",
@@ -21536,12 +22216,68 @@ export const initialMediaAssets = [
     "sizeBytes": 4213
   },
   {
-    "filename": "packing.webp",
-    "url": "/images/packing.webp",
+    "filename": "photo_21_2026-12-31_10-38-19.jpg",
+    "url": "/images/photo_21_2026-12-31_10-38-19.jpg",
     "folder": "factory",
-    "altText": "packing",
-    "mimeType": "image/webp",
-    "sizeBytes": 166584
+    "altText": "photo 21 2026 12 31 10 38 19",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 2209286
+  },
+  {
+    "filename": "photo_35_2026-12-31_10-38-19.jpg",
+    "url": "/images/photo_35_2026-12-31_10-38-19.jpg",
+    "folder": "factory",
+    "altText": "photo 35 2026 12 31 10 38 19",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 657719
+  },
+  {
+    "filename": "photo_48_2026-12-31_10-38-20.jpg",
+    "url": "/images/photo_48_2026-12-31_10-38-20.jpg",
+    "folder": "factory",
+    "altText": "photo 48 2026 12 31 10 38 20",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 580883
+  },
+  {
+    "filename": "photo_55_2026-12-31_10-38-21.jpg",
+    "url": "/images/photo_55_2026-12-31_10-38-21.jpg",
+    "folder": "factory",
+    "altText": "photo 55 2026 12 31 10 38 21",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 446001
+  },
+  {
+    "filename": "photo_56_2026-12-31_10-38-21.jpg",
+    "url": "/images/photo_56_2026-12-31_10-38-21.jpg",
+    "folder": "factory",
+    "altText": "photo 56 2026 12 31 10 38 21",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 1161752
+  },
+  {
+    "filename": "photo_57_2026-12-31_10-38-21.jpg",
+    "url": "/images/photo_57_2026-12-31_10-38-21.jpg",
+    "folder": "factory",
+    "altText": "photo 57 2026 12 31 10 38 21",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 900106
+  },
+  {
+    "filename": "photo_62_2026-12-31_10-38-21.jpg",
+    "url": "/images/photo_62_2026-12-31_10-38-21.jpg",
+    "folder": "factory",
+    "altText": "photo 62 2026 12 31 10 38 21",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 943712
+  },
+  {
+    "filename": "photo_98_2026-12-31_10-38-23.jpg",
+    "url": "/images/photo_98_2026-12-31_10-38-23.jpg",
+    "folder": "factory",
+    "altText": "photo 98 2026 12 31 10 38 23",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 359214
   },
   {
     "filename": "product1.webp",
@@ -21638,6 +22374,14 @@ export const initialMediaAssets = [
     "altText": "shipping",
     "mimeType": "image/jpeg",
     "sizeBytes": 126770
+  },
+  {
+    "filename": "shipping1.webp",
+    "url": "/images/shipping1.webp",
+    "folder": "factory",
+    "altText": "shipping1",
+    "mimeType": "image/webp",
+    "sizeBytes": 225290
   },
   {
     "filename": "Shirt.webp",
@@ -21838,45 +22582,5 @@ export const initialMediaAssets = [
     "altText": "sublimation1",
     "mimeType": "image/webp",
     "sizeBytes": 30796
-  },
-  {
-    "filename": "tops1.webp",
-    "url": "/images/tops1.webp",
-    "folder": "factory",
-    "altText": "tops1",
-    "mimeType": "image/webp",
-    "sizeBytes": 108404
-  },
-  {
-    "filename": "tops2.webp",
-    "url": "/images/tops2.webp",
-    "folder": "factory",
-    "altText": "tops2",
-    "mimeType": "image/webp",
-    "sizeBytes": 182344
-  },
-  {
-    "filename": "tops3.webp",
-    "url": "/images/tops3.webp",
-    "folder": "factory",
-    "altText": "tops3",
-    "mimeType": "image/webp",
-    "sizeBytes": 193372
-  },
-  {
-    "filename": "tops4.webp",
-    "url": "/images/tops4.webp",
-    "folder": "factory",
-    "altText": "tops4",
-    "mimeType": "image/webp",
-    "sizeBytes": 178612
-  },
-  {
-    "filename": "tops5.webp",
-    "url": "/images/tops5.webp",
-    "folder": "factory",
-    "altText": "tops5",
-    "mimeType": "image/webp",
-    "sizeBytes": 130858
   }
 ] as const

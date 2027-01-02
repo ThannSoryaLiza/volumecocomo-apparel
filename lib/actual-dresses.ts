@@ -1,6 +1,7 @@
 import sql from 'mssql'
 import fs from 'node:fs'
 import path from 'node:path'
+import suppliedShirtRows from '@/lib/shirts-catalog.generated.json'
 
 export type ActualDress = {
   cutno: string
@@ -37,27 +38,16 @@ SELECT
   SUM(a.total_balance) AS total_balance,
   SUM(a.total_balance_amt) AS total_balance_amt,
   '\\\\filedisk\\egs\\ACTUALP\\' + RTRIM(a.style) + '_' + RTRIM(a.color) + '.jpg' AS img,
-  CASE
-    WHEN LOWER(d.garment_category) LIKE '%dress%' THEN 'DRESS'
-    WHEN LOWER(d.garment_category) LIKE '%shirt%' THEN 'SHIRT'
-    WHEN LOWER(d.garment_category) LIKE '%top%' THEN 'TOP'
-    WHEN LOWER(d.garment_category) LIKE '%skirt%' THEN 'SKIRT'
-    ELSE ''
-  END AS category,
+  'SHIRT' AS category,
   p.RegisterNo
 FROM v_actual_garment a WITH (NOLOCK)
 LEFT JOIN order_dashboard_temp2 d ON d.cutno = a.cutno
 LEFT JOIN v_print_pattern_register_no p
   ON p.style = CASE WHEN LEN(RTRIM(dbo.f_fabricprint(a.style))) = 4
     THEN RTRIM(dbo.f_fabricprint(a.style)) END
-WHERE (
-    LOWER(d.garment_category) LIKE '%dress%'
-    OR LOWER(d.garment_category) LIKE '%shirt%'
-    OR LOWER(d.garment_category) LIKE '%top%'
-    OR LOWER(d.garment_category) LIKE '%skirt%'
-  )
+WHERE LOWER(d.garment_category) LIKE '%shirt%'
   AND a.customer NOT IN ('UCATONET', 'UBELKKR', 'UBEALLSOAG')
-  AND ISNULL(p.style, '') <> ''
+  AND LEN(RTRIM(dbo.f_fabricprint(a.style))) = 4
 GROUP BY a.cutno, a.customer, a.buyer, a.contractor, a.style, a.color,
   d.garment_category, p.RegisterNo
 `
@@ -65,6 +55,8 @@ GROUP BY a.cutno, a.customer, a.buyer, a.contractor, a.style, a.color,
 let poolPromise: Promise<sql.ConnectionPool> | undefined
 
 const suppliedDressRows: Omit<ActualDress, 'local_image' | 'local_images' | 'data_source'>[] = [
+  { cutno: '3DY103L95469A', style: '3DY103L95469A', color: '', printno: '103L', category: 'DRESS', RegisterNo: null },
+  { cutno: '3WBT1B1795219I', style: '3WBT1B1795219I', color: '', printno: '1B17', category: 'DRESS', RegisterNo: null },
   { cutno: '106032', style: '6AJC149M93462Q', color: 'BPNK-BLTHCRM', printno: '149M', category: 'DRESS', RegisterNo: '17-7973-8000000' },
   { cutno: '106034', style: '9AJC149M93462Q', color: 'BPNK-BLTHCRM', printno: '149M', category: 'DRESS', RegisterNo: '17-7973-8000000' },
   { cutno: '106415', style: '3AJC813J93421H', color: 'NAVY-LILTE', printno: '813J', category: 'DRESS', RegisterNo: '00-0000-1497546' },
@@ -113,8 +105,22 @@ function getPool() {
 function imagesFor(row: Pick<ActualDress, 'cutno' | 'style' | 'color'>, files: Set<string>) {
   const cut = row.cutno.trim()
   const labels = ['Front View', 'Back View', 'Right Side View', 'Left Side View'] as const
+  const style = row.style.trim()
+  const color = row.color.trim()
   const numbered = labels.flatMap((label, index) => {
-    const candidates = ['webp', 'jpg', 'jpeg'].map((extension) => `${cut}-${index + 1}.${extension}`)
+    const viewNumber = index + 1
+    const candidates = [
+      ...['webp', 'jpg', 'jpeg'].map((extension) => `${cut}-${viewNumber}.${extension}`),
+      ...['webp', 'jpg', 'jpeg'].flatMap((extension) => [
+        `${style}_${color}_${String(viewNumber).padStart(2, '0')}.${extension}`,
+        `${style}_${color}_${String(viewNumber).padStart(3, '0')}.${extension}`,
+        `${cut}_${style}_${color}_${String(viewNumber).padStart(2, '0')}.${extension}`,
+        `${cut}_${style}_${color}_${String(viewNumber).padStart(3, '0')}.${extension}`,
+        `${cut}_${style}_${String(viewNumber).padStart(2, '0')}.${extension}`,
+        `${cut}_${style}_${String(viewNumber).padStart(3, '0')}.${extension}`,
+        `${style}_${String(viewNumber).padStart(2, '0')}.${extension}`,
+      ]),
+    ]
     const found = candidates.find((file) => files.has(file.toLowerCase()))
     return found ? [{ label, src: `/products/${encodeURIComponent(found)}` }] : []
   })
@@ -122,7 +128,7 @@ function imagesFor(row: Pick<ActualDress, 'cutno' | 'style' | 'color'>, files: S
 
   const candidates = [
     `${cut}.webp`, `${cut}.jpg`,
-    `${row.style.trim()}_${row.color.trim()}.jpg`, `${row.style.trim()}_${row.color.trim()}.webp`,
+    `${style}_${color}.jpg`, `${style}_${color}.webp`,
   ]
   const found = candidates.find((file) => files.has(file.toLowerCase()))
   return found ? [{ label: 'Front View' as const, src: `/products/${encodeURIComponent(found)}` }] : []
@@ -139,6 +145,13 @@ export async function getActualGarments() {
     ...withLocalImages(row),
     data_source: 'Local fallback' as const,
   }))
+  const suppliedShirts = suppliedShirtRows
+    .map((row) => ({ ...row, cutno: String(row.cutno).trim() }))
+    .filter((row) => imagesFor(row, files).length > 0)
+    .map((row) => ({
+      ...withLocalImages(row),
+      data_source: 'Local fallback' as const,
+    }))
   const server = process.env.DB_SERVER?.trim() ?? ''
   const privateServer = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(server)
   if (process.env.VERCEL === '1' && privateServer) return useLocalRows()
@@ -146,13 +159,15 @@ export async function getActualGarments() {
   try {
     const pool = await getPool()
     const result = await pool.request().query<ActualDressQueryRow>(query)
-    return result.recordset.map((row) => ({
+    const dbRows = result.recordset.map((row) => ({
       ...withLocalImages({ cutno: String(row.cutno).trim(), style: row.style, color: row.color, printno: row.printno, category: row.category, RegisterNo: row.RegisterNo }),
       data_source: 'DevDB' as const,
     }))
+    const dbCutnos = new Set(dbRows.map((row) => row.cutno))
+    return [...dbRows, ...suppliedShirts.filter((row) => !dbCutnos.has(row.cutno))]
   } catch (error) {
     console.warn('DevDB unavailable; using the garment rows supplied for the local catalog.', error)
-    return useLocalRows()
+    return [...useLocalRows(), ...suppliedShirts]
   }
 }
 

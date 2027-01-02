@@ -17,11 +17,7 @@ export const metadata: Metadata = {
 
 const showroomImages = [
   {
-    src: '/images/showroom1.jpg',
-    alt: 'Sunlit VulomeCocomo showroom with clothing rails and a warm wood floor',
-  },
-  {
-    src: 'images/showroom2.jpg',
+    src: '/images/showroom2.jpg',
     alt: 'Designer working with garments, fabric swatches and sketches in the studio',
   },
   {
@@ -141,14 +137,14 @@ export default async function ShowroomPage() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="grid grid-cols-3 gap-2.5 sm:col-span-4 sm:flex sm:h-full sm:flex-col">
+            <div className="grid grid-cols-2 gap-2.5 sm:col-span-4 sm:flex sm:h-full sm:flex-col">
               {details.map((image) => (
                 <div key={image.src} className="relative aspect-square min-h-0 flex-1 overflow-hidden sm:aspect-auto">
                   <Image
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes="(min-width: 1024px) 17vw, (min-width: 640px) 16vw, 33vw"
+                    sizes="(min-width: 1024px) 17vw, (min-width: 640px) 16vw, 50vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
