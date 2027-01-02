@@ -19747,7 +19747,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BRN",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/328H.jpg",
     "imageFileName": "328H_BLK-BRN.jpg",
     "alt": "Print 328H in BLK-BRN"
   },
@@ -19867,7 +19867,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-WHITE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/331H.jpg",
     "imageFileName": "331H_BLK-WHITE.jpg",
     "alt": "Print 331H in BLK-WHITE"
   },
@@ -20417,7 +20417,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-SERPENT",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/342H.jpg",
     "imageFileName": "342H_BLK-SERPENT.jpg",
     "alt": "Print 342H in BLK-SERPENT"
   },
@@ -20657,7 +20657,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "MARIBLU-GRAS",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/348H.jpg",
     "imageFileName": "348H_MARIBLU-GRAS.jpg",
     "alt": "Print 348H in MARIBLU-GRAS"
   },
@@ -20787,7 +20787,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "ORANGE-BLUE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/350H.jpg",
     "imageFileName": "350H_ORANGE-BLUE.jpg",
     "alt": "Print 350H in ORANGE-BLUE"
   },
@@ -20827,7 +20827,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLACK",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/351B.jpg",
     "imageFileName": "351B_BLACK.jpg",
     "alt": "Print 351B in BLACK"
   },
@@ -22527,7 +22527,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-LT.TEAL",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/380H.jpg",
     "imageFileName": "380H_BLK-LT.TEAL.jpg",
     "alt": "Print 380H in BLK-LT.TEAL"
   },
@@ -22647,7 +22647,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BRNT.ORG",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/383H.jpg",
     "imageFileName": "383H_BLK-BRNT.ORG.jpg",
     "alt": "Print 383H in BLK-BRNT.ORG"
   },
@@ -22797,7 +22797,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLACK-OLIVE",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/387H.jpg",
     "imageFileName": "387H_BLACK-OLIVE.jpg",
     "alt": "Print 387H in BLACK-OLIVE"
   },
@@ -22887,7 +22887,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BRTORG",
     "category": "Dots",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/389H.jpg",
     "imageFileName": "389H_BLK-BRTORG.jpg",
     "alt": "Print 389H in BLK-BRTORG"
   },
@@ -22987,7 +22987,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-FUCSHIA",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/390H.jpg",
     "imageFileName": "390H_BLK-FUCSHIA.jpg",
     "alt": "Print 390H in BLK-FUCSHIA"
   },
@@ -23817,7 +23817,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BROWN",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/405H.jpg",
     "imageFileName": "405H_BLK-BROWN.jpg",
     "alt": "Print 405H in BLK-BROWN"
   },
@@ -23867,7 +23867,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "PURPLE-BLK",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/406H.jpg",
     "imageFileName": "406H_PURPLE-BLK.jpg",
     "alt": "Print 406H in PURPLE-BLK"
   },
@@ -24047,7 +24047,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-OLIVE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/411H.jpg",
     "imageFileName": "411H_BRN-OLIVE.jpg",
     "alt": "Print 411H in BRN-OLIVE"
   },
@@ -24147,7 +24147,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BURGUNDY-GRE",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/413H.jpg",
     "imageFileName": "413H_BURGUNDY-GRE.jpg",
     "alt": "Print 413H in BURGUNDY-GRE"
   },
@@ -24307,7 +24307,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "FUCSHIA-OLIV",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/416H.jpg",
     "imageFileName": "416H_FUCSHIA-OLIV.jpg",
     "alt": "Print 416H in FUCSHIA-OLIV"
   },
@@ -24387,7 +24387,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BRN",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/418B.jpg",
     "imageFileName": "418B_BLK-BRN.jpg",
     "alt": "Print 418B in BLK-BRN"
   },
@@ -24417,7 +24417,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "GREY-RED",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/418H.jpg",
     "imageFileName": "418H_GREY-RED.jpg",
     "alt": "Print 418H in GREY-RED"
   },
@@ -24477,7 +24477,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BURGUND-GOLD",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/419H.jpg",
     "imageFileName": "419H_BURGUND-GOLD.jpg",
     "alt": "Print 419H in BURGUND-GOLD"
   },
@@ -24577,7 +24577,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-WINE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/421C.jpg",
     "imageFileName": "421C_BLK-WINE.jpg",
     "alt": "Print 421C in BLK-WINE"
   },
@@ -24657,7 +24657,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "OLIVE-BLK",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/422H.jpg",
     "imageFileName": "422H_OLIVE-BLK.jpg",
     "alt": "Print 422H in OLIVE-BLK"
   },
@@ -24747,7 +24747,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "YELLOW-RED",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/424C.jpg",
     "imageFileName": "424C_YELLOW-RED.jpg",
     "alt": "Print 424C in YELLOW-RED"
   },
@@ -24767,7 +24767,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-ORANGE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/424H.jpg",
     "imageFileName": "424H_BRN-ORANGE.jpg",
     "alt": "Print 424H in BRN-ORANGE"
   },
@@ -24897,7 +24897,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BEIGE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/426B.jpg",
     "imageFileName": "426B_BLK-BEIGE.jpg",
     "alt": "Print 426B in BLK-BEIGE"
   },
@@ -25027,7 +25027,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "GOLDENHA-TEA",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/429H.jpg",
     "imageFileName": "429H_GOLDENHA-TEA.jpg",
     "alt": "Print 429H in GOLDENHA-TEA"
   },
@@ -25177,7 +25177,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "PURPLE-YELLO",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/432H.jpg",
     "imageFileName": "432H_PURPLE-YELLO.jpg",
     "alt": "Print 432H in PURPLE-YELLO"
   },
@@ -25417,7 +25417,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "PURPLE-ORNG",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/439H.jpg",
     "imageFileName": "439H_PURPLE-ORNG.jpg",
     "alt": "Print 439H in PURPLE-ORNG"
   },
@@ -25777,7 +25777,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHITE-RED",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/446H.jpg",
     "imageFileName": "446H_WHITE-RED.jpg",
     "alt": "Print 446H in WHITE-RED"
   },
@@ -25797,7 +25797,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-CHOCO",
     "category": "Paisley",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/447H.jpg",
     "imageFileName": "447H_BLK-CHOCO.jpg",
     "alt": "Print 447H in BLK-CHOCO"
   },
@@ -25887,7 +25887,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHITE-BROWN",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/449H.jpg",
     "imageFileName": "449H_WHITE-BROWN.jpg",
     "alt": "Print 449H in WHITE-BROWN"
   },
@@ -26207,7 +26207,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "DUSTYVIO-BLK",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/451C.jpg",
     "imageFileName": "451C_DUSTYVIO-BLK.jpg",
     "alt": "Print 451C in DUSTYVIO-BLK"
   },
@@ -26227,7 +26227,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BROWN",
     "category": "Other",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/452H.jpg",
     "imageFileName": "452H_BLK-BROWN.jpg",
     "alt": "Print 452H in BLK-BROWN"
   },
@@ -26267,7 +26267,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-WHT",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/453H.jpg",
     "imageFileName": "453H_BRN-WHT.jpg",
     "alt": "Print 453H in BRN-WHT"
   },
@@ -26397,7 +26397,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-AQUA",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/458B.jpg",
     "imageFileName": "458B_BLK-AQUA.jpg",
     "alt": "Print 458B in BLK-AQUA"
   },
@@ -26447,7 +26447,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-FUCSHIA",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/459B.jpg",
     "imageFileName": "459B_BLK-FUCSHIA.jpg",
     "alt": "Print 459B in BLK-FUCSHIA"
   },
@@ -26457,7 +26457,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHT-BLK",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/459H.jpg",
     "imageFileName": "459H_WHT-BLK.jpg",
     "alt": "Print 459H in WHT-BLK"
   },
@@ -26547,7 +26547,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BATIKBLU-BLK",
     "category": "Dots",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/460H.jpg",
     "imageFileName": "460H_BATIKBLU-BLK.jpg",
     "alt": "Print 460H in BATIKBLU-BLK"
   },
@@ -26587,7 +26587,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BEETRED",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/461H.jpg",
     "imageFileName": "461H_BLK-BEETRED.jpg",
     "alt": "Print 461H in BLK-BEETRED"
   },
@@ -26637,7 +26637,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-RED",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/462D.jpg",
     "imageFileName": "462D_BLK-RED.jpg",
     "alt": "Print 462D in BLK-RED"
   },
@@ -26697,7 +26697,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "TURQ-BLK",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/463D.jpg",
     "imageFileName": "463D_TURQ-BLK.jpg",
     "alt": "Print 463D in TURQ-BLK"
   },
@@ -26707,7 +26707,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUE",
     "category": "Stripes",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/463H.jpg",
     "imageFileName": "463H_BLK-BLUE.jpg",
     "alt": "Print 463H in BLK-BLUE"
   },
@@ -26787,7 +26787,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "ORANGE-GREEN",
     "category": "Stripes",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/464H.jpg",
     "imageFileName": "464H_ORANGE-GREEN.jpg",
     "alt": "Print 464H in ORANGE-GREEN"
   },
@@ -26977,7 +26977,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BURGUN-PURPL",
     "category": "Floral",
     "garmentTypeDescription": "C",
-    "image": "/placeholder.jpg",
+    "image": "/images/468H.jpg",
     "imageFileName": "468H_BURGUN-PURPL.jpg",
     "alt": "Print 468H in BURGUN-PURPL"
   },
@@ -27007,7 +27007,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-LIME",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/469H.jpg",
     "imageFileName": "469H_BLK-LIME.jpg",
     "alt": "Print 469H in BLK-LIME"
   },
@@ -27237,7 +27237,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-TAUPE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/471C.jpg",
     "imageFileName": "471C_BRN-TAUPE.jpg",
     "alt": "Print 471C in BRN-TAUPE"
   },
@@ -27417,7 +27417,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-AL-LA",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/475A.jpg",
     "imageFileName": "475A_BLK-AL-LA.jpg",
     "alt": "Print 475A in BLK-AL-LA"
   },
@@ -27427,7 +27427,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "PURPLE-BLUE",
     "category": "Other",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/475H.jpg",
     "imageFileName": "475H_PURPLE-BLUE.jpg",
     "alt": "Print 475H in PURPLE-BLUE"
   },
@@ -27537,7 +27537,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLUE-GREY",
     "category": "Animal",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/477H.jpg",
     "imageFileName": "477H_BLUE-GREY.jpg",
     "alt": "Print 477H in BLUE-GREY"
   },
@@ -27657,7 +27657,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BROWN",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/479H.jpg",
     "imageFileName": "479H_BLK-BROWN.jpg",
     "alt": "Print 479H in BLK-BROWN"
   },
@@ -27897,7 +27897,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "RED-ORANGE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/482A.jpg",
     "imageFileName": "482A_RED-ORANGE.jpg",
     "alt": "Print 482A in RED-ORANGE"
   },
@@ -27907,7 +27907,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-GREY",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/482C.jpg",
     "imageFileName": "482C_BLK-GREY.jpg",
     "alt": "Print 482C in BLK-GREY"
   },
@@ -28177,7 +28177,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHITE-BROWN",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/489H.jpg",
     "imageFileName": "489H_WHITE-BROWN.jpg",
     "alt": "Print 489H in WHITE-BROWN"
   },
@@ -28287,7 +28287,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BROWN",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/490H.jpg",
     "imageFileName": "490H_BLK-BROWN.jpg",
     "alt": "Print 490H in BLK-BROWN"
   },
@@ -28437,7 +28437,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHT-MARINE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/494A.jpg",
     "imageFileName": "494A_WHT-MARINE.jpg",
     "alt": "Print 494A in WHT-MARINE"
   },
@@ -28487,7 +28487,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-CNTCOTTE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/495C.jpg",
     "imageFileName": "495C_BLK-CNTCOTTE.jpg",
     "alt": "Print 495C in BLK-CNTCOTTE"
   },
@@ -28617,7 +28617,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHITE-MAUVE",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/498H.jpg",
     "imageFileName": "498H_WHITE-MAUVE.jpg",
     "alt": "Print 498H in WHITE-MAUVE"
   },
@@ -28917,7 +28917,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "NEWMAUVE-BLK",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/502C.jpg",
     "imageFileName": "502C_NEWMAUVE-BLK.jpg",
     "alt": "Print 502C in NEWMAUVE-BLK"
   },
@@ -29347,7 +29347,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-CARBGREY",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/511H.jpg",
     "imageFileName": "511H_BLK-CARBGREY.jpg",
     "alt": "Print 511H in BLK-CARBGREY"
   },
@@ -29387,7 +29387,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/512H.jpg",
     "imageFileName": "512H_BLK-BLUE.jpg",
     "alt": "Print 512H in BLK-BLUE"
   },
@@ -29427,7 +29427,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUE",
     "category": "Dots",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/513H.jpg",
     "imageFileName": "513H_BLK-BLUE.jpg",
     "alt": "Print 513H in BLK-BLUE"
   },
@@ -29547,7 +29547,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/515H.jpg",
     "imageFileName": "515H_BLK-BLUE.jpg",
     "alt": "Print 515H in BLK-BLUE"
   },
@@ -29707,7 +29707,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUBLOOD",
     "category": "paisley",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/519D.jpg",
     "imageFileName": "519D_BLK-BLUBLOOD.jpg",
     "alt": "Print 519D in BLK-BLUBLOOD"
   },
@@ -29847,7 +29847,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BEIGE-BLK",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/520H.jpg",
     "imageFileName": "520H_BEIGE-BLK.jpg",
     "alt": "Print 520H in BEIGE-BLK"
   },
@@ -29977,7 +29977,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "IVORY-BLACK",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/524H.jpg",
     "imageFileName": "524H_IVORY-BLACK.jpg",
     "alt": "Print 524H in IVORY-BLACK"
   },
@@ -30437,7 +30437,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "CERISE-GREY",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/531H.jpg",
     "imageFileName": "531H_CERISE-GREY.jpg",
     "alt": "Print 531H in CERISE-GREY"
   },
@@ -30467,7 +30467,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-WHITE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/532D.jpg",
     "imageFileName": "532D_BLK-WHITE.jpg",
     "alt": "Print 532D in BLK-WHITE"
   },
@@ -30537,7 +30537,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-NAVIGATE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/534H.jpg",
     "imageFileName": "534H_BLK-NAVIGATE.jpg",
     "alt": "Print 534H in BLK-NAVIGATE"
   },
@@ -30567,7 +30567,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "CHOCO-AURPNK",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/535H.jpg",
     "imageFileName": "535H_CHOCO-AURPNK.jpg",
     "alt": "Print 535H in CHOCO-AURPNK"
   },
@@ -30627,7 +30627,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "HAZLNT-BLRAD",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/537H.jpg",
     "imageFileName": "537H_HAZLNT-BLRAD.jpg",
     "alt": "Print 537H in HAZLNT-BLRAD"
   },
@@ -30677,7 +30677,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-ROSESHAD",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/538H.jpg",
     "imageFileName": "538H_BLK-ROSESHAD.jpg",
     "alt": "Print 538H in BLK-ROSESHAD"
   },
@@ -30897,7 +30897,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "FUCH-LIMGRN",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/540H.jpg",
     "imageFileName": "540H_FUCH-LIMGRN.jpg",
     "alt": "Print 540H in FUCH-LIMGRN"
   },
@@ -30987,7 +30987,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-BLK",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/542B.jpg",
     "imageFileName": "542B_BRN-BLK.jpg",
     "alt": "Print 542B in BRN-BLK"
   },
@@ -31027,7 +31027,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BRN",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/543B.jpg",
     "imageFileName": "543B_BLK-BRN.jpg",
     "alt": "Print 543B in BLK-BRN"
   },
@@ -31227,7 +31227,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLUE-WHITE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/547H.jpg",
     "imageFileName": "547H_BLUE-WHITE.jpg",
     "alt": "Print 547H in BLUE-WHITE"
   },
@@ -31257,7 +31257,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BURGANDY",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/548H.jpg",
     "imageFileName": "548H_BLK-BURGANDY.jpg",
     "alt": "Print 548H in BLK-BURGANDY"
   },
@@ -31367,7 +31367,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-FUCHSIA",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/550H.jpg",
     "imageFileName": "550H_BLK-FUCHSIA.jpg",
     "alt": "Print 550H in BLK-FUCHSIA"
   },
@@ -31487,7 +31487,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "FUCHSIA-NAVY",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/552H.jpg",
     "imageFileName": "552H_FUCHSIA-NAVY.jpg",
     "alt": "Print 552H in FUCHSIA-NAVY"
   },
@@ -31557,7 +31557,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-AQUA",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/553H.jpg",
     "imageFileName": "553H_BRN-AQUA.jpg",
     "alt": "Print 553H in BRN-AQUA"
   },
@@ -31617,7 +31617,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-JUNGREEN",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/554H.jpg",
     "imageFileName": "554H_BLK-JUNGREEN.jpg",
     "alt": "Print 554H in BLK-JUNGREEN"
   },
@@ -31647,7 +31647,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUERADI",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/555A.jpg",
     "imageFileName": "555A_BLK-BLUERADI.jpg",
     "alt": "Print 555A in BLK-BLUERADI"
   },
@@ -31727,7 +31727,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-WHITE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/558H.jpg",
     "imageFileName": "558H_BLK-WHITE.jpg",
     "alt": "Print 558H in BLK-WHITE"
   },
@@ -31747,7 +31747,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-CERISE",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/559H.jpg",
     "imageFileName": "559H_BLK-CERISE.jpg",
     "alt": "Print 559H in BLK-CERISE"
   },
@@ -31837,7 +31837,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "ORG-JADGREEN",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/560D.jpg",
     "imageFileName": "560D_ORG-JADGREEN.jpg",
     "alt": "Print 560D in ORG-JADGREEN"
   },
@@ -31867,7 +31867,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-SPCYORG",
     "category": "Floral",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/561H.jpg",
     "imageFileName": "561H_BLK-SPCYORG.jpg",
     "alt": "Print 561H in BLK-SPCYORG"
   },
@@ -31897,7 +31897,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/562D.jpg",
     "imageFileName": "562D_BLK-BLUE.jpg",
     "alt": "Print 562D in BLK-BLUE"
   },
@@ -31907,7 +31907,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "GOLDNGLW-BLK",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/562H.jpg",
     "imageFileName": "562H_GOLDNGLW-BLK.jpg",
     "alt": "Print 562H in GOLDNGLW-BLK"
   },
@@ -32027,7 +32027,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BRN",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/566D.jpg",
     "imageFileName": "566D_BLK-BRN.jpg",
     "alt": "Print 566D in BLK-BRN"
   },
@@ -32107,7 +32107,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BRN-CHESTNUT",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/568D.jpg",
     "imageFileName": "568D_BRN-CHESTNUT.jpg",
     "alt": "Print 568D in BRN-CHESTNUT"
   },
@@ -32137,7 +32137,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHITE-BROWN",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/569H.jpg",
     "imageFileName": "569H_WHITE-BROWN.jpg",
     "alt": "Print 569H in WHITE-BROWN"
   },
@@ -32267,7 +32267,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-COBALT",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/572D.jpg",
     "imageFileName": "572D_BLK-COBALT.jpg",
     "alt": "Print 572D in BLK-COBALT"
   },
@@ -32297,7 +32297,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "BLK-BLUE",
     "category": "Other",
     "garmentTypeDescription": "N/A",
-    "image": "/placeholder.jpg",
+    "image": "/images/573D.jpg",
     "imageFileName": "573D_BLK-BLUE.jpg",
     "alt": "Print 573D in BLK-BLUE"
   },
@@ -32337,7 +32337,7 @@ export const printDesigns: PrintDesign[] = [
     "color": "WHITE-OLIVE",
     "category": "Dots",
     "garmentTypeDescription": "R",
-    "image": "/placeholder.jpg",
+    "image": "/images/574H.jpg",
     "imageFileName": "574H_WHITE-OLIVE.jpg",
     "alt": "Print 574H in WHITE-OLIVE"
   },
@@ -33612,14 +33612,14 @@ export const printDesigns: PrintDesign[] = [
     "alt": "Print 5B27 in IVO-GINGRGOL"
   },
   {
-    "printId": "5B75",
-    "registerNo": "00-0000-1571808",
-    "color": "NAVY-DENMIVO",
+    "printId": "331L",
+    "registerNo": "10-3776-3000000",
+    "color": "DENI",
     "category": "Abstract",
     "garmentTypeDescription": "R",
-    "image": "/images/5B75_NAVY-DENMIVO.JPG",
-    "imageFileName": "5B75_NAVY-DENMIVO.jpg",
-    "alt": "Print 5B75 in NAVY-DENMIVO"
+    "image": "6DY331L94572G_DENI.jpg",
+    "imageFileName": "6DY331L94572G_DENI.jpg",
+    "alt": "Print 331L in DENI"
   },
   {
     "printId": "5B79",

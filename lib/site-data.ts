@@ -282,12 +282,12 @@ export const processSteps = [
   },
   {
     title: 'Fabric & Cutting',
-    image: '/images/cutting3.webp',
+    image: '/images/factory1.webp',
     text: ' Incoming piece goods undergo 4 point inspection and controlled relaxation before computerized marker planning and automated cutting maximizing fabric utilization, grainline accuracy and cut-panel consistency.',
   },
   {
     title: 'Sewing & Finishing',
-    image: '/images/cap-sewing.webp',
+    image: '/images/factory2.jpg',
     text: ' Dedicated production lines organized by garment category with inline quality checkpoints at critical sewing operations followed by controlled thread trimming, steam pressing and garment finishing to spec.',
   },
   {
@@ -297,7 +297,7 @@ export const processSteps = [
   },
   {
     title: 'Logistic & Shipping',
-    image: '/images/logistic1.jpg',
+    image: '/images/shipping1.webp',
     text: 'Scheduled FOB or CIF ocean dispatch through Sihanoukville or Phnom Penh port, managed with full export customs clearance, shipping documentation and live container tracking.'
   }
 ]

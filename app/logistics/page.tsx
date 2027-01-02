@@ -16,11 +16,13 @@ const modes = [
 ]
 
 const transit = [
-  { destination: 'Los Angeles, USA', sea: '18 – 22 days', air: '2 – 3 days' },
-  { destination: 'China', sea: '30 – 35 days', air: '3 – 4 days' },
-  { destination: 'Vietnam', sea: '26 – 30 days', air: '2 – 3 days' },
-  { destination: 'Sihanouk', sea: '28 – 32 days', air: '2 – 3 days' },
-  { destination: 'Phnom Penh', sea: '16 – 20 days', air: '2 days' },
+  {
+    origin: 'Phnom Penh',
+    originCountry: 'Cambodia',
+    destination: 'Los Angeles',
+    destinationCountry: 'USA',
+    sea: '30 – 35 days',
+  },
 ]
 
 const services = [
@@ -67,7 +69,7 @@ export default function LogisticsPage() {
           </dl>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-          <Image src="/images/logistic1.jpg" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/shipping1.webp" alt="Workers loading export cartons into a shipping container" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -105,37 +107,66 @@ export default function LogisticsPage() {
             </p>
           </div>
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm lg:col-span-7">
-          <table className="w-full text-left text-sm">
-            <caption className="sr-only">Indicative transit times from Cambodia</caption>
-            <thead className="bg-primary text-primary-foreground">
-              <tr>
-                <th scope="col" className="px-5 py-4 font-display text-xs font-semibold uppercase tracking-wider sm:px-6">
-                  Destination
-                </th>
-                <th scope="col" className="px-5 py-4 text-right font-display text-xs font-semibold uppercase tracking-wider sm:px-6">
-                  Sea freight
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {transit.map((row) => (
-                <tr key={row.destination} className="transition-colors even:bg-secondary/25 hover:bg-secondary/50">
-                  <th scope="row" className="px-5 py-4 font-medium text-foreground sm:px-6">
-                    <span className="inline-flex items-center gap-2.5">
-                      <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                      {row.destination}
-                    </span>
-                  </th>
-                  <td className="px-5 py-4 text-right sm:px-6">
-                    <span className="inline-block rounded-md bg-secondary px-2.5 py-1 font-mono text-xs font-semibold text-foreground sm:text-sm">
-                      {row.sea}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          {transit.map((route) => (
+            <div
+              key={`${route.origin}-${route.destination}`}
+              className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+            >
+              <div className="flex items-center justify-between gap-4 bg-primary px-6 py-3.5 text-primary-foreground">
+                <span className="font-display text-xs font-semibold uppercase tracking-wider">
+                  Sea freight route
+                </span>
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-primary-foreground/85">
+                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  Weekly sailings
+                </span>
+              </div>
+
+              <div className="grid gap-6 p-6 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4 sm:p-8">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Origin
+                  </p>
+                  <p className="mt-1 font-display text-xl font-bold text-foreground sm:text-2xl">
+                    {route.origin}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{route.originCountry}</p>
+                </div>
+
+                <div className="flex items-center gap-3 sm:min-w-36" aria-hidden="true">
+                  <span className="size-2 shrink-0 rounded-full bg-accent" />
+                  <span className="h-px flex-1 border-t border-dashed border-border" />
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                    <Ship className="size-4" />
+                  </span>
+                  <span className="h-px flex-1 border-t border-dashed border-border" />
+                  <span className="size-2 shrink-0 rounded-full bg-primary" />
+                </div>
+
+                <div className="sm:text-right">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Destination
+                  </p>
+                  <p className="mt-1 font-display text-xl font-bold text-foreground sm:text-2xl">
+                    {route.destination}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{route.destinationCountry}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-secondary/40 px-6 py-4 sm:px-8">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">
+                    Estimated sea freight transit
+                  </p>
+                </div>
+                <p className="rounded-lg bg-card px-4 py-1.5 font-display text-lg font-bold text-primary shadow-sm ring-1 ring-border">
+                  {route.sea}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

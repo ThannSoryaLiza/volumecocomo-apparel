@@ -132,10 +132,10 @@ export default function FactoryProfilePage() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="group relative col-span-2 aspect-[16/10] overflow-hidden rounded-lg">
-            <img src="/images/fitting1.jpg" alt="VulomeCocomo supervisors and operators on the factory floor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/factory1.webp" alt="VulomeCocomo supervisors and operators on the factory floor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
-            <img src="/images/story2.jpg" alt="Pattern maker working in the sampling studio" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src="/images/factory2.jpg" alt="Pattern maker working in the sampling studio" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div className="group relative aspect-square overflow-hidden rounded-lg">
             <img src="/images/story3.jpg" alt="Close-up of precise stitching" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

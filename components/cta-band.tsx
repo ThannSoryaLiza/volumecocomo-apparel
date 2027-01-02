@@ -7,7 +7,7 @@ export function CtaBand() {
     <section className="border-t border-primary-foreground/15">
       <div className="relative isolate w-full overflow-hidden bg-primary text-primary-foreground">
         <Image
-          src="/images/fabric-warehouse.webp"
+          src="/images/warehouse.jpg"
           alt=""
           fill
           sizes="100vw"

@@ -43,11 +43,25 @@ const CATEGORY_MAP: Record<string, { category: ProductCategoryName; categorySlug
 }
 
 const PLACEHOLDER_IMAGE = '/images/dress-photo-placeholder.svg'
-const HIDDEN_PRODUCT_IDS = new Set(['106415-3AJC813J93421H-NAVY-LILTE'])
+const HIDDEN_PRODUCT_IDS = new Set([
+  '105168',
+  '105304',
+  '107331',
+])
+
+const generatedNamesByStyleOrCutno: Record<string, string> = {
+  '3AJC813J93421H': 'Navy & Lilac Dress',
+  '3DY103L95469A': 'Original Pattern Dress',
+  '3WBT1B1795219I': 'Original Pattern Dress',
+  '105095': 'Classic Patterned Shirt',
+  '106151': 'Peacoat Shirt',
+  '108050': 'Brown Shirt',
+  '3SRF94376': 'Original House Shirt',
+  '3TY95515': 'Original House Shirt',
+}
 
 function mapDbGarmentToProduct(row: ActualDress): ProductItem | null {
   const printNo = row.printno?.trim()
-  if (!printNo) return null
 
   const mapped = CATEGORY_MAP[row.category.trim().toUpperCase()]
   if (!mapped) return null
@@ -60,11 +74,11 @@ function mapDbGarmentToProduct(row: ActualDress): ProductItem | null {
   const copy =
     mapped.category === 'Dress'
       ? dressCopyByColor[color.toUpperCase()] ?? {
-          name: `${mapped.label} ${cutno}`,
+          name: generatedNamesByStyleOrCutno[style] ?? generatedNamesByStyleOrCutno[cutno] ?? `${mapped.label} ${cutno}`,
           description: `An original ${mapped.label.toLowerCase()} style in ${color}, shown with its matching model views.`,
         }
       : {
-          name: `${mapped.label} ${cutno}`,
+          name: generatedNamesByStyleOrCutno[cutno] ?? generatedNamesByStyleOrCutno[style] ?? `${mapped.label} ${cutno}`,
           description: `An original ${mapped.label.toLowerCase()} style in ${color}, identified by style ${style}.`,
         }
 
@@ -74,8 +88,8 @@ function mapDbGarmentToProduct(row: ActualDress): ProductItem | null {
     description: copy.description,
     style,
     color,
-    printNo,
-    printIds: [printNo],
+    printNo: printNo || undefined,
+    printIds: printNo ? [printNo] : undefined,
     registerNo: row.RegisterNo?.trim() || undefined,
     category: mapped.category,
     categorySlug: mapped.categorySlug,
@@ -92,9 +106,6 @@ export function getGarmentPrintStyleIds(product: Pick<ProductItem, 'printIds' | 
   }
   if (product.printNo?.trim()) {
     candidates.add(product.printNo.trim().toUpperCase())
-  }
-  if (product.style?.trim()) {
-    candidates.add(product.style.trim().toUpperCase())
   }
   return Array.from(candidates)
 }
@@ -153,7 +164,14 @@ export async function getMergedCatalog(): Promise<{
 
   const visibleCategories = categories.map((category) => ({
     ...category,
-    products: category.products.filter((product) => !HIDDEN_PRODUCT_IDS.has(product.id)),
+    products: category.products.filter(
+      (product) =>
+        !HIDDEN_PRODUCT_IDS.has(product.id) &&
+        (
+          (product.category !== 'Dress' && product.category !== 'Shirt') ||
+          product.frontImage !== PLACEHOLDER_IMAGE
+        ),
+    ),
   }))
   const products = visibleCategories.flatMap((category) => category.products)
   return { categories: visibleCategories, products, dbLoadError }
