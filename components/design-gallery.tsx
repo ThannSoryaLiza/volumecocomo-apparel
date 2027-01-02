@@ -20,10 +20,11 @@ function hasCompleteProductDetails(product: ProductItem) {
   return Boolean(
     product.id.trim() &&
       product.style?.trim() &&
-      (product.category === 'Dress'
+      (product.category === 'Dress' || product.category === 'Pants'
         ? product.views.some((view) => view.src !== '/images/dress-photo-placeholder.svg')
         : product.color?.trim()) &&
       (product.category === 'Dress' ||
+        product.category === 'Pants' ||
         product.category === 'Shirt' ||
         product.printIds?.some((printId) => printId.trim())),
   )
@@ -40,7 +41,12 @@ function ProductCard({
   matchingPrintIds: string[]
   onSelect: (product: ProductItem) => void
 }) {
-  const displayId = product.category === 'Dress' ? product.id.split('-')[0] : product.id
+  const hasDistinctCutno = product.category === 'Pants'
+    ? product.id.trim() && product.style?.trim() && product.id.trim() !== product.style.trim()
+    : true
+  const displayId = product.category === 'Dress'
+    ? product.id.split('-')[0]
+    : product.id
 
   return (
     <figure className="group flex min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start flex-col sm:basis-[calc((100%_-_2rem)/3)] lg:basis-[calc((100%_-_4rem)/5)]">
@@ -73,11 +79,13 @@ function ProductCard({
           </p>
         )}
         <div className="flex flex-col gap-0.5 text-[8px] font-bold leading-relaxed text-muted-foreground sm:text-[10px]">
-          <p className="truncate">Style: {product.style ?? 'N/A'} / {displayId}</p>
+          <p className="truncate">
+            Style: {product.style ?? 'N/A'}{hasDistinctCutno ? ` / ${displayId}` : ''}
+          </p>
           <p className="truncate">COLOR: {product.color ?? 'N/A'}</p>
           <p className="mt-1.5 truncate">ID : {product.registerNo}</p>
         </div>
-        {matchingPrintIds.length > 0 && (
+        {product.category !== 'Pants' && matchingPrintIds.length > 0 && (
           <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
             {matchingPrintIds.map((printId) => (
               <Link

@@ -180,24 +180,24 @@ export const categories: Category[] = [
     leadTime: '50–70 days after PP approval',
   },
   {
-    slug: 'skirts',
-    name: 'Skirts',
-    tagline: 'Pleated, A-line, wrap, maxi and pencil silhouettes balanced for waist fit, drape and hem control.',
-    image: '/images/Skirt.webp',
-    detailImage: '/images/Skirt.webp',
+    slug: 'pants',
+    name: 'Pants',
+    tagline: 'Tailored, relaxed and pull-on silhouettes balanced for waist fit, drape and leg control.',
+    image: '/images/dress-photo-placeholder.svg',
+    detailImage: '/images/dress-photo-placeholder.svg',
     summary:
-      'Skirts engineered for fluid movement and clean drape, from crisp sunray pleats and tailored pencil silhouettes to tiered, pull-on maxis.',
+      'Pants engineered for comfortable movement and clean drape across tailored, relaxed and casual silhouettes.',
     description: [
-      'Skirts look simple, but the difference between an average skirt and a great one is in the waistband, the hem and the way the fabric hangs. Our team pays close attention to waistband construction, interfacing selection and hem finishing so that each skirt sits correctly on the body and keeps its shape after washing.',
-      'Operating out of our Phnom Penh facility with regional pleating specialists and in-house tiering, smocking and bias cutting capabilities, we produce both knit and woven skirts for major U.S. retail programs. Every silhouette is graded across dedicated Missy, Petite and Plus size blocks, calibrating sweep, hip ease and proportional hem lengths so a midi or maxi hits properly on every customer.',
+      'Pants require precise waist, rise, hip and leg proportions to deliver a consistent fit. Our team pays close attention to waistband construction, interfacing selection and hem finishing so each pants style sits correctly and keeps its shape after washing.',
+      'Operating out of our Phnom Penh facility, we produce both knit and woven pants for major U.S. retail programs. Every silhouette is graded across dedicated Missy, Petite and Plus size blocks, calibrating rise, hip ease and leg length so each fit hits properly on every customer.',
     ],
     styles: [
-      'Pleated midi and accordion skirts',
-      'A-line and bias-cut slip skirts',
-      'Tiered and gathered maxi skirts',
-      'Wrap and sarong-front skirts',
-      'Knit pencil & pull-on tube skirts',
-      'Metallic & lurex occasion skirts',
+      'Tailored straight-leg pants',
+      'Relaxed pull-on pants',
+      'Wide-leg and palazzo pants',
+      'Cargo and utility pants',
+      'Ankle and cropped pants',
+      'Knit and woven occasion pants',
     ],
     fabrics: [
       '100% Polyester Woven',
@@ -256,11 +256,10 @@ export const productGalleryCategories = [
     ],
   },
   {
-    title: 'Skirts',
-    singular: 'Skirt',
+    title: 'Pants',
+    singular: 'Pant',
     images: [
-      '/images/Skirt.webp',
-      '/images/skirt1.jpg',
+      '/images/dress-photo-placeholder.svg',
     ],
   },
 ]

@@ -1,6 +1,6 @@
-export type ProductCategoryName = 'Shirt' | 'Tops' | 'Dress' | 'Skirts'
+export type ProductCategoryName = 'Shirt' | 'Tops' | 'Dress' | 'Pants'
 
-export type ProductCategorySlug = 'shirts' | 'tops' | 'dresses' | 'skirts'
+export type ProductCategorySlug = 'shirts' | 'tops' | 'dresses' | 'pants'
 
 export type ProductView = {
   label: 'Front View' | 'Back View' | 'Right Side View' | 'Left Side View'
@@ -166,10 +166,10 @@ export const productCatalogCategories: ProductCatalogCategory[] = [
     products: products.filter((item) => item.category === 'Dress'),
   },
   {
-    title: 'Skirts',
-    slug: 'skirts',
-    singular: 'Skirt',
-    products: products.filter((item) => item.category === 'Skirts'),
+    title: 'Pants',
+    slug: 'pants',
+    singular: 'Pant',
+    products: products.filter((item) => item.category === 'Pants'),
   },
 ]
 

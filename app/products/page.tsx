@@ -14,7 +14,7 @@ import { getGarmentPrintStyleIds, getMergedCatalog } from '@/lib/garment-catalog
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'Women’s tops, dresses, shirts and skirts manufactured in Cambodia, each available in Missy, Petite and Plus size groups.',
+    'Women’s tops, dresses, shirts and pants manufactured in Cambodia, each available in Missy, Petite and Plus size groups.',
 }
 
 export const dynamic = 'force-dynamic'
@@ -50,7 +50,7 @@ export default async function ProductsPage() {
               <span className="block text-accent">every collection.</span>
             </h1>
             <p className="rise max-w-xl text-lg leading-relaxed text-primary-foreground/80 text-pretty [animation-delay:200ms]">
-              Discover tops, shirts, dresses and skirts for Missy, Petite and Plus developed with considered design,
+              Discover tops, shirts, dresses and pants for Missy, Petite and Plus developed with considered design,
               dependable construction and fit expertise from sample through production.
             </p>
 
